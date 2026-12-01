@@ -137,7 +137,8 @@ export function createApp({ distDir, port = 10000, host = '0.0.0.0', log = conso
   };
 }
 
-// Run directly: `node server/index.mjs` (the `npm start` command).
+// Run directly: `node server/index.mjs`. In production invoke node itself (as render.yaml does) rather than `npm start`: npm does not
+// forward SIGTERM to its child, so the graceful shutdown below would never run.
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number.parseInt(process.env.PORT ?? '10000', 10);
   if (!Number.isInteger(port) || port < 1 || port > 65535) { console.error(`Invalid PORT "${process.env.PORT}"`); process.exit(1); }

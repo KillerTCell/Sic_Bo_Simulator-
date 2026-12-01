@@ -16,6 +16,8 @@ services:
     region: singapore        # closest Render region to Australia; cannot be changed after creation
     branch: main
     buildCommand: npm ci --include=dev && npm run build
-    startCommand: npm start
+    # Run node directly, not `npm start`: npm sits between Render and Node and swallows SIGTERM, so the server's graceful
+    # shutdown never runs (tested on Linux: exit code 1 with npm, clean drain and exit code 0 with node).
+    startCommand: node server/index.mjs
     healthCheckPath: /health
     autoDeployTrigger: commit
