@@ -1,0 +1,28 @@
+[PASS] All six requested files exist: Queensland_Sic_Bo_Research_Report.pdf, Queensland_Sic_Bo_Research_Report.docx, Sic_Bo_API_Investigation.md, sicbo_verified_rules.json, Sic_Bo_Evidence_Register.csv, Sic_Bo_Application_Improvement_Plan.md
+[PASS] PDF opens and is complete: 33 pages; outline entries: 26
+[PASS] Word document is a valid package with well-formed XML: 26 parts; images: 5; hyperlinks: 22
+[PASS] JSON and CSV parse: 5 games, 5 reference configs; 67 evidence rows × 11 columns
+[PASS] Markdown deliverables are non-trivial: Sic_Bo_API_Investigation.md: 10 KB, Sic_Bo_Application_Improvement_Plan.md: 10 KB
+[PASS] Every cited evidence ID exists in the register: none dangling across 6 files
+[PASS] Register uses only the five classifications: 67 entries each with URL, access date and section
+[PASS] Payouts in rules JSON equal the Goldcoast guide text (star-goldcoast-sic-bo-table): all 20 payout values match the PDF text parsed by regex
+[PASS] Payouts in rules JSON equal the Brisbane guide text (star-brisbane-sic-bo-table): all 20 payout values match the PDF text parsed by regex
+[PASS] Gold Coast and Brisbane guides give the same pay table (each verified separately): parsed payout dictionaries identical
+[PASS] Core probability facts re-derived independently (105/216, 16.20%, 11.57%, 16 vs 15 double outcomes): brute-force enumeration in the QC script itself (third implementation)
+[PASS] Key figures appear in both the PDF and the Word report: checked: 16.20%, 2.78%, 16.67%, 190:1, 180:1, E052, E053
+[PASS] Percentage figures are identical in PDF and Word: 78 distinct percentages each
+[PASS] Evidence IDs cited are identical in PDF and Word: 67 IDs each
+[PASS] All 20 required report sections present in both documents (cover + sections 2–20): 20 sections; missing PDF: []; missing Word: []
+[PASS] Report counts match the data (register size, audit findings): 67 evidence entries; 18 audit findings
+[PASS] Simulator cross-check statistic quoted equals the computed value: max |z| = 1.10 over 35 comparisons
+[PASS] Gold Coast and Brisbane configurations are separate game entries: 3 Gold Coast and 2 Brisbane entries; each names one venue
+[PASS] No Star Queensland game has a VERIFIED manufacturer (only evidence-based provisional): star-goldcoast-sic-bo-table: UNKNOWN; star-brisbane-sic-bo-table: UNKNOWN; star-goldcoast-lucky-sic-bo: PROVISIONAL; star-goldcoast-electronic-sic-bo: UNKNOWN; star-brisbane-electronic-sic-bo: UNKNOWN
+[PASS] Statutory/comparator configurations are labelled and kept out of venue games[]: 5 reference configs
+[PASS] Unknown values are null, not invented: multipliers/limits/timings are null with classification UNKNOWN
+[PASS] Queensland rule used is the current instrument (effective 24 Dec 2025): front-matter text re-read from the extracted PDF
+[PASS] No credentials, tokens or keys in any deliverable: 6 files scanned; only empty placeholders SICBO_API_KEY= / SICBO_API_BASE_URL= / SICBO_TABLE_ID=
+[PASS] Environment placeholders are empty: no value follows SICBO_API_KEY=
+[PASS] No API endpoint is presented (none exists): no '/api/', '/v1/' or 'api.' URLs in any deliverable
+[PASS] Source URLs resolve (HTTP check): 24 OK, 1 reachable but refusing automated clients ['www.ggrasia.com:403'], 0 failed []
+[PASS] Application source files were not modified during the research phase: newest app file is older than the first deliverable (read-only audit honoured)
+[WARN] Word layout visually rendered; skill XSD validator: No renderer (LibreOffice) is installed here, and the skill XSD validator fails identically on a trivial control document, so it is uninformative. Structural integrity of the .docx was verified instead (package, XML well-formedness, relationships, images, hyperlinks). Open the .docx in Word once to confirm layout.

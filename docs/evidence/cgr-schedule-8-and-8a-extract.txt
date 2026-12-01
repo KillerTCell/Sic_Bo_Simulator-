@@ -1,0 +1,516 @@
+                                                      section 3(1)
+
+Schedule 7(a) ­ RouletteX
+     CGR 2023 v1
+Schedule 8              195
+Part 1        Casino Gaming Rule
+
+            Sic-bo
+
+            Preliminary
+
+1       Conducting and playing sic-bo
+
+            This schedule states the rules for conducting and playing the casino
+            game known as sic-bo.
+
+Part 2      Table, layout and equipment
+
+2       Table layout, dice tumbler and 3 identical dice
+
+        (1) Sic-bo is played at a table having places for players on 1 side and
+               a place for the dealer on the opposite side.
+
+        (2) The table must ­
+
+            (a) have a dice tumbler containing 3 identical dice and an entry
+                   terminal; and
+
+            (b) the dice tumbler and entry terminal must be attached to the
+                   table; and
+
+            (c) the 3 dice must remain in the dice tumbler under seal.
+
+        (3) The table layout must be substantially as shown in diagram 8.1
+               or 8.2 and must include ­
+
+            (a) the name of, or logo for, the casino or gaming room; and
+
+            (b) the wagers and their respective payout odds.
+
+        (4) Where a table is used solely for determining the result displayed
+               on a player terminal subsection 3(b) does not apply.
+
+            Schedule 8 ­ Sic-boX
+                 CGR 2023 v1
+                  196
+        Casino Gaming Rule
+
+3       Electronic equipment and entry terminal for results at a table
+
+        (1) Electronic equipment must be located directly below the glass top
+               of the table.
+
+        (2) The equipment must be programmed to illuminate all winning
+               areas of the layout when 3 numbers corresponding to a declared
+               result of the game are entered into it.
+
+        (3) An entry terminal attached to the top of the table must be linked
+               to the electronic equipment.
+
+        (4) The entry terminal must have--
+
+        (a) a display which gives visual verification of the 3 numbers
+               entered into the electronic equipment; and
+
+        (b) either--
+
+        (i) a touch screen console; or
+
+        (ii) 6 buttons, numbered from 1 to 6, and an entry button.
+
+4       Uppermost sides of dice used to decide results
+
+        The win or loss of a wager is decided by the numbers appearing
+        on the high or uppermost sides of the dice.
+
+Part 3  Preparing for the game
+
+5       Permissible wagers
+
+        (1) The permissible wagers by a player in a game of sic-bo are
+               defined in subsection (2).
+
+        (2) In this schedule--
+
+        3 dice totals, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 or 17, means
+        a wager on any 1 of these totals which wins if the total appears in
+        any combination of the 3 dice and loses if any other total appears.
+
+        any triple means a wager which wins if triple 6, 5, 4, 3, 2 or 1
+        appears and loses if any other combination appears.
+
+        big means a wager which wins if a total of 11, 12, 13, 14, 15, 16
+        or 17 appears in any combination of the 3 dice, other than a triple
+
+        Schedule 8 ­ Sic-boX
+             CGR 2023 v1
+                         197
+               Casino Gaming Rule
+
+4 or triple 5, and loses if any other total appears or if the totals of
+12 or 15 are decided because of the combination of the dice
+showing triple 4 or triple 5 respectively.
+dice combinations means a wager on 1 of the following
+combinations which wins if the combination appears and loses if
+any other combination appears--
+· 1 and 2, 3, 4, 5 or 6
+· 2 and 3, 4, 5 or 6
+· 3 and 4, 5 or 6
+· 4 and 5 or 6
+· 5 and 6.
+double, 6, 5, 4, 3, 2 or 1, means a wager on 1 of these doubles
+which wins if the double appears and loses if the double does not
+appear.
+even means a wager which wins if a total of 4, 6, 8, 10,12,14 or
+16 appears in any combination of the three dice, other than a triple
+2 or triple 4.
+four number combination means a wager on the specific
+combinations of:
+1,2,3 and 4
+2,3,4 and 5
+2,3,5 and 6
+3,4,5 and 6
+which wins once if any three of the four numbers appear on the
+dice.
+individual die face values, 1, 2, 3, 4, 5 or 6, means a wager on 1
+of these numbers which wins if the number appears on 1 or more
+of the dice and loses if the number does not appear.
+odd means a wager which wins if any of the totals of
+5,7,9,11,13,15 or 17 appears in any combination of the three dice
+with the exception of triple 3 or triple 5.
+small means a wager which wins if a total of 4, 5, 6, 7, 8, 9 or 10
+appears in any combination of the 3 dice other than a triple 2 or
+
+             Schedule 8 ­ Sic-boX
+
+                  CGR 2023 v1
+                  198
+        Casino Gaming Rule
+
+Part 4  triple 3 and loses if any other total appears or if the totals of 6 or
+        9 are decided because of the combination of the dice showing
+        triple 2 or triple 3 respectively.
+        total means the total of the high or uppermost sides of the 3 dice
+        in a spin of the dice in the dice tumbler.
+        triple, 6, 5, 4, 3, 2 or 1, means a wager on 1 of these triples which
+        wins if the triple appears and loses if any other combination
+        appears.
+
+                 Placing wagers and playing the
+                 game
+
+6       How wagers are made at a table
+
+        (1) A wager at a sic-bo table is made by placing gaming chips on the
+               appropriate wager area of the sic-bo layout.
+
+        (2) A wager can not be made orally.
+
+7       Player responsible for placing wagers at a table
+
+        (1) Each player is responsible for correctly positioning the player's
+               wager or wagers on the layout regardless of whether the player is
+               helped by the dealer.
+
+        (2) Each player must ensure instructions the player gives to the dealer
+               about placing the player's wager or wagers are correctly carried
+               out.
+
+8       Time for wagering
+
+        (1) If the dice tumbler is not covered, the dealer must call `no more
+               bets' before activating the dice tumbler.
+
+        (2) If the dice tumbler is covered, the dealer must call `no more bets'
+               before the dealer removes the cover to reveal the result.
+
+        (3) A wager must not be placed, changed or withdrawn after the
+               dealer has called `no more bets'.
+
+        Schedule 8 ­ Sic-boX
+             CGR 2023 v1
+             199
+   Casino Gaming Rule
+
+9  How wagers are dealt with
+
+   Each wager must be settled strictly in accordance with its position
+   on the layout when the result is decided or revealed.
+
+10 Change to application of section 7 and section 9 if unfair
+
+          (1) This section applies if--
+
+                 (a) either of the following happens at a table--
+
+                         (i) a player's chip is moved from its original position by
+                                another person to another position on the table layout
+                                and the chip and its original position can be identified
+                                by the casino operator;
+
+                         (i) a dealer does not place a player's wager as instructed
+                                by the player, or incorrectly places the wager, and the
+                                instructions can be confirmed by the dealer; and
+
+                   (b) the casino operator is satisfied the application of sections
+                          7 and 9 would be unfair to the player.
+
+          (2) Despite sections 7 and 9, the casino operator may settle the
+                 player's wager as if the chip were in the original or correct
+                 position.
+
+11 Use of non-value chips at a table
+
+          (1) The dealer must give a non-value chip a value before issuing the
+                 chip to a player at the table.
+
+          (2) A non-value chip has the value given by the dealer under
+                 subsection (1).
+
+          (3) The dealer must not issue players with identically coloured non-
+                 value chips unless all the players who are issued with the chips
+                 agree to the issue.
+
+          (4) A non-value chip may be used only at the table at which it was
+                 issued.
+
+          (5) The dealer may accept a non-value chip in exchange for a value
+                 chip only if--
+
+                 (a) the non-value chip was issued at the dealer's table; or
+
+                 (b) the non-value chip was issued at a table that is closed when
+
+   Schedule 8 ­ Sic-boX
+        CGR 2023 v1
+                             200
+                   Casino Gaming Rule
+
+Part 5       a player asks for the non-value chip to be redeemed.
+
+                Deciding the outcome of wagers
+                and paying winning wagers
+
+12 Payout odds for winning wagers
+
+        Winning wagers at the game of sic-bo are paid at the following
+        odds--
+
+        Wager                                         Payout odds
+
+        small                                         1 to 1
+                                                      1 to 1
+        big
+                                                      180 to 1
+        triples--     triple 6, 5, 4, 3, 2 or 1       11 to 1
+        doubles--     double 6, 5, 4, 3, 2 or 1       31 to 1
+                                                      62 to 1
+        any triple                                    31 to 1
+        3 dice totals-- total 4 or 17                 18 to 1
+                                                      12 to 1
+                      total 5 or 16                   8 to 1
+                                                      7 to 1
+                      total 6 or 15                   6 to 1
+                                                      6 to 1
+                      total 7 or 14                   6 to 1
+                                                      6 to 1
+                      total 8 or 13                   6 to 1
+                                                      6 to 1
+                      total 9 or 12                   1 to 1
+                                                      2 to 1
+        dice          total 10 or 11                  12 to 1
+        combinations  1 and 2, 3, 4, 5 or 6
+        --            2 and 3, 4, 5 or 6              1 to 1
+                      3 and 4, 5 or 6                 7 to 1
+
+                      4 and 5 or 6
+
+                           5 and 6
+
+        individual die if number appears on 1 die
+        face values - 1, if number appears on 2 dice
+        2, 3, 4, 5 or 6 if number appears on 3 dice
+
+        even
+        four number 1,2,3 and 4
+
+               Schedule 8 ­ Sic-boX
+                    CGR 2023 v1
+          201
+Casino Gaming Rule
+
+combination  2,3,4 and 5                                                         7 to 1
+odd          2,3,5 and 6                                                         7 to 1
+             3,4,5 and 6                                                         7 to 1
+                                                                                 1 to 1
+
+13 Use of dice tumbler
+                 The dice tumbler must be activated so that--
+                 (a) the bottom of the dice tumbler is brought to the top at least
+                         3 times; or
+                 (b) the dice are spun within the dice tumbler at least 3 times.
+
+14 Announcing result of spin
+
+          (1) Subsection (2) applies--
+
+                 (a) if a covered dice tumbler is used--after the dice tumbler
+                         has been activated, the 3 dice have come to rest in the
+                         bottom section of the dice tumbler, and the dice tumbler's
+                         cover has been taken off; or
+
+                 (b) if a dice tumbler other than a covered dice tumbler is
+                         used-- after the dice tumbler has been activated and the 3
+                         dice have come to rest in the bottom section of the dice
+                         tumbler.
+
+          (2) If all the dice are lying flat, the dealer must announce--
+
+                 (a) the result by calling the numbers on the uppermost face of
+                         each die in order from the smallest number to the highest;
+                         and
+
+                 (b) the total of the numbers on the 3 uppermost faces of the
+                         dice.
+
+          (3) Doubles and triples and the total must be called in a similar way.
+
+                     Example--
+
+                     double 3, 4; total 10 or 3, 3, 4; small 10
+
+                     triple 5; total 15 or Triple 5; 15
+
+4 Section 17 explains what happens if 1 or more of the dice are not lying flat.
+
+Schedule 8 ­ Sic-boX
+     CGR 2023 v1
+                                             202
+                                   Casino Gaming Rule
+
+15 Entering results into the electronic equipment
+          (1) The dealer must enter the result into the electronic equipment.
+          (2) When the result is entered, all winning areas are illuminated.
+          (3) A result is valid even if a winning area does not illuminate.
+          (4) If an incorrect result is entered, the incorrect result must be
+                 cleared and the correct result must be entered into the electronic
+                 equipment.
+
+16 No unauthorised operation of dice tumbler or entry terminal
+                 A person, other than a dealer or a gaming supervisor who is
+                 responsible for the operation of the game, must not activate the
+                 dice tumbler or operate the entry terminal.
+
+Part 6  Irregularities
+
+17 Irregularities
+
+          (1) If any of the 3 dice are not lying flat in the bottom section of the
+                 tumbler after the dice have been spun, the dealer must announce
+                 `no spin'.
+
+          (2) If the dice tumbler does not operate correctly after being
+                 activated, the dealer must announce `no spin'.
+
+        Schedule 8 ­ Sic-boX
+             CGR 2023 v1
+                                          203
+                               Casino Gaming Rule
+
+Diagram 8.1 --Sic-bo table layout
+
+                                                   section 2(3)
+
+Diagram 8.2 --Sic-bo betting terminal layout
+
+Schedule 8 ­ Sic-boX
+     CGR 2023 v1
+                  204
+        Casino Gaming Rule
+
+Schedule 8(a) Electronic Sic Bo
+
+Part 1  Preliminary
+
+1       Conducting and playing Sic-bo on a player terminal
+
+        Where the version of sic-bo in play is electronic sic-bo, the
+        approved rules of sic-bo and Electronic Table Games will apply.
+        Where electronic sic-bo rules differ, this schedule will apply.
+
+2       Definitions for sch 8(a)
+
+Part 2  In this schedule ­
+
+        jackpot prize means an amount worked out or stated or the
+        amount displayed on a progressive meter for the game under the
+        approved control system for the casino
+
+        jackpot wager means a wager made by a player by placing the
+        wager in the area for jackpot wagers by activating the extra bet
+        button on the terminal when the jackpot round is offered
+
+        nominated player means the player who activates the dice
+        tumbler
+
+                 Table layout and equipment
+
+3       Table and layout
+
+        (1) The terminal layout must be substantially as shown in diagram 8(a) or
+            as approved by the chief executive.
+
+        (2) The terminal layout must have ­
+
+        (a) an area for a jackpot wager by each player;
+
+        (b) a meter or sign that shows the amount of the jackpot prize
+               for the table, and
+
+        (c) be substantially as shown in diagram 8(a)2.
+
+        Schedule 8(a) ­ Electronic Sic Bo
+                    CGR 2023 v1
+             205
+   Casino Gaming Rule
+
+4  Permissible wagers
+
+   (1) The wagers defined under Schedule 8, section 5 are the permissible
+          wagers by a player at a game of electronic sic-bo with the
+          following differences ­
+
+   Odd or Even                        not offered
+
+   Four Number combination            not offered
+
+5  How wagers are made
+
+   Wagers are made in accordance with Schedule 16, section 5.
+
+6  Payouts for winnings wagers
+
+   Winning wagers are paid in accordance with Schedule 8 , section
+   12 with the following differences for sic-bo played as an electronic
+   table game terminal ­
+
+   Odd or Even                        not offered
+   Four Number combination            not offered
+   Doubles                            12 to 1
+   Triples                            190 to 1
+
+7  Use of Dice tumbler
+
+   (1) The nominated player will activate the dice at the end of the
+          wagering period by pressing the shoot button.
+
+   (2) The nominated player will be:
+
+   (a) determined in turn, in a clockwise direction, around each of
+          the terminals with a wager placed.
+
+   (b) the nominated player will have 10 seconds from the end of
+          the wagering period to activate the dice, after which the dice
+          are automatically activated.
+
+   Schedule 8(a) ­ Electronic Sic Bo
+               CGR 2023 v1
+                             206
+                   Casino Gaming Rule
+
+8  Jackpots
+
+   (1) A jackpot prize may be available on electronic sic bo at a player
+          terminal as an additional gaming wager.
+
+   (2) A player must place a permissible wager for that game to be
+          eligible to place a jackpot wager.
+
+   (3) Prior to the commencement of the round, a player will place a
+          wager on the jackpot area to be eligible for the jackpot prize.
+
+   (4) The winner of a jackpot prize will be determined by an approved
+          random number generator and will be displayed on the player
+          terminal.
+
+   (5) The amount paid for a winning jackpot prize must be added to the
+          total of the player's credit meter displayed on the player terminal.
+
+9  Irregularities
+
+   (1) Where a jackpot prize is offered, in the event of a malfunction of
+          the jackpot system after wagers are made, the casino operator
+          may refuse to pay or credit the player the jackpot amount.
+
+             Schedule 8(a) ­ Electronic Sic Bo
+                         CGR 2023 v1
+                                               207
+                                     Casino Gaming Rule
+
+Diagram 8(a) -- Electronic Sic Bo - Player Terminal
+
+                                                         section 3(2)
+
+Schedule 8(a) ­ Electronic Sic Bo
+            CGR 2023 v1
+                                               208
+                                     Casino Gaming Rule
+Diagram 8(a)(2) - Electronic Sic-Bo - Rapid Dealer Terminal
+
+                                                                               section 3(2)(c)
+
+                               Schedule 8(a) ­ Electronic Sic Bo
+                                           CGR 2023 v1
+                               209
+                     Casino Gaming Rule

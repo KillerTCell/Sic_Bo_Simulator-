@@ -1,0 +1,1 @@
+{"name":"sicbo-research-tools","private":true,"version":"1.0.0","description":"Report generators for the research deliverables (separate from the app)","dependencies":{"docx":"^9.16.2"}}

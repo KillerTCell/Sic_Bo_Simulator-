@@ -32,3 +32,4 @@ delivery/tools/report/figures/
 delivery/tools/report/final_report_content.json
 delivery/.env.example
 research/node_modules/
+research/*.docx

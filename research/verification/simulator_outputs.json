@@ -1,0 +1,93 @@
+[
+ {
+  "profileId": "qld-sch8a-electronic-diagram",
+  "strategy": "five-triples",
+  "rounds": 100,
+  "trials": 1000000,
+  "seed": "research-crosscheck-1",
+  "mean_ending": 64.385334,
+  "p_profitable": 0.186797,
+  "p_any_win": 0.374193,
+  "p_cannot_fund": 0.813203,
+  "p_double": 0.347172,
+  "sd_ending": 160.73869972903154
+ },
+ {
+  "profileId": "qld-sch8a-electronic-diagram",
+  "strategy": "six-triples",
+  "rounds": 100,
+  "trials": 1000000,
+  "seed": "research-crosscheck-1",
+  "mean_ending": 62.490286999999995,
+  "p_profitable": 0.139987,
+  "p_any_win": 0.362535,
+  "p_cannot_fund": 0.81852,
+  "p_double": 0.338358,
+  "sd_ending": 160.90670883563757
+ },
+ {
+  "profileId": "qld-sch8a-electronic-diagram",
+  "strategy": "six-mixed-a6",
+  "rounds": 100,
+  "trials": 1000000,
+  "seed": "research-crosscheck-1",
+  "mean_ending": 63.278468000000004,
+  "p_profitable": 0.264295,
+  "p_any_win": 0.992952,
+  "p_cannot_fund": 0.60088,
+  "p_double": 0.26491,
+  "sd_ending": 96.33118363936832
+ },
+ {
+  "profileId": "qld-sch8a-electronic-diagram",
+  "strategy": "any-triple",
+  "rounds": 100,
+  "trials": 1000000,
+  "seed": "research-crosscheck-1",
+  "mean_ending": 88.86352000000001,
+  "p_profitable": 0.302039,
+  "p_any_win": 0.94023,
+  "p_cannot_fund": 0,
+  "p_double": 0.054255,
+  "sd_ending": 52.565082329517146
+ },
+ {
+  "profileId": "qld-sch8a-electronic-diagram",
+  "strategy": "big-flat",
+  "rounds": 100,
+  "trials": 1000000,
+  "seed": "research-crosscheck-1",
+  "mean_ending": 97.216126,
+  "p_profitable": 0.352081,
+  "p_any_win": 1,
+  "p_cannot_fund": 0,
+  "p_double": 0,
+  "sd_ending": 9.989038258648566
+ },
+ {
+  "profileId": "qld-sch8a-electronic-clause",
+  "strategy": "five-triples",
+  "rounds": 100,
+  "trials": 1000000,
+  "seed": "research-crosscheck-1",
+  "mean_ending": 74.083123,
+  "p_profitable": 0.19551,
+  "p_any_win": 0.374193,
+  "p_cannot_fund": 0.80449,
+  "p_double": 0.361583,
+  "sd_ending": 177.71548827319367
+ },
+ {
+  "profileId": "qld-sch8a-electronic-clause",
+  "strategy": "six-triples",
+  "rounds": 100,
+  "trials": 1000000,
+  "seed": "research-crosscheck-1",
+  "mean_ending": 72.602502,
+  "p_profitable": 0.14471,
+  "p_any_win": 0.362535,
+  "p_cannot_fund": 0.809873,
+  "p_double": 0.3551,
+  "sd_ending": 179.5446567456309
+ }
+]

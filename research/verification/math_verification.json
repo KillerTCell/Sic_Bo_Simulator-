@@ -1,0 +1,2733 @@
+{
+ "generated_by": "research/scripts/verify_math.py",
+ "outcomes": 216,
+ "checks": {
+  "sum_distribution": {
+   "3": 1,
+   "4": 3,
+   "5": 6,
+   "6": 10,
+   "7": 15,
+   "8": 21,
+   "9": 25,
+   "10": 27,
+   "11": 27,
+   "12": 25,
+   "13": 21,
+   "14": 15,
+   "15": 10,
+   "16": 6,
+   "17": 3,
+   "18": 1
+  },
+  "triples": 6,
+  "venue_house_margin_statement": {
+   "claim_text": "House margins for each type of bet vary from 2.8% (big, small or combinations of two dice) to 16.2% for a specific triple.",
+   "source": "The Star Gold Coast and The Star Brisbane Sic Bo how-to-play guides, page 2 (PDFs dated 2025-06)",
+   "computed_edge_small": 0.027777777777777776,
+   "computed_edge_big": 0.027777777777777776,
+   "computed_edge_pair": 0.027777777777777776,
+   "computed_edge_triple": 0.16203703703703703,
+   "max_edge_over_all_listed_bets_if_triple_counts_as_double": 0.16203703703703703,
+   "max_edge_if_double_excludes_triple": 0.16666666666666666,
+   "double_edge_if_triple_counts": 0.1111111111111111,
+   "double_edge_if_triple_excluded": 0.16666666666666666,
+   "claim_holds_as_max_edge": true,
+   "interpretation": "With 180:1 triples the largest house edge is the specific triple at 16.2%, and Big/Small/two-dice combinations are the smallest at 2.78% \u2014 exactly as printed. If a double paid only on exactly two matching dice (15 outcomes) its edge would be 16.67%, which would exceed the printed 16.2% maximum. The printed statement is therefore consistent with a triple COUNTING as a double (16 outcomes) and inconsistent with the exclusion reading."
+  },
+  "any_triple_closed_forms": {
+   "p_triple_per_round": "1/36",
+   "p_at_least_one_triple": {
+    "10": 0.24550661610055663,
+    "36": 0.6372899668929277,
+    "50": 0.7555009482345909,
+    "100": 0.9402202136858158,
+    "200": 0.9964263771482305,
+    "500": 0.9999992365654834
+   },
+   "expected_rounds_between_triples": 36
+  },
+  "big_consecutive_losses": {
+   "3": 0.13570869770233196,
+   "5": 0.03583819582455487,
+   "8": 0.004863554883351493,
+   "10": 0.0012843762799591423,
+   "15": 4.602972863358905e-05,
+   "20": 1.649622428521685e-06
+  }
+ },
+ "profiles": {
+  "venue_table_guide_180_11": [
+   {
+    "bet": "small",
+    "win_outcomes": 105,
+    "p_win": "35/72",
+    "odds": 1,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 1.0571428571428572
+   },
+   {
+    "bet": "big",
+    "win_outcomes": 105,
+    "p_win": "35/72",
+    "odds": 1,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 1.0571428571428572
+   },
+   {
+    "bet": "any_triple",
+    "win_outcomes": 6,
+    "p_win": "1/36",
+    "odds": 31,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 35.0
+   },
+   {
+    "bet": "triple_1",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_1",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 11,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "triple_2",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_2",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 11,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "triple_3",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_3",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 11,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "triple_4",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_4",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 11,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "triple_5",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_5",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 11,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "triple_6",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_6",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 11,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "total_4",
+    "win_outcomes": 3,
+    "p_win": "1/72",
+    "odds": 62,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 71.0
+   },
+   {
+    "bet": "total_5",
+    "win_outcomes": 6,
+    "p_win": "1/36",
+    "odds": 31,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 35.0
+   },
+   {
+    "bet": "total_6",
+    "win_outcomes": 10,
+    "p_win": "5/108",
+    "odds": 18,
+    "rtp": 0.8796296296296297,
+    "house_edge": 0.12037037037037036,
+    "fair_odds": 20.6
+   },
+   {
+    "bet": "total_7",
+    "win_outcomes": 15,
+    "p_win": "5/72",
+    "odds": 12,
+    "rtp": 0.9027777777777778,
+    "house_edge": 0.09722222222222222,
+    "fair_odds": 13.4
+   },
+   {
+    "bet": "total_8",
+    "win_outcomes": 21,
+    "p_win": "7/72",
+    "odds": 8,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 9.285714285714286
+   },
+   {
+    "bet": "total_9",
+    "win_outcomes": 25,
+    "p_win": "25/216",
+    "odds": 7,
+    "rtp": 0.9259259259259259,
+    "house_edge": 0.07407407407407407,
+    "fair_odds": 7.64
+   },
+   {
+    "bet": "total_10",
+    "win_outcomes": 27,
+    "p_win": "1/8",
+    "odds": 6,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 7.0
+   },
+   {
+    "bet": "total_11",
+    "win_outcomes": 27,
+    "p_win": "1/8",
+    "odds": 6,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 7.0
+   },
+   {
+    "bet": "total_12",
+    "win_outcomes": 25,
+    "p_win": "25/216",
+    "odds": 7,
+    "rtp": 0.9259259259259259,
+    "house_edge": 0.07407407407407407,
+    "fair_odds": 7.64
+   },
+   {
+    "bet": "total_13",
+    "win_outcomes": 21,
+    "p_win": "7/72",
+    "odds": 8,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 9.285714285714286
+   },
+   {
+    "bet": "total_14",
+    "win_outcomes": 15,
+    "p_win": "5/72",
+    "odds": 12,
+    "rtp": 0.9027777777777778,
+    "house_edge": 0.09722222222222222,
+    "fair_odds": 13.4
+   },
+   {
+    "bet": "total_15",
+    "win_outcomes": 10,
+    "p_win": "5/108",
+    "odds": 18,
+    "rtp": 0.8796296296296297,
+    "house_edge": 0.12037037037037036,
+    "fair_odds": 20.6
+   },
+   {
+    "bet": "total_16",
+    "win_outcomes": 6,
+    "p_win": "1/36",
+    "odds": 31,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 35.0
+   },
+   {
+    "bet": "total_17",
+    "win_outcomes": 3,
+    "p_win": "1/72",
+    "odds": 62,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 71.0
+   },
+   {
+    "bet": "pair_12",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_13",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_14",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_15",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_16",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_23",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_24",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_25",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_26",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_34",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_35",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_36",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_45",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_46",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_56",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "single_1",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_2",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_3",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_4",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_5",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_6",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   }
+  ],
+  "electronic_clause_190_12": [
+   {
+    "bet": "small",
+    "win_outcomes": 105,
+    "p_win": "35/72",
+    "odds": 1,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 1.0571428571428572
+   },
+   {
+    "bet": "big",
+    "win_outcomes": 105,
+    "p_win": "35/72",
+    "odds": 1,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 1.0571428571428572
+   },
+   {
+    "bet": "any_triple",
+    "win_outcomes": 6,
+    "p_win": "1/36",
+    "odds": 31,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 35.0
+   },
+   {
+    "bet": "triple_1",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 190,
+    "rtp": 0.8842592592592593,
+    "house_edge": 0.11574074074074074,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_1",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 12,
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "triple_2",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 190,
+    "rtp": 0.8842592592592593,
+    "house_edge": 0.11574074074074074,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_2",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 12,
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "triple_3",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 190,
+    "rtp": 0.8842592592592593,
+    "house_edge": 0.11574074074074074,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_3",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 12,
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "triple_4",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 190,
+    "rtp": 0.8842592592592593,
+    "house_edge": 0.11574074074074074,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_4",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 12,
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "triple_5",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 190,
+    "rtp": 0.8842592592592593,
+    "house_edge": 0.11574074074074074,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_5",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 12,
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "triple_6",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 190,
+    "rtp": 0.8842592592592593,
+    "house_edge": 0.11574074074074074,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_6",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 12,
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "total_4",
+    "win_outcomes": 3,
+    "p_win": "1/72",
+    "odds": 62,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 71.0
+   },
+   {
+    "bet": "total_5",
+    "win_outcomes": 6,
+    "p_win": "1/36",
+    "odds": 31,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 35.0
+   },
+   {
+    "bet": "total_6",
+    "win_outcomes": 10,
+    "p_win": "5/108",
+    "odds": 18,
+    "rtp": 0.8796296296296297,
+    "house_edge": 0.12037037037037036,
+    "fair_odds": 20.6
+   },
+   {
+    "bet": "total_7",
+    "win_outcomes": 15,
+    "p_win": "5/72",
+    "odds": 12,
+    "rtp": 0.9027777777777778,
+    "house_edge": 0.09722222222222222,
+    "fair_odds": 13.4
+   },
+   {
+    "bet": "total_8",
+    "win_outcomes": 21,
+    "p_win": "7/72",
+    "odds": 8,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 9.285714285714286
+   },
+   {
+    "bet": "total_9",
+    "win_outcomes": 25,
+    "p_win": "25/216",
+    "odds": 7,
+    "rtp": 0.9259259259259259,
+    "house_edge": 0.07407407407407407,
+    "fair_odds": 7.64
+   },
+   {
+    "bet": "total_10",
+    "win_outcomes": 27,
+    "p_win": "1/8",
+    "odds": 6,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 7.0
+   },
+   {
+    "bet": "total_11",
+    "win_outcomes": 27,
+    "p_win": "1/8",
+    "odds": 6,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 7.0
+   },
+   {
+    "bet": "total_12",
+    "win_outcomes": 25,
+    "p_win": "25/216",
+    "odds": 7,
+    "rtp": 0.9259259259259259,
+    "house_edge": 0.07407407407407407,
+    "fair_odds": 7.64
+   },
+   {
+    "bet": "total_13",
+    "win_outcomes": 21,
+    "p_win": "7/72",
+    "odds": 8,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 9.285714285714286
+   },
+   {
+    "bet": "total_14",
+    "win_outcomes": 15,
+    "p_win": "5/72",
+    "odds": 12,
+    "rtp": 0.9027777777777778,
+    "house_edge": 0.09722222222222222,
+    "fair_odds": 13.4
+   },
+   {
+    "bet": "total_15",
+    "win_outcomes": 10,
+    "p_win": "5/108",
+    "odds": 18,
+    "rtp": 0.8796296296296297,
+    "house_edge": 0.12037037037037036,
+    "fair_odds": 20.6
+   },
+   {
+    "bet": "total_16",
+    "win_outcomes": 6,
+    "p_win": "1/36",
+    "odds": 31,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 35.0
+   },
+   {
+    "bet": "total_17",
+    "win_outcomes": 3,
+    "p_win": "1/72",
+    "odds": 62,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 71.0
+   },
+   {
+    "bet": "pair_12",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_13",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_14",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_15",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_16",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_23",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_24",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_25",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_26",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_34",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_35",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_36",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_45",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_46",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_56",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "single_1",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_2",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_3",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_4",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_5",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_6",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   }
+  ],
+  "qld_sch8_table_180_11_with_odd_even_four": [
+   {
+    "bet": "small",
+    "win_outcomes": 105,
+    "p_win": "35/72",
+    "odds": 1,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 1.0571428571428572
+   },
+   {
+    "bet": "big",
+    "win_outcomes": 105,
+    "p_win": "35/72",
+    "odds": 1,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 1.0571428571428572
+   },
+   {
+    "bet": "odd",
+    "win_outcomes": 105,
+    "p_win": "35/72",
+    "odds": 1,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 1.0571428571428572
+   },
+   {
+    "bet": "even",
+    "win_outcomes": 105,
+    "p_win": "35/72",
+    "odds": 1,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 1.0571428571428572
+   },
+   {
+    "bet": "any_triple",
+    "win_outcomes": 6,
+    "p_win": "1/36",
+    "odds": 31,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 35.0
+   },
+   {
+    "bet": "triple_1",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_1",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 11,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "triple_2",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_2",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 11,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "triple_3",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_3",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 11,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "triple_4",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_4",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 11,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "triple_5",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_5",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 11,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "triple_6",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_6",
+    "win_outcomes": 16,
+    "p_win": "2/27",
+    "odds": 11,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 12.5
+   },
+   {
+    "bet": "total_4",
+    "win_outcomes": 3,
+    "p_win": "1/72",
+    "odds": 62,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 71.0
+   },
+   {
+    "bet": "total_5",
+    "win_outcomes": 6,
+    "p_win": "1/36",
+    "odds": 31,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 35.0
+   },
+   {
+    "bet": "total_6",
+    "win_outcomes": 10,
+    "p_win": "5/108",
+    "odds": 18,
+    "rtp": 0.8796296296296297,
+    "house_edge": 0.12037037037037036,
+    "fair_odds": 20.6
+   },
+   {
+    "bet": "total_7",
+    "win_outcomes": 15,
+    "p_win": "5/72",
+    "odds": 12,
+    "rtp": 0.9027777777777778,
+    "house_edge": 0.09722222222222222,
+    "fair_odds": 13.4
+   },
+   {
+    "bet": "total_8",
+    "win_outcomes": 21,
+    "p_win": "7/72",
+    "odds": 8,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 9.285714285714286
+   },
+   {
+    "bet": "total_9",
+    "win_outcomes": 25,
+    "p_win": "25/216",
+    "odds": 7,
+    "rtp": 0.9259259259259259,
+    "house_edge": 0.07407407407407407,
+    "fair_odds": 7.64
+   },
+   {
+    "bet": "total_10",
+    "win_outcomes": 27,
+    "p_win": "1/8",
+    "odds": 6,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 7.0
+   },
+   {
+    "bet": "total_11",
+    "win_outcomes": 27,
+    "p_win": "1/8",
+    "odds": 6,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 7.0
+   },
+   {
+    "bet": "total_12",
+    "win_outcomes": 25,
+    "p_win": "25/216",
+    "odds": 7,
+    "rtp": 0.9259259259259259,
+    "house_edge": 0.07407407407407407,
+    "fair_odds": 7.64
+   },
+   {
+    "bet": "total_13",
+    "win_outcomes": 21,
+    "p_win": "7/72",
+    "odds": 8,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 9.285714285714286
+   },
+   {
+    "bet": "total_14",
+    "win_outcomes": 15,
+    "p_win": "5/72",
+    "odds": 12,
+    "rtp": 0.9027777777777778,
+    "house_edge": 0.09722222222222222,
+    "fair_odds": 13.4
+   },
+   {
+    "bet": "total_15",
+    "win_outcomes": 10,
+    "p_win": "5/108",
+    "odds": 18,
+    "rtp": 0.8796296296296297,
+    "house_edge": 0.12037037037037036,
+    "fair_odds": 20.6
+   },
+   {
+    "bet": "total_16",
+    "win_outcomes": 6,
+    "p_win": "1/36",
+    "odds": 31,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 35.0
+   },
+   {
+    "bet": "total_17",
+    "win_outcomes": 3,
+    "p_win": "1/72",
+    "odds": 62,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 71.0
+   },
+   {
+    "bet": "pair_12",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_13",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_14",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_15",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_16",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_23",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_24",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_25",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_26",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_34",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_35",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_36",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_45",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_46",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_56",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "four_1234",
+    "win_outcomes": 24,
+    "p_win": "1/9",
+    "odds": 7,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 8.0
+   },
+   {
+    "bet": "four_2345",
+    "win_outcomes": 24,
+    "p_win": "1/9",
+    "odds": 7,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 8.0
+   },
+   {
+    "bet": "four_2356",
+    "win_outcomes": 24,
+    "p_win": "1/9",
+    "odds": 7,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 8.0
+   },
+   {
+    "bet": "four_3456",
+    "win_outcomes": 24,
+    "p_win": "1/9",
+    "odds": 7,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 8.0
+   },
+   {
+    "bet": "single_1",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_2",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_3",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_4",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_5",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_6",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   }
+  ],
+  "venue_table_guide_180_11_double_excludes_triple": [
+   {
+    "bet": "small",
+    "win_outcomes": 105,
+    "p_win": "35/72",
+    "odds": 1,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 1.0571428571428572
+   },
+   {
+    "bet": "big",
+    "win_outcomes": 105,
+    "p_win": "35/72",
+    "odds": 1,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 1.0571428571428572
+   },
+   {
+    "bet": "any_triple",
+    "win_outcomes": 6,
+    "p_win": "1/36",
+    "odds": 31,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 35.0
+   },
+   {
+    "bet": "triple_1",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_1",
+    "win_outcomes": 15,
+    "p_win": "5/72",
+    "odds": 11,
+    "rtp": 0.8333333333333334,
+    "house_edge": 0.16666666666666666,
+    "fair_odds": 13.4
+   },
+   {
+    "bet": "triple_2",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_2",
+    "win_outcomes": 15,
+    "p_win": "5/72",
+    "odds": 11,
+    "rtp": 0.8333333333333334,
+    "house_edge": 0.16666666666666666,
+    "fair_odds": 13.4
+   },
+   {
+    "bet": "triple_3",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_3",
+    "win_outcomes": 15,
+    "p_win": "5/72",
+    "odds": 11,
+    "rtp": 0.8333333333333334,
+    "house_edge": 0.16666666666666666,
+    "fair_odds": 13.4
+   },
+   {
+    "bet": "triple_4",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_4",
+    "win_outcomes": 15,
+    "p_win": "5/72",
+    "odds": 11,
+    "rtp": 0.8333333333333334,
+    "house_edge": 0.16666666666666666,
+    "fair_odds": 13.4
+   },
+   {
+    "bet": "triple_5",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_5",
+    "win_outcomes": 15,
+    "p_win": "5/72",
+    "odds": 11,
+    "rtp": 0.8333333333333334,
+    "house_edge": 0.16666666666666666,
+    "fair_odds": 13.4
+   },
+   {
+    "bet": "triple_6",
+    "win_outcomes": 1,
+    "p_win": "1/216",
+    "odds": 180,
+    "rtp": 0.8379629629629629,
+    "house_edge": 0.16203703703703703,
+    "fair_odds": 215.0
+   },
+   {
+    "bet": "double_6",
+    "win_outcomes": 15,
+    "p_win": "5/72",
+    "odds": 11,
+    "rtp": 0.8333333333333334,
+    "house_edge": 0.16666666666666666,
+    "fair_odds": 13.4
+   },
+   {
+    "bet": "total_4",
+    "win_outcomes": 3,
+    "p_win": "1/72",
+    "odds": 62,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 71.0
+   },
+   {
+    "bet": "total_5",
+    "win_outcomes": 6,
+    "p_win": "1/36",
+    "odds": 31,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 35.0
+   },
+   {
+    "bet": "total_6",
+    "win_outcomes": 10,
+    "p_win": "5/108",
+    "odds": 18,
+    "rtp": 0.8796296296296297,
+    "house_edge": 0.12037037037037036,
+    "fair_odds": 20.6
+   },
+   {
+    "bet": "total_7",
+    "win_outcomes": 15,
+    "p_win": "5/72",
+    "odds": 12,
+    "rtp": 0.9027777777777778,
+    "house_edge": 0.09722222222222222,
+    "fair_odds": 13.4
+   },
+   {
+    "bet": "total_8",
+    "win_outcomes": 21,
+    "p_win": "7/72",
+    "odds": 8,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 9.285714285714286
+   },
+   {
+    "bet": "total_9",
+    "win_outcomes": 25,
+    "p_win": "25/216",
+    "odds": 7,
+    "rtp": 0.9259259259259259,
+    "house_edge": 0.07407407407407407,
+    "fair_odds": 7.64
+   },
+   {
+    "bet": "total_10",
+    "win_outcomes": 27,
+    "p_win": "1/8",
+    "odds": 6,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 7.0
+   },
+   {
+    "bet": "total_11",
+    "win_outcomes": 27,
+    "p_win": "1/8",
+    "odds": 6,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 7.0
+   },
+   {
+    "bet": "total_12",
+    "win_outcomes": 25,
+    "p_win": "25/216",
+    "odds": 7,
+    "rtp": 0.9259259259259259,
+    "house_edge": 0.07407407407407407,
+    "fair_odds": 7.64
+   },
+   {
+    "bet": "total_13",
+    "win_outcomes": 21,
+    "p_win": "7/72",
+    "odds": 8,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 9.285714285714286
+   },
+   {
+    "bet": "total_14",
+    "win_outcomes": 15,
+    "p_win": "5/72",
+    "odds": 12,
+    "rtp": 0.9027777777777778,
+    "house_edge": 0.09722222222222222,
+    "fair_odds": 13.4
+   },
+   {
+    "bet": "total_15",
+    "win_outcomes": 10,
+    "p_win": "5/108",
+    "odds": 18,
+    "rtp": 0.8796296296296297,
+    "house_edge": 0.12037037037037036,
+    "fair_odds": 20.6
+   },
+   {
+    "bet": "total_16",
+    "win_outcomes": 6,
+    "p_win": "1/36",
+    "odds": 31,
+    "rtp": 0.8888888888888888,
+    "house_edge": 0.1111111111111111,
+    "fair_odds": 35.0
+   },
+   {
+    "bet": "total_17",
+    "win_outcomes": 3,
+    "p_win": "1/72",
+    "odds": 62,
+    "rtp": 0.875,
+    "house_edge": 0.125,
+    "fair_odds": 71.0
+   },
+   {
+    "bet": "pair_12",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_13",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_14",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_15",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_16",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_23",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_24",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_25",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_26",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_34",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_35",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_36",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_45",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_46",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "pair_56",
+    "win_outcomes": 30,
+    "p_win": "5/36",
+    "odds": 6,
+    "rtp": 0.9722222222222222,
+    "house_edge": 0.027777777777777776,
+    "fair_odds": 6.2
+   },
+   {
+    "bet": "single_1",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_2",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_3",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_4",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_5",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   },
+   {
+    "bet": "single_6",
+    "win_outcomes": 91,
+    "p_win": "91/216",
+    "odds": "1/2/12",
+    "rtp": 0.9629629629629629,
+    "house_edge": 0.037037037037037035,
+    "fair_odds": null
+   }
+  ]
+ },
+ "strategies": {
+  "venue_table_guide_180_11": {
+   "five_specific_triples_A$1": {
+    "stake_per_round": 5,
+    "ev_per_round": -0.8101851851851852,
+    "expected_loss_pct_of_stake": 0.16203703703703703,
+    "p_win_round": 0.023148148148148147,
+    "per_round_distribution": {
+     "-5": "211/216",
+     "176": "5/216"
+    },
+    "rounds_20": {
+     "mean_ending": 83.79629629629629,
+     "p_profitable": 0.37400036075113324,
+     "p_cannot_fund": 0.0,
+     "p_any_winning_round": 0.37400036075113324,
+     "p_double": 0.3146639020545582,
+     "total_prob": 1.0000000000000002,
+     "expected_loss_vs_start": 16.20370370370371
+    },
+    "p_at_least_one_winning_round_closed_form_20": 0.3740003607511332,
+    "rounds_50": {
+     "mean_ending": 74.70600975026183,
+     "p_profitable": 0.22705605815312097,
+     "p_cannot_fund": 0.6259996392488668,
+     "p_any_winning_round": 0.37400036075113335,
+     "p_double": 0.34461150023153087,
+     "total_prob": 1.0000000000000002,
+     "expected_loss_vs_start": 25.293990249738172
+    },
+    "p_at_least_one_winning_round_closed_form_50": 0.689947521518194,
+    "rounds_100": {
+     "mean_ending": 64.4911100620167,
+     "p_profitable": 0.18707398292057228,
+     "p_cannot_fund": 0.8129260170794277,
+     "p_any_winning_round": 0.3740003607511333,
+     "p_double": 0.3473406856328257,
+     "total_prob": 1.0000000000000004,
+     "expected_loss_vs_start": 35.5088899379833
+    },
+    "p_at_least_one_winning_round_closed_form_100": 0.9038674605872893,
+    "rounds_200": {
+     "mean_ending": 52.100207745690525,
+     "p_profitable": 0.11016091040985387,
+     "p_cannot_fund": 0.8723298256948223,
+     "p_any_winning_round": 0.37400036075113335,
+     "p_double": 0.34737827028203255,
+     "total_prob": 1.0000000000000004,
+     "expected_loss_vs_start": 47.899792254309475
+    },
+    "p_at_least_one_winning_round_closed_form_200": 0.9907585348660636
+   },
+   "six_specific_triples_A$1": {
+    "stake_per_round": 6,
+    "ev_per_round": -0.9722222222222222,
+    "expected_loss_pct_of_stake": 0.16203703703703703,
+    "p_win_round": 0.027777777777777776,
+    "per_round_distribution": {
+     "-6": "35/36",
+     "175": "1/36"
+    },
+    "rounds_20": {
+     "mean_ending": 83.03340110533831,
+     "p_profitable": 0.36283971577015073,
+     "p_cannot_fund": 0.6371602842298493,
+     "p_any_winning_round": 0.36283971577015073,
+     "p_double": 0.3140459786546051,
+     "total_prob": 0.9999999999999997,
+     "expected_loss_vs_start": 16.966598894661686
+    },
+    "p_at_least_one_winning_round_closed_form_20": 0.43073973365196716,
+    "rounds_50": {
+     "mean_ending": 72.93708685360355,
+     "p_profitable": 0.23773694079724372,
+     "p_cannot_fund": 0.7622630592027563,
+     "p_any_winning_round": 0.3628397157701507,
+     "p_double": 0.3375866258987399,
+     "total_prob": 0.9999999999999996,
+     "expected_loss_vs_start": 27.062913146396454
+    },
+    "p_at_least_one_winning_round_closed_form_50": 0.7555009482345909,
+    "rounds_100": {
+     "mean_ending": 62.63200073715393,
+     "p_profitable": 0.14032805264250764,
+     "p_cannot_fund": 0.8182339240511937,
+     "p_any_winning_round": 0.36283971577015056,
+     "p_double": 0.33849318838371095,
+     "total_prob": 0.9999999999999994,
+     "expected_loss_vs_start": 37.36799926284607
+    },
+    "p_at_least_one_winning_round_closed_form_100": 0.9402202136858158,
+    "rounds_200": {
+     "mean_ending": 50.04025041887874,
+     "p_profitable": 0.09449932251856431,
+     "p_cannot_fund": 0.9055006774814356,
+     "p_any_winning_round": 0.36283971577015045,
+     "p_double": 0.33850059641336694,
+     "total_prob": 0.9999999999999993,
+     "expected_loss_vs_start": 49.95974958112126
+    },
+    "p_at_least_one_winning_round_closed_form_200": 0.9964263771482305
+   },
+   "six_mixed_positions_A$6 (any triple, total 4, total 17, double 6, pair 1&6, single 1)": {
+    "stake_per_round": 6,
+    "ev_per_round": -0.5370370370370371,
+    "expected_loss_pct_of_stake": 0.08950617283950617,
+    "p_win_round": 0.2361111111111111,
+    "per_round_distribution": {
+     "-6": "1/2",
+     "-4": "2/9",
+     "-3": "1/24",
+     "3": "1/9",
+     "4": "1/72",
+     "6": "1/24",
+     "15": "1/72",
+     "26": "1/54",
+     "38": "1/216",
+     "39": "1/216",
+     "60": "1/72",
+     "69": "1/72"
+    },
+    "rounds_20": {
+     "mean_ending": 89.26867036213932,
+     "p_profitable": 0.3743539321295126,
+     "p_cannot_fund": 0.01155763669018066,
+     "p_any_winning_round": 0.9929674843156486,
+     "p_double": 0.07976674875726933,
+     "total_prob": 0.9999999999999996,
+     "expected_loss_vs_start": 10.731329637860682
+    },
+    "p_at_least_one_winning_round_closed_form_20": 0.9954227581374284,
+    "rounds_50": {
+     "mean_ending": 76.62043612683293,
+     "p_profitable": 0.337406639123415,
+     "p_cannot_fund": 0.3633903545172847,
+     "p_any_winning_round": 0.9929845835675263,
+     "p_double": 0.18618504691359986,
+     "total_prob": 0.999999999999999,
+     "expected_loss_vs_start": 23.379563873167072
+    },
+    "p_at_least_one_winning_round_closed_form_50": 0.9999985825437828,
+    "rounds_100": {
+     "mean_ending": 63.27461442592867,
+     "p_profitable": 0.2642195735733068,
+     "p_cannot_fund": 0.6009509126108512,
+     "p_any_winning_round": 0.9929845835675264,
+     "p_double": 0.2649907370907684,
+     "total_prob": 0.9999999999999983,
+     "expected_loss_vs_start": 36.72538557407133
+    },
+    "p_at_least_one_winning_round_closed_form_100": 0.9999999999979908,
+    "rounds_200": {
+     "mean_ending": 47.416253608011914,
+     "p_profitable": 0.1721996471670545,
+     "p_cannot_fund": 0.7761771468275909,
+     "p_any_winning_round": 0.9929845835675264,
+     "p_double": 0.29967978506743015,
+     "total_prob": 0.9999999999999976,
+     "expected_loss_vs_start": 52.583746391988086
+    },
+    "p_at_least_one_winning_round_closed_form_200": 1.0
+   },
+   "any_triple_A$1": {
+    "stake_per_round": 1,
+    "ev_per_round": -0.1111111111111111,
+    "expected_loss_pct_of_stake": 0.1111111111111111,
+    "p_win_round": 0.027777777777777776,
+    "per_round_distribution": {
+     "-1": "35/36",
+     "31": "1/36"
+    },
+    "rounds_20": {
+     "mean_ending": 97.77777777777777,
+     "p_profitable": 0.4307397336519671,
+     "p_cannot_fund": 0.0,
+     "p_any_winning_round": 0.4307397336519671,
+     "p_double": 0.0020187074040842233,
+     "total_prob": 0.9999999999999996,
+     "expected_loss_vs_start": 2.2222222222222285
+    },
+    "p_at_least_one_winning_round_closed_form_20": 0.43073973365196716,
+    "rounds_50": {
+     "mean_ending": 94.44444444444444,
+     "p_profitable": 0.40621658856972054,
+     "p_cannot_fund": 0.0,
+     "p_any_winning_round": 0.7555009482345908,
+     "p_double": 0.0157594439778241,
+     "total_prob": 0.9999999999999991,
+     "expected_loss_vs_start": 5.555555555555557
+    },
+    "p_at_least_one_winning_round_closed_form_50": 0.7555009482345909,
+    "rounds_100": {
+     "mean_ending": 88.88888888888887,
+     "p_profitable": 0.30240649358264204,
+     "p_cannot_fund": 0.0,
+     "p_any_winning_round": 0.9402202136858158,
+     "p_double": 0.054504482856787405,
+     "total_prob": 0.9999999999999982,
+     "expected_loss_vs_start": 11.111111111111128
+    },
+    "p_at_least_one_winning_round_closed_form_100": 0.9402202136858158,
+    "rounds_200": {
+     "mean_ending": 79.25424083955913,
+     "p_profitable": 0.3194054840969925,
+     "p_cannot_fund": 0.2534897954929674,
+     "p_any_winning_round": 0.9402202136858157,
+     "p_double": 0.12450064269844045,
+     "total_prob": 0.999999999999997,
+     "expected_loss_vs_start": 20.74575916044087
+    },
+    "p_at_least_one_winning_round_closed_form_200": 0.9964263771482305
+   },
+   "big_A$1": {
+    "stake_per_round": 1,
+    "ev_per_round": -0.027777777777777776,
+    "expected_loss_pct_of_stake": 0.027777777777777776,
+    "p_win_round": 0.4861111111111111,
+    "per_round_distribution": {
+     "-1": "37/72",
+     "1": "35/72"
+    },
+    "rounds_20": {
+     "mean_ending": 99.44444444444444,
+     "p_profitable": 0.36374835144146855,
+     "p_cannot_fund": 0.0,
+     "p_any_winning_round": 0.9999983503775715,
+     "p_double": 0.0,
+     "total_prob": 0.9999999999999988,
+     "expected_loss_vs_start": 0.5555555555555571
+    },
+    "p_at_least_one_winning_round_closed_form_20": 0.9999983503775715,
+    "rounds_50": {
+     "mean_ending": 98.61111111111111,
+     "p_profitable": 0.3674452141670266,
+     "p_cannot_fund": 0.0,
+     "p_any_winning_round": 0.9999999999999964,
+     "p_double": 0.0,
+     "total_prob": 0.9999999999999971,
+     "expected_loss_vs_start": 1.3888888888888857
+    },
+    "p_at_least_one_winning_round_closed_form_50": 0.9999999999999966,
+    "rounds_100": {
+     "mean_ending": 97.22222222222223,
+     "p_profitable": 0.3525491751864323,
+     "p_cannot_fund": 0.0,
+     "p_any_winning_round": 1.0,
+     "p_double": 4.715793634572625e-32,
+     "total_prob": 0.9999999999999943,
+     "expected_loss_vs_start": 2.7777777777777715
+    },
+    "p_at_least_one_winning_round_closed_form_100": 1.0,
+    "rounds_200": {
+     "mean_ending": 94.44444444444571,
+     "p_profitable": 0.32129189654365775,
+     "p_cannot_fund": 6.210338714590643e-12,
+     "p_any_winning_round": 1.0,
+     "p_double": 3.2096767916054394e-14,
+     "total_prob": 0.9999999999999887,
+     "expected_loss_vs_start": 5.555555555554292
+    },
+    "p_at_least_one_winning_round_closed_form_200": 1.0
+   }
+  },
+  "electronic_clause_190_12": {
+   "five_specific_triples_A$1": {
+    "stake_per_round": 5,
+    "ev_per_round": -0.5787037037037037,
+    "expected_loss_pct_of_stake": 0.11574074074074074,
+    "p_win_round": 0.023148148148148147,
+    "per_round_distribution": {
+     "-5": "211/216",
+     "186": "5/216"
+    },
+    "rounds_20": {
+     "mean_ending": 88.42592592592592,
+     "p_profitable": 0.37400036075113324,
+     "p_cannot_fund": 0.0,
+     "p_any_winning_round": 0.37400036075113324,
+     "p_double": 0.34433213140284574,
+     "total_prob": 1.0000000000000002,
+     "expected_loss_vs_start": 11.574074074074076
+    },
+    "p_at_least_one_winning_round_closed_form_20": 0.3740003607511332,
+    "rounds_50": {
+     "mean_ending": 81.93286410732988,
+     "p_profitable": 0.22705605815312097,
+     "p_cannot_fund": 0.6259996392488668,
+     "p_any_winning_round": 0.37400036075113335,
+     "p_double": 0.3593059304913321,
+     "total_prob": 1.0000000000000002,
+     "expected_loss_vs_start": 18.067135892670123
+    },
+    "p_at_least_one_winning_round_closed_form_50": 0.689947521518194,
+    "rounds_100": {
+     "mean_ending": 74.20279998817288,
+     "p_profitable": 0.19584354841069415,
+     "p_cannot_fund": 0.8041564515893058,
+     "p_any_winning_round": 0.3740003607511333,
+     "p_double": 0.36156920554425787,
+     "total_prob": 1.0000000000000004,
+     "expected_loss_vs_start": 25.797200011827115
+    },
+    "p_at_least_one_winning_round_closed_form_100": 0.9038674605872893,
+    "rounds_200": {
+     "mean_ending": 64.53117443867004,
+     "p_profitable": 0.11776394843023344,
+     "p_cannot_fund": 0.860901942500643,
+     "p_any_winning_round": 0.3740003607511334,
+     "p_double": 0.36157473279541014,
+     "total_prob": 1.0000000000000004,
+     "expected_loss_vs_start": 35.468825561329965
+    },
+    "p_at_least_one_winning_round_closed_form_200": 0.9907585348660636
+   },
+   "six_specific_triples_A$1": {
+    "stake_per_round": 6,
+    "ev_per_round": -0.6944444444444444,
+    "expected_loss_pct_of_stake": 0.11574074074074074,
+    "p_win_round": 0.027777777777777776,
+    "per_round_distribution": {
+     "-6": "35/36",
+     "185": "1/36"
+    },
+    "rounds_20": {
+     "mean_ending": 87.88100078952735,
+     "p_profitable": 0.36283971577015073,
+     "p_cannot_fund": 0.6371602842298493,
+     "p_any_winning_round": 0.36283971577015073,
+     "p_double": 0.3465751367316355,
+     "total_prob": 0.9999999999999997,
+     "expected_loss_vs_start": 12.118999210472651
+    },
+    "p_at_least_one_winning_round_closed_form_20": 0.43073973365196716,
+    "rounds_50": {
+     "mean_ending": 80.48607497588075,
+     "p_profitable": 0.24459056504344462,
+     "p_cannot_fund": 0.7554094349565554,
+     "p_any_winning_round": 0.3628397157701507,
+     "p_double": 0.35524955278706594,
+     "total_prob": 0.9999999999999996,
+     "expected_loss_vs_start": 19.513925024119246
+    },
+    "p_at_least_one_winning_round_closed_form_50": 0.7555009482345909,
+    "rounds_100": {
+     "mean_ending": 72.74582185691268,
+     "p_profitable": 0.14501459642000997,
+     "p_cannot_fund": 0.8095876229994691,
+     "p_any_winning_round": 0.36283971577015056,
+     "p_double": 0.3553606303071902,
+     "total_prob": 0.9999999999999994,
+     "expected_loss_vs_start": 27.254178143087316
+    },
+    "p_at_least_one_winning_round_closed_form_100": 0.9402202136858158,
+    "rounds_200": {
+     "mean_ending": 62.64601007727032,
+     "p_profitable": 0.10399371908386511,
+     "p_cannot_fund": 0.8806022593972056,
+     "p_any_winning_round": 0.3628397157701505,
+     "p_double": 0.3553613829293251,
+     "total_prob": 0.9999999999999992,
+     "expected_loss_vs_start": 37.35398992272968
+    },
+    "p_at_least_one_winning_round_closed_form_200": 0.9964263771482305
+   },
+   "six_mixed_positions_A$6 (any triple, total 4, total 17, double 6, pair 1&6, single 1)": {
+    "stake_per_round": 6,
+    "ev_per_round": -0.46296296296296297,
+    "expected_loss_pct_of_stake": 0.07716049382716049,
+    "p_win_round": 0.2361111111111111,
+    "per_round_distribution": {
+     "-6": "1/2",
+     "-4": "2/9",
+     "-3": "1/24",
+     "3": "1/9",
+     "4": "1/72",
+     "7": "1/24",
+     "16": "1/72",
+     "26": "1/54",
+     "39": "1/108",
+     "60": "1/72",
+     "70": "1/72"
+    },
+    "rounds_20": {
+     "mean_ending": 90.7488033513424,
+     "p_profitable": 0.3843587518584228,
+     "p_cannot_fund": 0.011448752985512449,
+     "p_any_winning_round": 0.9929674843156486,
+     "p_double": 0.08378186751941435,
+     "total_prob": 0.9999999999999996,
+     "expected_loss_vs_start": 9.251196648657597
+    },
+    "p_at_least_one_winning_round_closed_form_20": 0.9954227581374284,
+    "rounds_50": {
+     "mean_ending": 79.72813477256136,
+     "p_profitable": 0.35216952108409966,
+     "p_cannot_fund": 0.3501533722317956,
+     "p_any_winning_round": 0.9929845835675264,
+     "p_double": 0.19632641981217447,
+     "total_prob": 0.999999999999999,
+     "expected_loss_vs_start": 20.27186522743864
+    },
+    "p_at_least_one_winning_round_closed_form_50": 0.9999985825437828,
+    "rounds_100": {
+     "mean_ending": 67.83250124663428,
+     "p_profitable": 0.28242297120395926,
+     "p_cannot_fund": 0.581854344593375,
+     "p_any_winning_round": 0.9929845835675263,
+     "p_double": 0.28054255022589025,
+     "total_prob": 0.9999999999999984,
+     "expected_loss_vs_start": 32.16749875336572
+    },
+    "p_at_least_one_winning_round_closed_form_100": 0.9999999999979908,
+    "rounds_200": {
+     "mean_ending": 53.215234949298804,
+     "p_profitable": 0.19155733329860186,
+     "p_cannot_fund": 0.7553156546107331,
+     "p_any_winning_round": 0.9929845835675264,
+     "p_double": 0.3182418435310119,
+     "total_prob": 0.999999999999998,
+     "expected_loss_vs_start": 46.784765050701196
+    },
+    "p_at_least_one_winning_round_closed_form_200": 1.0
+   },
+   "any_triple_A$1": {
+    "stake_per_round": 1,
+    "ev_per_round": -0.1111111111111111,
+    "expected_loss_pct_of_stake": 0.1111111111111111,
+    "p_win_round": 0.027777777777777776,
+    "per_round_distribution": {
+     "-1": "35/36",
+     "31": "1/36"
+    },
+    "rounds_20": {
+     "mean_ending": 97.77777777777777,
+     "p_profitable": 0.4307397336519671,
+     "p_cannot_fund": 0.0,
+     "p_any_winning_round": 0.4307397336519671,
+     "p_double": 0.0020187074040842233,
+     "total_prob": 0.9999999999999996,
+     "expected_loss_vs_start": 2.2222222222222285
+    },
+    "p_at_least_one_winning_round_closed_form_20": 0.43073973365196716,
+    "rounds_50": {
+     "mean_ending": 94.44444444444444,
+     "p_profitable": 0.40621658856972054,
+     "p_cannot_fund": 0.0,
+     "p_any_winning_round": 0.7555009482345908,
+     "p_double": 0.0157594439778241,
+     "total_prob": 0.9999999999999991,
+     "expected_loss_vs_start": 5.555555555555557
+    },
+    "p_at_least_one_winning_round_closed_form_50": 0.7555009482345909,
+    "rounds_100": {
+     "mean_ending": 88.88888888888887,
+     "p_profitable": 0.30240649358264204,
+     "p_cannot_fund": 0.0,
+     "p_any_winning_round": 0.9402202136858158,
+     "p_double": 0.054504482856787405,
+     "total_prob": 0.9999999999999982,
+     "expected_loss_vs_start": 11.111111111111128
+    },
+    "p_at_least_one_winning_round_closed_form_100": 0.9402202136858158,
+    "rounds_200": {
+     "mean_ending": 79.25424083955913,
+     "p_profitable": 0.3194054840969925,
+     "p_cannot_fund": 0.2534897954929674,
+     "p_any_winning_round": 0.9402202136858157,
+     "p_double": 0.12450064269844045,
+     "total_prob": 0.999999999999997,
+     "expected_loss_vs_start": 20.74575916044087
+    },
+    "p_at_least_one_winning_round_closed_form_200": 0.9964263771482305
+   },
+   "big_A$1": {
+    "stake_per_round": 1,
+    "ev_per_round": -0.027777777777777776,
+    "expected_loss_pct_of_stake": 0.027777777777777776,
+    "p_win_round": 0.4861111111111111,
+    "per_round_distribution": {
+     "-1": "37/72",
+     "1": "35/72"
+    },
+    "rounds_20": {
+     "mean_ending": 99.44444444444444,
+     "p_profitable": 0.36374835144146855,
+     "p_cannot_fund": 0.0,
+     "p_any_winning_round": 0.9999983503775715,
+     "p_double": 0.0,
+     "total_prob": 0.9999999999999988,
+     "expected_loss_vs_start": 0.5555555555555571
+    },
+    "p_at_least_one_winning_round_closed_form_20": 0.9999983503775715,
+    "rounds_50": {
+     "mean_ending": 98.61111111111111,
+     "p_profitable": 0.3674452141670266,
+     "p_cannot_fund": 0.0,
+     "p_any_winning_round": 0.9999999999999964,
+     "p_double": 0.0,
+     "total_prob": 0.9999999999999971,
+     "expected_loss_vs_start": 1.3888888888888857
+    },
+    "p_at_least_one_winning_round_closed_form_50": 0.9999999999999966,
+    "rounds_100": {
+     "mean_ending": 97.22222222222223,
+     "p_profitable": 0.3525491751864323,
+     "p_cannot_fund": 0.0,
+     "p_any_winning_round": 1.0,
+     "p_double": 4.715793634572625e-32,
+     "total_prob": 0.9999999999999943,
+     "expected_loss_vs_start": 2.7777777777777715
+    },
+    "p_at_least_one_winning_round_closed_form_100": 1.0,
+    "rounds_200": {
+     "mean_ending": 94.44444444444571,
+     "p_profitable": 0.32129189654365775,
+     "p_cannot_fund": 6.210338714590643e-12,
+     "p_any_winning_round": 1.0,
+     "p_double": 3.2096767916054394e-14,
+     "total_prob": 0.9999999999999887,
+     "expected_loss_vs_start": 5.555555555554292
+    },
+    "p_at_least_one_winning_round_closed_form_200": 1.0
+   }
+  }
+ },
+ "simulator_crosscheck": {
+  "comparisons": [
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "five-triples",
+    "metric": "mean ending (A$)",
+    "exact": 64.4911100620167,
+    "simulated": 64.385334,
+    "z": -0.6580621978093374
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "five-triples",
+    "metric": "P(profitable)",
+    "exact": 0.18707398292057228,
+    "simulated": 0.186797,
+    "z": -0.710265601945944
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "five-triples",
+    "metric": "P(\u22651 winning round)",
+    "exact": 0.3740003607511333,
+    "simulated": 0.374193,
+    "z": 0.3981270850690596
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "five-triples",
+    "metric": "P(cannot fund)",
+    "exact": 0.8129260170794277,
+    "simulated": 0.813203,
+    "z": 0.7102656019460152
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "five-triples",
+    "metric": "P(doubles ever)",
+    "exact": 0.3473406856328257,
+    "simulated": 0.347172,
+    "z": -0.35428845131366493
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "six-triples",
+    "metric": "mean ending (A$)",
+    "exact": 62.63200073715393,
+    "simulated": 62.490286999999995,
+    "z": -0.8807198791113967
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "six-triples",
+    "metric": "P(profitable)",
+    "exact": 0.14032805264250764,
+    "simulated": 0.139987,
+    "z": -0.9819351170382163
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "six-triples",
+    "metric": "P(\u22651 winning round)",
+    "exact": 0.36283971577015056,
+    "simulated": 0.362535,
+    "z": -0.6337429971593261
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "six-triples",
+    "metric": "P(cannot fund)",
+    "exact": 0.8182339240511937,
+    "simulated": 0.81852,
+    "z": 0.7417989094385801
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "six-triples",
+    "metric": "P(doubles ever)",
+    "exact": 0.33849318838371095,
+    "simulated": 0.338358,
+    "z": -0.285691453525781
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "six-mixed-a6",
+    "metric": "mean ending (A$)",
+    "exact": 63.27461442592867,
+    "simulated": 63.278468000000004,
+    "z": 0.04000339169258187
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "six-mixed-a6",
+    "metric": "P(profitable)",
+    "exact": 0.2642195735733068,
+    "simulated": 0.264295,
+    "z": 0.1710672700393585
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "six-mixed-a6",
+    "metric": "P(\u22651 winning round)",
+    "exact": 0.9929845835675264,
+    "simulated": 0.992952,
+    "z": -0.3903917686001215
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "six-mixed-a6",
+    "metric": "P(cannot fund)",
+    "exact": 0.6009509126108512,
+    "simulated": 0.60088,
+    "z": -0.14480741969973643
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "six-mixed-a6",
+    "metric": "P(doubles ever)",
+    "exact": 0.2649907370907684,
+    "simulated": 0.26491,
+    "z": -0.18294112418184338
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "any-triple",
+    "metric": "mean ending (A$)",
+    "exact": 88.88888888888887,
+    "simulated": 88.86352000000001,
+    "z": -0.4826186465348255
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "any-triple",
+    "metric": "P(profitable)",
+    "exact": 0.30240649358264204,
+    "simulated": 0.302039,
+    "z": -0.8001160618500496
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "any-triple",
+    "metric": "P(\u22651 winning round)",
+    "exact": 0.9402202136858158,
+    "simulated": 0.94023,
+    "z": 0.04127881138565107
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "any-triple",
+    "metric": "P(cannot fund)",
+    "exact": 0.0,
+    "simulated": 0,
+    "z": 0.0
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "any-triple",
+    "metric": "P(doubles ever)",
+    "exact": 0.054504482856787405,
+    "simulated": 0.054255,
+    "z": -1.098992831743936
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "big-flat",
+    "metric": "mean ending (A$)",
+    "exact": 97.22222222222223,
+    "simulated": 97.216126,
+    "z": -0.6102912076593249
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "big-flat",
+    "metric": "P(profitable)",
+    "exact": 0.3525491751864323,
+    "simulated": 0.352081,
+    "z": -0.9799302094803611
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "big-flat",
+    "metric": "P(\u22651 winning round)",
+    "exact": 1.0,
+    "simulated": 1,
+    "z": 0.0
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "big-flat",
+    "metric": "P(cannot fund)",
+    "exact": 0.0,
+    "simulated": 0,
+    "z": 0.0
+   },
+   {
+    "profile": "qld-sch8a-electronic-diagram",
+    "strategy": "big-flat",
+    "metric": "P(doubles ever)",
+    "exact": 4.715793634572625e-32,
+    "simulated": 0,
+    "z": -4.7157936345726245e-23
+   },
+   {
+    "profile": "qld-sch8a-electronic-clause",
+    "strategy": "five-triples",
+    "metric": "mean ending (A$)",
+    "exact": 74.20279998817288,
+    "simulated": 74.083123,
+    "z": -0.6734190099903407
+   },
+   {
+    "profile": "qld-sch8a-electronic-clause",
+    "strategy": "five-triples",
+    "metric": "P(profitable)",
+    "exact": 0.19584354841069415,
+    "simulated": 0.19551,
+    "z": -0.8404927385526593
+   },
+   {
+    "profile": "qld-sch8a-electronic-clause",
+    "strategy": "five-triples",
+    "metric": "P(\u22651 winning round)",
+    "exact": 0.3740003607511333,
+    "simulated": 0.374193,
+    "z": 0.3981270850690596
+   },
+   {
+    "profile": "qld-sch8a-electronic-clause",
+    "strategy": "five-triples",
+    "metric": "P(cannot fund)",
+    "exact": 0.8041564515893058,
+    "simulated": 0.80449,
+    "z": 0.8404927385527992
+   },
+   {
+    "profile": "qld-sch8a-electronic-clause",
+    "strategy": "five-triples",
+    "metric": "P(doubles ever)",
+    "exact": 0.36156920554425787,
+    "simulated": 0.361583,
+    "z": 0.02871123931977926
+   },
+   {
+    "profile": "qld-sch8a-electronic-clause",
+    "strategy": "six-triples",
+    "metric": "mean ending (A$)",
+    "exact": 72.74582185691268,
+    "simulated": 72.602502,
+    "z": -0.7982407246779322
+   },
+   {
+    "profile": "qld-sch8a-electronic-clause",
+    "strategy": "six-triples",
+    "metric": "P(profitable)",
+    "exact": 0.14501459642000997,
+    "simulated": 0.14471,
+    "z": -0.8650467629207772
+   },
+   {
+    "profile": "qld-sch8a-electronic-clause",
+    "strategy": "six-triples",
+    "metric": "P(\u22651 winning round)",
+    "exact": 0.36283971577015056,
+    "simulated": 0.362535,
+    "z": -0.6337429971593261
+   },
+   {
+    "profile": "qld-sch8a-electronic-clause",
+    "strategy": "six-triples",
+    "metric": "P(cannot fund)",
+    "exact": 0.8095876229994691,
+    "simulated": 0.809873,
+    "z": 0.7268410576620191
+   },
+   {
+    "profile": "qld-sch8a-electronic-clause",
+    "strategy": "six-triples",
+    "metric": "P(doubles ever)",
+    "exact": 0.3553606303071902,
+    "simulated": 0.3551,
+    "z": -0.5445425834744346
+   }
+  ],
+  "max_abs_z": 1.098992831743936
+ }
+}

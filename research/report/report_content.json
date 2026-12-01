@@ -1,0 +1,4000 @@
+{
+ "meta": {
+  "title": "Queensland Sic Bo Research Report",
+  "subtitle": "The Star Gold Coast and The Star Brisbane — games, rules, payouts, results availability and application audit",
+  "date": "30 November 2026",
+  "status": "Research findings — public sources only; virtual-money application support",
+  "sections": [
+   "2. Executive summary",
+   "3. Research methodology",
+   "4. The Star Gold Coast findings",
+   "5. The Star Brisbane findings",
+   "6. Game manufacturer and equipment identification",
+   "7. Queensland regulatory framework",
+   "8. Verified betting mechanics",
+   "9. Complete payout tables",
+   "10. Probability calculations",
+   "11. Live API investigation",
+   "12. Alternative result sources",
+   "13. API technical documentation",
+   "14. Interface reference materials",
+   "15. Game lifecycle diagrams",
+   "16. Mathematical simulation methodology",
+   "17. Existing application audit",
+   "18. Recommended development changes",
+   "19. Research limitations and final feasibility assessment",
+   "20. Complete references and appendices"
+  ],
+  "audit_ids": [
+   "A1",
+   "A2",
+   "A3",
+   "A4",
+   "A5",
+   "A6",
+   "A7",
+   "A8",
+   "A9",
+   "A10",
+   "A11",
+   "A12",
+   "A13",
+   "A14",
+   "A15",
+   "A16",
+   "A17",
+   "A18"
+  ],
+  "evidence_count": 67,
+  "disclaimer": "This report is educational research for a virtual-money simulator. It is not legal advice, gambling advice or an endorsement of gambling. It contains no credentials. Not affiliated with The Star or any casino operator."
+ },
+ "blocks": [
+  {
+   "t": "h1",
+   "text": "2. Executive summary"
+  },
+  {
+   "t": "p",
+   "text": "This report documents an evidence-based investigation of the Sic Bo games offered by **The Star Gold Coast** and **The Star Brisbane**, performed on **30 November 2026** using public sources only. Its purpose is to make a virtual-money simulator behave as closely as the evidence allows to the real games. No real-money gambling is involved, and no restricted system, credential or private network was accessed."
+  },
+  {
+   "t": "h3",
+   "text": "Headline findings"
+  },
+  {
+   "t": "numbered",
+   "items": [
+    "**Both venues publish the same Sic Bo pay table for the dealer table.** Each venue's own how-to-play guide (PDFs dated 2025-06, page 2, 'Sic-bo with an automatic tumbler') prints: specific triple 180:1, any triple 31:1, specific double 11:1, totals 62/31/18/12/8/7/6 (symmetric), two-dice combination 6:1, single number 1/2/12:1, Small and Big 1:1. Neither lists Odd/Even or four-number bets. **VERIFIED** (evidence E031, E032, E036). An earlier phase of this project missed both documents' second pages; this corrects it.",
+    "**The venues' own statement of house margin checks out exactly.** The guides say margins range from 2.8% (Big, Small, two-dice combinations) to 16.2% (specific triple). Exact enumeration gives 2.78% and 16.20%. The statement also implies a triple **counts** as a win on its double (otherwise a double's edge, 16.67%, would exceed the printed maximum). **VERIFIED / CORROBORATED** (E033, E062).",
+    "**Electronic Sic Bo's pay table is contested inside Queensland's own rule.** Schedule 8(a) clause 6 says doubles pay 12:1 and triples 190:1, while the clause's Diagram 8(a) and the venue guide print 11:1 and 180:1. New evidence favours 190:1 / 12:1 for Aruze-type electronic games: The Star's own NSW-approved rules for the Aruze Sic Bo Electronic Table Game (2016) and Crown Melbourne's Lucky Sic Bo rules (2025) both use 190/12. For the Gold Coast's Lucky Sic Bo this is **PROVISIONAL**, not verified (E006, E007, E052, E053, E060, E061).",
+    "**Lucky Sic Bo is an Aruze Gaming product line, but no document names Aruze at The Star.** Trade press (2017) attributes 'Lucky Sic Bo' and its live shooter button to Aruze; Crown Perth's rules define it as a product of Aruze Gaming Australia Pty Ltd. The Gold Coast page confirms an exclusive shooter-format electronic game. The supplier link is **PROVISIONAL**; hardware model, software version and installation date are **UNKNOWN** (E037, E050, E051, E054, E056).",
+    "**No legitimate live or historical results feed exists for either venue.** No official API, licensed provider, manufacturer feed, public dataset or authorised research programme was found; third-party 'live result' sites cover unrelated online live-dealer games. Mode A (live results) should stay disabled; simulation and user-supplied replay remain the honest options (E080, E083, E084).",
+    "**Round timing is mostly unknown.** Verified: a countdown must be shown, bets lock at 'no more bets', and the shooter has 10 seconds before auto-roll. Unknown: the betting-window length, tumble time, announcement and settlement delays, and round duration (E008, E012, E070, E073).",
+    "**The mathematics is independently verified.** A separate Python implementation enumerates all 216 outcomes with exact fractions; the application's 1,000,000-session Monte Carlo agrees with exact dynamic-programming results on 35 comparisons (largest |z| = 1.10).",
+    "**The existing application has 18 audit findings**, none of which affects settlement arithmetic. The most important are the default electronic profile (180/11 vs the more probable 190/12), an outdated Brisbane profile and documentation, an overstated 'venue verified' label on the table profile, and missing Schedule 16 terminal display elements."
+   ]
+  },
+  {
+   "t": "figure",
+   "path": "figures/fig5_evidence_summary.png",
+   "caption": "Figure 1. Classification of the 67 register entries by topic. Unknown items concentrate in timing, equipment identity and live data.",
+   "width_in": 6.0
+  },
+  {
+   "t": "h3",
+   "text": "What can and cannot be replicated"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Aspect",
+    "Status",
+    "Basis"
+   ],
+   "rows": [
+    [
+     "Dealer-table betting rules and pay table (both venues)",
+     "Fully verified and implementable",
+     "Venue guides + Sch 8 + exact maths"
+    ],
+    [
+     "Electronic / Lucky Sic Bo pay table",
+     "Requires further evidence",
+     "Sch 8(a) clause vs diagram conflict; 190/12 more probable"
+    ],
+    [
+     "Interface element inventory",
+     "Partially verified",
+     "Regulator diagram (Qld) and NSW Aruze diagram; behaviours unknown"
+    ],
+    [
+     "Round timing",
+     "Requires further evidence",
+     "Only 10 s shooter window verified"
+    ],
+    [
+     "Actual live / historical Star results",
+     "Currently unavailable",
+     "No authorised feed or dataset"
+    ],
+    [
+     "Probability, bankroll and strategy simulation",
+     "Fully verified and implementable",
+     "Exact enumeration; Monte Carlo validated"
+    ]
+   ],
+   "widths": [
+    0.38,
+    0.24,
+    0.38
+   ],
+   "caption": "Table 1. Replication feasibility summary (full matrix in Section 19).",
+   "font": 8.5
+  },
+  {
+   "t": "h1",
+   "text": "3. Research methodology"
+  },
+  {
+   "t": "p",
+   "text": "The investigation followed the brief's standards: multiple independent sources, a recorded evidence trail, and five classification labels. Searching alone was never treated as sufficient: primary documents were retrieved and read, PDFs were rendered and inspected visually where text extraction was unreliable, and every number used in this report was recomputed."
+  },
+  {
+   "t": "h3",
+   "text": "Steps performed"
+  },
+  {
+   "t": "numbered",
+   "items": [
+    "Retrieved the Queensland Casino Gaming Rule (effective 24 Dec 2025) from the official dataset, extracted Schedules 8, 8(a) and 16 and compared the payout table with the rendered page and Diagram 8(a).",
+    "Rendered the Gold Coast and Brisbane websites in a real browser (the pages are JavaScript-rendered) and followed links to venue documents, including the Sic Bo how-to-play PDFs on both sites.",
+    "Retrieved OLGR's equipment standards (random number generators v1.4.1, fully automated table games v1.1, casino dice v1.5) and the OLGR casino-equipment page.",
+    "Searched for the equipment supplier and found Aruze's 'Lucky Sic Bo' (trade press), Crown Perth's product definitions, The Star's NSW rules for the Aruze Sic Bo Electronic Table Game, and Crown Melbourne's Lucky Sic Bo rules; each retrieved and read.",
+    "Searched for any API, feed, dataset, video, manual or brochure; tested public URLs and robots.txt; read the robots and terms pages.",
+    "Verified the mathematics independently in Python (exact fractions) and cross-checked the application's seeded Monte Carlo against exact dynamic-programming results.",
+    "Audited the existing application's source (read-only) against the verified facts.",
+    "Ran a quality-control pass over sources, numbers, cross-document consistency and file integrity (Section 15 of the brief; results in Appendix D)."
+   ]
+  },
+  {
+   "t": "table",
+   "header": [
+    "Label",
+    "Meaning",
+    "Count in register"
+   ],
+   "rows": [
+    [
+     "VERIFIED",
+     "Supported by authoritative evidence",
+     "42"
+    ],
+    [
+     "CORROBORATED",
+     "Supported by multiple credible sources",
+     "5"
+    ],
+    [
+     "PROVISIONAL",
+     "Plausible but not independently confirmed",
+     "6"
+    ],
+    [
+     "UNKNOWN",
+     "Insufficient evidence (including 'searched and found nothing')",
+     "13"
+    ],
+    [
+     "CONTRADICTED",
+     "Conflicting evidence exists",
+     "1"
+    ]
+   ],
+   "widths": [
+    0.2,
+    0.55,
+    0.25
+   ],
+   "caption": "Table 2. Classification scheme and register totals.",
+   "font": 8.5
+  },
+  {
+   "t": "h3",
+   "text": "Comparators are not Star Queensland evidence"
+  },
+  {
+   "t": "p",
+   "text": "Documents about The Star Sydney (NSW), Crown Melbourne and Crown Perth are used only to learn how the same product family is configured elsewhere. They are labelled **comparator** throughout, kept in a separate section of the rules file, and never used to upgrade a Queensland fact to VERIFIED. A Queensland-approved rule is likewise treated as what is legally permitted, not as proof of what a given terminal currently pays."
+  },
+  {
+   "t": "callout",
+   "kind": "note",
+   "text": "Corrections to earlier work: (1) both venues' Sic Bo guides have a second page containing the pay table, which an earlier summary overlooked; (2) The Star Brisbane does publish a Sic Bo guide, so the earlier statement that Brisbane showed no Sic Bo evidence was wrong. Both are fixed in the evidence register and flagged as audit findings."
+  },
+  {
+   "t": "h1",
+   "text": "4. The Star Gold Coast findings"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Finding",
+    "Class",
+    "Evidence",
+    "Detail"
+   ],
+   "rows": [
+    [
+     "Sic Bo listed among dice games",
+     "VERIFIED",
+     "E030",
+     "Gold Coast table-games > Dice Games lists Craps and Sic Bo."
+    ],
+    [
+     "Sic Bo guide with pay table",
+     "VERIFIED",
+     "E031",
+     "Page 2 of the 2025-06 guide: 'Sic-bo with an automatic tumbler'; dealer covers and tumbles; layout lights flash; 'no more bets' before the cover is lifted; winning bets illuminated."
+    ],
+    [
+     "Pay table (table game)",
+     "VERIFIED",
+     "E031, E033",
+     "180/31/11, totals 62-31-18-12-8-7-6, combination 6, single number 1/2/12, Small/Big 1:1. House margin statement verified by arithmetic."
+    ],
+    [
+     "No Odd/Even or four-number bet",
+     "VERIFIED",
+     "E036",
+     "Not listed in the guide's bet table."
+    ],
+    [
+     "Electronic terminal play exists",
+     "VERIFIED",
+     "E035",
+     "'Sic Bo is able to be played on an Electronic Terminal'; the terminal's help menu has instructions. No terminal pay table printed."
+    ],
+    [
+     "Lucky Sic Bo",
+     "VERIFIED",
+     "E037",
+     "Exclusive to The Star Gold Coast; players take turns hitting the shooter button; opposite Atrium Bar on the Main Gaming Floor."
+    ],
+    [
+     "Lucky Sic Bo pay table, limits, bonuses",
+     "UNKNOWN",
+     "E039, E058",
+     "Not published anywhere found."
+    ],
+    [
+     "Physical vs virtual dice for Lucky Sic Bo",
+     "PROVISIONAL",
+     "E038",
+     "Page wording ambiguous; the Aruze design uses a physical sealed tumbler with sensors."
+    ],
+    [
+     "Betting limits",
+     "UNKNOWN",
+     "E034, E071",
+     "Guide refers to table signage. Aggregator sites quote AUD 5–1,000 for sic bo tables but are undated and unverified."
+    ],
+    [
+     "Equipment model / software / install date",
+     "UNKNOWN",
+     "E056",
+     "No public source."
+    ]
+   ],
+   "widths": [
+    0.24,
+    0.17,
+    0.11,
+    0.48
+   ],
+   "caption": "Table 3. Gold Coast findings.",
+   "font": 8.5
+  },
+  {
+   "t": "p",
+   "text": "**Interpretation.** Two distinct Sic Bo experiences are documented: the dealer table (pay table verified) and electronic play, including the exclusive Lucky Sic Bo shooter game (existence verified; pay table inferred, see Section 9). The Casino Gaming Rule link on the venue site points to the official Queensland dataset, so there is no venue-hosted copy that could be out of date (E042)."
+  },
+  {
+   "t": "h1",
+   "text": "5. The Star Brisbane findings"
+  },
+  {
+   "t": "p",
+   "text": "Brisbane was investigated independently and not assumed to mirror the Gold Coast."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Finding",
+    "Class",
+    "Evidence",
+    "Detail"
+   ],
+   "rows": [
+    [
+     "Sic Bo guide with pay table",
+     "VERIFIED",
+     "E032",
+     "'TSB - Sic Bo.pdf' (2025-06) on the Brisbane how-to-play page; text identical to the Gold Coast guide apart from branding and guest-support contacts."
+    ],
+    [
+     "Pay table (table game)",
+     "VERIFIED",
+     "E032, E033",
+     "Identical to Gold Coast: 180/31/11, totals 62…6, combination 6, single number 1/2/12, Small/Big 1:1."
+    ],
+    [
+     "No Odd/Even or four-number bet",
+     "VERIFIED",
+     "E036",
+     "Not listed in the guide."
+    ],
+    [
+     "Electronic terminal play",
+     "VERIFIED",
+     "E035",
+     "Same one-sentence statement and help-menu note as the Gold Coast guide."
+    ],
+    [
+     "Lucky Sic Bo at Brisbane",
+     "UNKNOWN",
+     "E040",
+     "No mention on the casino, new-games, guides-and-rules or guides pages."
+    ],
+    [
+     "Manufacturer / model / version",
+     "UNKNOWN",
+     "E055",
+     "No public source."
+    ],
+    [
+     "Brisbane 'New Games' page",
+     "VERIFIED",
+     "E041",
+     "Lists LNW slot titles only; not evidence about table products."
+    ],
+    [
+     "Opening",
+     "context",
+     "—",
+     "The Star Brisbane's main gaming floor opened on 29 Aug 2024 (secondary reports); the venue is at Queen's Wharf."
+    ]
+   ],
+   "widths": [
+    0.24,
+    0.17,
+    0.11,
+    0.48
+   ],
+   "caption": "Table 4. Brisbane findings.",
+   "font": 8.5
+  },
+  {
+   "t": "callout",
+   "kind": "finding",
+   "text": "Do not assume the venues use identical machines. The two guides are textually identical because they come from one operator template; this verifies the dealer-table pay table at each venue but says nothing about equipment suppliers, software versions or terminal configuration at either."
+  },
+  {
+   "t": "h1",
+   "text": "6. Game manufacturer and equipment identification"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Question",
+    "Gold Coast",
+    "Brisbane",
+    "Evidence"
+   ],
+   "rows": [
+    [
+     "Commercial product name",
+     "'Lucky Sic Bo' (VERIFIED, E037); table game 'Sic Bo'",
+     "'Sic Bo' table guide; electronic product name UNKNOWN",
+     "E037, E032"
+    ],
+    [
+     "Manufacturer of Lucky Sic Bo",
+     "Aruze Gaming — PROVISIONAL (E054)",
+     "UNKNOWN",
+     "E050–E054"
+    ],
+    [
+     "Equipment supplier / distributor",
+     "UNKNOWN (Aruze Gaming Australia Pty Ltd is the Australian entity named by Crown Perth)",
+     "UNKNOWN",
+     "E051"
+    ],
+    [
+     "Hardware model / software version",
+     "UNKNOWN",
+     "UNKNOWN",
+     "E056, E055"
+    ],
+    [
+     "Installation date",
+     "UNKNOWN (page undated)",
+     "UNKNOWN",
+     "E056"
+    ],
+    [
+     "Gaming platform / terminal type",
+     "Player terminals with a shooter button; table-game layout",
+     "UNKNOWN",
+     "E037"
+    ],
+    [
+     "Physical or virtual dice",
+     "PROVISIONAL: physical dice in a sealed automated tumbler read by sensors (E038, E052, E053)",
+     "Dealer table uses an automatic tumbler (VERIFIED, E032)",
+     "E018"
+    ],
+    [
+     "Terminals share one outcome?",
+     "CORROBORATED: one tumbler serves all terminals; nominated shooter (E074)",
+     "UNKNOWN",
+     "E074"
+    ],
+    [
+     "Random payout multipliers?",
+     "UNKNOWN (E058)",
+     "UNKNOWN",
+     "E057, E058"
+    ],
+    [
+     "Results generated centrally or independently?",
+     "PROVISIONAL: result physical, read by sensors; displayed on all terminals",
+     "UNKNOWN",
+     "E075"
+    ],
+    [
+     "Operational status",
+     "Page live on 2026-11-30",
+     "Guide live on 2026-11-30",
+     "E037, E032"
+    ]
+   ],
+   "widths": [
+    0.22,
+    0.34,
+    0.26,
+    0.18
+   ],
+   "caption": "Table 5. Equipment identification matrix (UNKNOWN = no public evidence).",
+   "font": 8.5
+  },
+  {
+   "t": "h3",
+   "text": "Why Aruze is a candidate, and why it is not confirmed"
+  },
+  {
+   "t": "bullets",
+   "items": [
+    "**Trade press:** Inside Asian Gaming (28 Aug 2017) describes Dragon Sic Bo as 'the next step up from Aruze's Lucky Sic Bo – keeping the live shooter button that set Lucky Sic Bo apart' (E050).",
+    "**Regulator documents elsewhere:** Crown Perth's FATG rules define 'Lucky Sic Bo' as the named product developed by Aruze Gaming Australia Pty Ltd, alongside a separate 'Fusion Sic Bo' from SG Gaming ANZ Pty Ltd (E051). Crown Melbourne's rules define Lucky Sic Bo with a shooter button and dice recognition system (E053).",
+    "**Same operator group:** The Star Pty Limited in NSW has approved rules for the 'Aruze Sic Bo Electronic Table Game' (2016) (E052).",
+    "**Against confirmation:** no Queensland document, OLGR register or venue page names Aruze or any other manufacturer for either Queensland venue; Light & Wonder, Interblock, LT Game and Novomatic were investigated only as the brief required and no evidence ties them to either venue. Crown Perth's list shows at least two different suppliers' Sic Bo products exist in Australia, so the Gold Coast product could differ."
+   ]
+  },
+  {
+   "t": "p",
+   "text": "**To upgrade the identification:** an OLGR approval record or notice for the product, a supplier manual, or a photograph of the terminal's manufacturer plate. OLGR states equipment is submitted to its Technical Unit; no public register of approved electronic table games was found (E019)."
+  },
+  {
+   "t": "h1",
+   "text": "7. Queensland regulatory framework"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Instrument",
+    "Current version",
+    "What it establishes",
+    "Evidence"
+   ],
+   "rows": [
+    [
+     "Casino Gaming Rule (OLGR dataset)",
+     "Made 23 Dec 2025; effective 24 Dec 2025",
+     "Schedule 8 Sic-bo (table); Schedule 8(a) Electronic Sic Bo; Schedule 16 Electronic Table Games; Schedule 17 additional wagers",
+     "E001–E015"
+    ],
+    [
+     "Random number generators minimum technical requirements",
+     "v1.4.1",
+     "Independence, uniformity, unpredictability; nine statistical tests at 95% chi-squared; ≥100,000 results; dice are 'Mechanical RNGs'; results must not be generated until bets are closed",
+     "E016"
+    ],
+    [
+     "Minimum technical requirements for fully automated table games",
+     "v1.1 (incept 18 Feb 2025)",
+     "FATG appearance and rules must comply with the Casino Gaming Rule; central monitoring; non-electronic RNGs require prior OLGR consultation",
+     "E017"
+    ],
+    [
+     "Casino dice minimum technical requirements",
+     "v1.5 (24 Jun 2024)",
+     "Sic Bo dice: rounded corners, 15.70–16.10 mm or 24.00–24.13 mm, transparent cellulose, ±0.01524 mm, sets of three",
+     "E018"
+    ],
+    [
+     "OLGR casino equipment page",
+     "Updated 10 Sep 2025",
+     "Lists 11 requirement documents; equipment submitted to the Technical Unit; no public approvals register",
+     "E019"
+    ]
+   ],
+   "widths": [
+    0.24,
+    0.17,
+    0.49,
+    0.1
+   ],
+   "caption": "Table 6. Queensland instruments reviewed (current versions only).",
+   "font": 8.5
+  },
+  {
+   "t": "h3",
+   "text": "Can casinos choose between approved payout configurations?"
+  },
+  {
+   "t": "p",
+   "text": "The rule contains **two** operative pay tables that differ for electronic play (Schedule 8 s12 for the table; Schedule 8(a) s6 overriding doubles and triples for electronic terminals), plus a diagram that disagrees with the override. Schedule 16 s8 lets the operator set minimum and maximum wagers per terminal. Nothing in the public text lets an operator pick between alternative pay tables for the same game, but the existence of the conflict means the approved configuration of each terminal can only be confirmed with OLGR (E006, E007, E013)."
+  },
+  {
+   "t": "h3",
+   "text": "Legally permitted versus actually used"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Item",
+    "Legally permitted (Queensland rule)",
+    "Evidence for what the Star venues use"
+   ],
+   "rows": [
+    [
+     "Odd / Even bets",
+     "Permitted on the table (Sch 8 s5); not offered electronically (Sch 8(a) s4)",
+     "Not listed in either venue's guide (VERIFIED absent from the guides)"
+    ],
+    [
+     "Four-number combination",
+     "Permitted on the table; not offered electronically",
+     "Not listed in either guide"
+    ],
+    [
+     "Specific triple",
+     "180:1 (table); 190:1 (electronic clause); diagram shows 180:1",
+     "180:1 in both guides (table); electronic unknown, 190:1 PROVISIONAL"
+    ],
+    [
+     "Specific double",
+     "11:1 (table); 12:1 (electronic clause); diagram 11:1",
+     "11:1 in both guides (table); electronic unknown"
+    ],
+    [
+     "Jackpot wager",
+     "Optional on electronic; RNG-decided (Sch 8(a) s8)",
+     "No prize amounts, odds or availability published for the Star"
+    ],
+    [
+     "Wagering period",
+     "Countdown required; length not stated",
+     "UNKNOWN"
+    ]
+   ],
+   "widths": [
+    0.22,
+    0.4,
+    0.38
+   ],
+   "caption": "Table 7. Permitted versus evidenced.",
+   "font": 8.5
+  },
+  {
+   "t": "h3",
+   "text": "Randomness requirements that apply"
+  },
+  {
+   "t": "p",
+   "text": "Queensland's RNG standard treats dice as a **mechanical RNG**: it must have no taint, bias or pattern, be monitored for wear, and may be required to be run on an auto-play rig to record results (E016). For any software-generated result, results must be independent, uniform and unpredictable, pass tests including equi-distribution, gap, poker, coupon-collector, permutation, run, spectral, serial-correlation and sub-sequence tests at a 95% chi-squared interval on at least 100,000 results, and must not be generated until all bets are made (clause 4.11). The simulator draws its dice only after bets are locked, in line with 4.11."
+  },
+  {
+   "t": "h1",
+   "text": "8. Verified betting mechanics"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Position",
+    "Wins when",
+    "Loses when / exceptions",
+    "Class",
+    "Evidence"
+   ],
+   "rows": [
+    [
+     "Small",
+     "Total 4–10",
+     "Any triple (even 2-2-2 = 6, 3-3-3 = 9); total ≥ 11",
+     "VERIFIED",
+     "E004, E031"
+    ],
+    [
+     "Big",
+     "Total 11–17",
+     "Any triple (even 4-4-4 = 12, 5-5-5 = 15); total ≤ 10",
+     "VERIFIED",
+     "E004, E031"
+    ],
+    [
+     "Specific triple (1–6)",
+     "All three dice show that number",
+     "Anything else",
+     "VERIFIED",
+     "E003, E031"
+    ],
+    [
+     "Any triple",
+     "Any of the six triples",
+     "Anything else",
+     "VERIFIED",
+     "E031"
+    ],
+    [
+     "Specific double (1–6)",
+     "At least two dice show the number; a triple of that number also wins, paid once",
+     "Fewer than two dice show it",
+     "CORROBORATED",
+     "E033, E062"
+    ],
+    [
+     "Dice total 4–17",
+     "Sum equals the total — triples included (2-2-2→6, 3-3-3→9, 4-4-4→12, 5-5-5→15)",
+     "Any other sum",
+     "VERIFIED",
+     "E004"
+    ],
+    [
+     "Two-dice combination (15)",
+     "Both numbers appear among the three dice; pays once",
+     "Either number absent",
+     "VERIFIED",
+     "E005, E031"
+    ],
+    [
+     "Single number (6)",
+     "Number appears on 1 / 2 / 3 dice → pays 1 / 2 / 12 to 1",
+     "Number absent",
+     "VERIFIED",
+     "E031"
+    ],
+    [
+     "Odd / Even",
+     "Total odd / even, not a triple — on the Queensland table schedule only",
+     "Triple",
+     "UNKNOWN at venues",
+     "E003, E036"
+    ],
+    [
+     "Four-number combination",
+     "Three distinct dice all within one of {1234, 2345, 2356, 3456}; 7:1 — Queensland table schedule only",
+     "—",
+     "UNKNOWN at venues",
+     "E005, E036"
+    ]
+   ],
+   "widths": [
+    0.16,
+    0.3,
+    0.24,
+    0.17,
+    0.13
+   ],
+   "caption": "Table 8. Exact winning and losing conditions.",
+   "font": 8.5
+  },
+  {
+   "t": "h3",
+   "text": "Rules common to all positions"
+  },
+  {
+   "t": "bullets",
+   "items": [
+    "**Odds are net-profit odds.** 'Pays 180 to 1' returns the stake plus 180 times the stake (A$181 on A$1). Five A$1 specific-triple bets with one winner net A$180 − A$4 = **A$176**; six bets net **A$175** (checked exactly).",
+    "**Positions are independent wagers**; several can win on one roll and all are paid.",
+    "**No wager may be placed, changed or withdrawn after 'no more bets'** (Sch 8 s8; Sch 16 s3(3), s5(2)).",
+    "**Void / no spin:** if a die is not flat or the tumbler malfunctions, the round is void and wagers are returned (corroborated across Queensland, NSW and Crown documents; Queensland text omits the refund wording) (E010, E052, E053, E063).",
+    "**Minimum and maximum wagers** are set per table or terminal by the operator and shown on signage or the terminal; **not published** (E013, E034, E071)."
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "Questions the brief asked that remain UNKNOWN",
+   "rows": [
+    [
+     "Maximum total round wager",
+     "UNKNOWN (E071)"
+    ],
+    [
+     "Bonus eligibility / special payout restrictions",
+     "UNKNOWN; jackpot wager exists in the rule (E009) but terms unpublished"
+    ],
+    [
+     "Lucky Sic Bo bonuses and dynamic multipliers",
+     "UNKNOWN (E058)"
+    ],
+    [
+     "Chip denominations at Star terminals",
+     "UNKNOWN (E093)"
+    ]
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "9. Complete payout tables"
+  },
+  {
+   "t": "p",
+   "text": "Net odds (N to 1). Columns separate what is verified for each venue's **dealer table** from the contested **electronic** configuration. 'Electronic (probable)' uses Schedule 8(a) clause 6."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Bet",
+    "Gold Coast table",
+    "Brisbane table",
+    "Sch 8 s12 (statute)",
+    "Sch 8(a) clause 6",
+    "Diagram 8(a)",
+    "Star Sydney Aruze ETG (comparator)",
+    "Crown Melb. Lucky Sic Bo (comparator)"
+   ],
+   "rows": [
+    [
+     "Small / Big",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1",
+     "1"
+    ],
+    [
+     "Specific triple",
+     "180",
+     "180",
+     "180",
+     "**190**",
+     "180",
+     "**190**",
+     "**190**"
+    ],
+    [
+     "Specific double",
+     "11",
+     "11",
+     "11",
+     "**12**",
+     "11",
+     "**12**",
+     "**12**"
+    ],
+    [
+     "Any triple",
+     "31",
+     "31",
+     "31",
+     "31",
+     "31",
+     "31",
+     "31"
+    ],
+    [
+     "Total 4 / 17",
+     "62",
+     "62",
+     "62",
+     "62",
+     "62",
+     "62",
+     "62"
+    ],
+    [
+     "Total 5 / 16",
+     "31",
+     "31",
+     "31",
+     "31",
+     "31",
+     "31",
+     "31"
+    ],
+    [
+     "Total 6 / 15",
+     "18",
+     "18",
+     "18",
+     "18",
+     "18",
+     "18",
+     "18"
+    ],
+    [
+     "Total 7 / 14",
+     "12",
+     "12",
+     "12",
+     "12",
+     "12",
+     "12",
+     "12"
+    ],
+    [
+     "Total 8 / 13",
+     "8",
+     "8",
+     "8",
+     "8",
+     "8",
+     "8",
+     "8"
+    ],
+    [
+     "Total 9 / 12",
+     "7",
+     "7",
+     "7",
+     "7",
+     "7",
+     "7",
+     "7"
+    ],
+    [
+     "Total 10 / 11",
+     "6",
+     "6",
+     "6",
+     "6",
+     "6",
+     "6",
+     "6"
+    ],
+    [
+     "Two-dice combination",
+     "6",
+     "6",
+     "6",
+     "6",
+     "6",
+     "6",
+     "6"
+    ],
+    [
+     "Single number 1 / 2 / 3 dice",
+     "1 / 2 / 12",
+     "1 / 2 / 12",
+     "1 / 2 / 12",
+     "1 / 2 / 12",
+     "1 / 2 / 12",
+     "1 / 2 / 12",
+     "1 / 2 / 12"
+    ],
+    [
+     "Odd / Even",
+     "not listed",
+     "not listed",
+     "1 / 1",
+     "not offered",
+     "not shown",
+     "not listed",
+     "not listed"
+    ],
+    [
+     "Four-number",
+     "not listed",
+     "not listed",
+     "7",
+     "not offered",
+     "not shown",
+     "not listed",
+     "not listed"
+    ]
+   ],
+   "widths": [
+    0.16,
+    0.1,
+    0.1,
+    0.11,
+    0.11,
+    0.1,
+    0.16,
+    0.16
+   ],
+   "caption": "Table 9. Pay tables by source (bold = differs from the table guides).",
+   "font": 7.5
+  },
+  {
+   "t": "p",
+   "text": "The pay tables differ **only** in specific triples and specific doubles. Everything else is identical across all seven sources (evidence E005, E006, E007, E031, E032, E052, E053)."
+  },
+  {
+   "t": "h3",
+   "text": "Resolving the conflict"
+  },
+  {
+   "t": "bullets",
+   "items": [
+    "**What favours 190:1 / 12:1 for electronic play:** it is the operative clause of Queensland's own Schedule 8(a) (E006); it is the pay table in the Star's NSW-approved Aruze rules (E052) and Crown Melbourne's 2025 Lucky Sic Bo rules (E053). Three independent regulator-approved documents agree (E060).",
+    "**What favours 180:1 / 11:1:** Diagram 8(a) in the same schedule (a layout 'substantially as shown') and the venue guides, which describe the dealer table, not terminals (E007, E031).",
+    "**Most probable reading (PROVISIONAL):** terminals follow the clause (190/12) and the diagram is a legacy illustration. This is an inference; it is not verified for either Queensland venue (E061).",
+    "**What would resolve it:** the on-terminal help screen or paytable photographed at the venue; the OLGR approval record for the product; or written confirmation from The Star or OLGR."
+   ]
+  },
+  {
+   "t": "figure",
+   "path": "figures/fig3_house_edge.png",
+   "caption": "Figure 2. House edge by bet under the two candidate pay tables. Only specific triples (16.2% vs 11.6%) and specific doubles (11.1% vs 3.7%) differ.",
+   "width_in": 6.2
+  },
+  {
+   "t": "h1",
+   "text": "10. Probability calculations"
+  },
+  {
+   "t": "p",
+   "text": "All 216 ordered outcomes of three dice were enumerated with exact fractions in Python (independent of the application code). Totals 3…18 occur in 1, 3, 6, 10, 15, 21, 25, 27, 27, 25, 21, 15, 10, 6, 3, 1 ways. **EV/RTP/edge below are per unit staked and exact.**"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Bet",
+    "Winning outcomes",
+    "P(win)",
+    "Pays",
+    "Fair odds",
+    "RTP",
+    "House edge"
+   ],
+   "rows": [
+    [
+     "Small / Big",
+     "105/216",
+     "48.611%",
+     "1:1",
+     "1.06:1",
+     "97.22%",
+     "2.78%"
+    ],
+    [
+     "Any triple",
+     "6/216",
+     "2.778%",
+     "31:1",
+     "35.00:1",
+     "88.89%",
+     "11.11%"
+    ],
+    [
+     "Specific triple @180",
+     "1/216",
+     "0.463%",
+     "180:1",
+     "215.00:1",
+     "83.80%",
+     "16.20%"
+    ],
+    [
+     "Specific triple @190",
+     "1/216",
+     "0.463%",
+     "190:1",
+     "215.00:1",
+     "88.43%",
+     "11.57%"
+    ],
+    [
+     "Specific double @11",
+     "16/216",
+     "7.407%",
+     "11:1",
+     "12.50:1",
+     "88.89%",
+     "11.11%"
+    ],
+    [
+     "Specific double @12",
+     "16/216",
+     "7.407%",
+     "12:1",
+     "12.50:1",
+     "96.30%",
+     "3.70%"
+    ],
+    [
+     "Total 4 / 17",
+     "3/216",
+     "1.389%",
+     "62:1",
+     "71.00:1",
+     "87.50%",
+     "12.50%"
+    ],
+    [
+     "Total 5 / 16",
+     "6/216",
+     "2.778%",
+     "31:1",
+     "35.00:1",
+     "88.89%",
+     "11.11%"
+    ],
+    [
+     "Total 6 / 15",
+     "10/216",
+     "4.630%",
+     "18:1",
+     "20.60:1",
+     "87.96%",
+     "12.04%"
+    ],
+    [
+     "Total 7 / 14",
+     "15/216",
+     "6.944%",
+     "12:1",
+     "13.40:1",
+     "90.28%",
+     "9.72%"
+    ],
+    [
+     "Total 8 / 13",
+     "21/216",
+     "9.722%",
+     "8:1",
+     "9.29:1",
+     "87.50%",
+     "12.50%"
+    ],
+    [
+     "Total 9 / 12",
+     "25/216",
+     "11.574%",
+     "7:1",
+     "7.64:1",
+     "92.59%",
+     "7.41%"
+    ],
+    [
+     "Total 10 / 11",
+     "27/216",
+     "12.500%",
+     "6:1",
+     "7.00:1",
+     "87.50%",
+     "12.50%"
+    ],
+    [
+     "Two-dice combination",
+     "30/216",
+     "13.889%",
+     "6:1",
+     "6.20:1",
+     "97.22%",
+     "2.78%"
+    ],
+    [
+     "Single number (1/2/12)",
+     "91/216",
+     "42.130%",
+     "1/2/12:1",
+     "–",
+     "96.30%",
+     "3.70%"
+    ]
+   ],
+   "widths": [
+    0.24,
+    0.14,
+    0.12,
+    0.12,
+    0.12,
+    0.12,
+    0.14
+   ],
+   "caption": "Table 10. Exact probability, RTP and house edge (A$100 wagered loses on average: edge × 100).",
+   "font": 8.5
+  },
+  {
+   "t": "h3",
+   "text": "Cross-check of the venues' printed claim"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Check",
+    "Computed",
+    "Printed in guides"
+   ],
+   "rows": [
+    [
+     "Big / Small house edge",
+     "2.78%",
+     "2.8%"
+    ],
+    [
+     "Two-dice combination edge",
+     "2.78%",
+     "2.8%"
+    ],
+    [
+     "Specific triple @180 edge",
+     "16.20%",
+     "16.2%"
+    ],
+    [
+     "Specific double edge, triple counts",
+     "11.11%",
+     "(within range)"
+    ],
+    [
+     "Specific double edge, triple excluded",
+     "16.67%",
+     "would exceed the 16.2% maximum"
+    ]
+   ],
+   "widths": [
+    0.45,
+    0.2,
+    0.35
+   ],
+   "caption": "Table 11. The venue statement is arithmetically correct and implies a triple counts as a double.",
+   "font": 8.5
+  },
+  {
+   "t": "h3",
+   "text": "Useful closed forms"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Rounds n",
+    "10",
+    "36",
+    "50",
+    "100",
+    "200",
+    "500"
+   ],
+   "rows": [
+    [
+     "P(at least one triple) = 1 − (35/36)^n",
+     "24.6%",
+     "63.7%",
+     "75.6%",
+     "94.0%",
+     "99.6%",
+     "100.0%"
+    ]
+   ],
+   "widths": [
+    0.3,
+    0.1167,
+    0.1167,
+    0.1167,
+    0.1167,
+    0.1167,
+    0.1167
+   ],
+   "caption": "Table 12. At least one triple within n rounds (independent rounds).",
+   "font": 8.5
+  },
+  {
+   "t": "p",
+   "text": "The chance of seeing a particular result is the same on every roll whatever happened before: after ten losing Bigs the next roll still has exactly 105/216 chance of a Big. **Frequency tables of past results do not predict the next roll** and nothing in this research supports using them that way."
+  },
+  {
+   "t": "h1",
+   "text": "11. Live API investigation"
+  },
+  {
+   "t": "p",
+   "text": "This was the most important investigation. The conclusion is negative and is stated plainly: **no legitimate source of live Star Gold Coast or Star Brisbane Sic Bo results was found.**"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Avenue searched",
+    "Method",
+    "Result",
+    "Evidence"
+   ],
+   "rows": [
+    [
+     "Official public casino API",
+     "Venue sites (rendered), robots.txt, developer-portal search",
+     "None. robots.txt is the Drupal default (Crawl-delay 10); no API links on casino, guides, rule or new-games pages",
+     "E080, E081"
+    ],
+    [
+     "Regulator data (Queensland)",
+     "OLGR dataset list, casino-equipment page, registers search",
+     "Rules and technical standards only; no results data; no public ETG approvals register",
+     "E019"
+    ],
+    [
+     "Manufacturer data feeds (Aruze and others)",
+     "Vendor sites and trade press",
+     "Marketing pages only; no developer docs or result-distribution protocol",
+     "E085"
+    ],
+    [
+     "Authorised third-party data providers / licensed services",
+     "Searches for casino table-game result APIs",
+     "Only sports-odds APIs (unrelated)",
+     "E080"
+    ],
+    [
+     "Public WebSocket / SSE feeds",
+     "Searches; page network inspection of venue pages",
+     "None found",
+     "E080"
+    ],
+    [
+     "Public mobile apps",
+     "Venue pages mention The Star App (offers, statements)",
+     "No evidence it exposes table results",
+     "E080"
+    ],
+    [
+     "Live streams that display results",
+     "Searches",
+     "None located",
+     "E094"
+    ],
+    [
+     "Historical result databases / datasets",
+     "Searches for CSV/JSON datasets",
+     "None for land-based Sic Bo",
+     "E084"
+    ],
+    [
+     "Authorised research access programmes",
+     "Venue and OLGR pages",
+     "None advertised",
+     "E080"
+    ]
+   ],
+   "widths": [
+    0.24,
+    0.26,
+    0.38,
+    0.12
+   ],
+   "caption": "Table 13. Live-feed investigation summary.",
+   "font": 8.5
+  },
+  {
+   "t": "h3",
+   "text": "Tests actually performed"
+  },
+  {
+   "t": "p",
+   "text": "Only ordinary public page requests were made (no API probing, no authentication, no credentials). Results recorded 2026-11-30: venue pages **HTTP 200** (Gold Coast table-games, casino-gaming-rule, guides; Brisbane new-games, guides-and-rules, casino-gaming-rule, guides); guessed paths for 'electronic-table-games' pages on both venues **HTTP 404**; guide PDFs **HTTP 200**; `robots.txt` **HTTP 200**. The Inside Asian Gaming article returned HTTP 403 to the automated fetch tool but loaded in a normal browser. None of these is a data endpoint."
+  },
+  {
+   "t": "callout",
+   "kind": "warning",
+   "text": "Do not connect an online live-dealer Sic Bo tracker (for example casino.org Casinoscores 'Super Sic Bo') and label it as The Star. It is a different game from a different operator (E083)."
+  },
+  {
+   "t": "p",
+   "text": "Conclusion for the application: **Mode A (Verified Live Results) must remain disabled.** The safety layer already in the application (bet lock before result, duplicate/stale/wrong-table rejection) should be kept for a future authorised feed."
+  },
+  {
+   "t": "h1",
+   "text": "12. Alternative result sources"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Source type",
+    "Exists?",
+    "Accuracy / provenance",
+    "Venue identity verifiable?",
+    "Automated collection",
+    "Suitability for virtual replay"
+   ],
+   "rows": [
+    [
+     "Official public result display on the venue sites",
+     "No",
+     "–",
+     "–",
+     "–",
+     "Not applicable"
+    ],
+    [
+     "Manufacturer demo platforms",
+     "Marketing only",
+     "Demonstration play, not real rounds",
+     "No",
+     "No terms found",
+     "Not suitable"
+    ],
+    [
+     "Public historical result pages for The Star",
+     "None found",
+     "–",
+     "–",
+     "–",
+     "Not applicable"
+    ],
+    [
+     "Official video broadcasts of results",
+     "None found",
+     "–",
+     "–",
+     "–",
+     "Not applicable"
+    ],
+    [
+     "Downloadable / research datasets (land-based)",
+     "None found",
+     "–",
+     "–",
+     "–",
+     "Not applicable"
+    ],
+    [
+     "Third-party online live-dealer trackers",
+     "Yes (unrelated games)",
+     "Accurate for the studio game; wrong game and operator",
+     "**No — not The Star**",
+     "Site terms must be checked",
+     "**Unsuitable** as Star data; usable only if clearly labelled as a different game"
+    ],
+    [
+     "User-recorded observations",
+     "User-supplied",
+     "Unverified provenance",
+     "Only by the user's own attestation",
+     "N/A (manual)",
+     "Suitable via Mode C/D with honest labelling"
+    ]
+   ],
+   "widths": [
+    0.2,
+    0.11,
+    0.18,
+    0.15,
+    0.13,
+    0.23
+   ],
+   "caption": "Table 14. Alternative result sources assessed against the brief's criteria.",
+   "font": 7.5
+  },
+  {
+   "t": "p",
+   "text": "**Recommendation.** If no authorised data exists, the strongest evidence-based alternative is (1) the mathematical simulation, which reproduces the game's outcome distribution exactly if the dice are fair, and (2) user-supplied observations replayed retrospectively and labelled as such. Possible legitimate routes to real data, none done by this research: ask The Star's regulatory team or OLGR whether anonymised historical results can be released for research, or log rolls personally at the venue where the venue's terms permit it. Automated scraping of any venue system is not recommended; The Star's terms were only keyword-scanned (E082) and robots.txt does not grant access."
+  },
+  {
+   "t": "h1",
+   "text": "13. API technical documentation"
+  },
+  {
+   "t": "p",
+   "text": "The brief asks for full technical documentation of every legitimate API discovered. **None was discovered**, so there are no endpoints, request/response schemas, sample responses, error codes, rate limits, latency or licence terms to document, and no integration code is provided. This is deliberate: documenting or sample-coding an interface that does not exist would be fabrication."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Requested field",
+    "Finding"
+   ],
+   "rows": [
+    [
+     "Provider / official site / documentation URL",
+     "None for Star Queensland results"
+    ],
+    [
+     "API base URL, endpoints, methods, WebSocket URL",
+     "None publicly documented"
+    ],
+    [
+     "Authentication, key registration, eligibility, cost",
+     "Not applicable"
+    ],
+    [
+     "Rate limits, schema, errors, latency, history",
+     "Not applicable"
+    ],
+    [
+     "Usage restrictions / licensing",
+     "robots.txt: Crawl-delay 10 and standard Drupal disallow rules; Terms of Use keyword-scanned, no explicit automation clause found (provisional). No licence to collect results exists."
+    ],
+    [
+     "Suitability for the application",
+     "Not suitable — nothing to integrate"
+    ]
+   ],
+   "widths": [
+    0.35,
+    0.65
+   ],
+   "caption": "Table 15. API documentation fields and findings.",
+   "font": 8.5
+  },
+  {
+   "t": "p",
+   "text": "For a future authorised interface, the integration should read credentials only from server-side environment variables with these placeholder names, never from front-end code or documents:"
+  },
+  {
+   "t": "code",
+   "text": "SICBO_API_KEY=\nSICBO_API_BASE_URL=\nSICBO_TABLE_ID="
+  },
+  {
+   "t": "p",
+   "text": "A compliant adapter would need written confirmation of: venue and table identity, provider, authentication and licence, unique round identifiers and sequence numbers, timestamps (betting-open, betting-closed, result), latency and rate limits, and reliability terms. The detailed per-source log is in `Sic_Bo_API_Investigation.md`."
+  },
+  {
+   "t": "h1",
+   "text": "14. Interface reference materials"
+  },
+  {
+   "t": "p",
+   "text": "Reference material is limited to regulatory diagrams. No official photographs, manufacturer videos, brochures or user manuals for the Star terminals were found (E094). The wireframe below is an **original drawing** that records which elements are evidenced; it does not copy any casino or vendor artwork."
+  },
+  {
+   "t": "figure",
+   "path": "figures/fig2_interface.png",
+   "caption": "Figure 3. Annotated functional layout (original drawing). V = in Queensland Diagram 8(a); N = in the NSW Aruze Diagram A only; I = inferred; U = not published.",
+   "width_in": 6.4
+  },
+  {
+   "t": "table",
+   "header": [
+    "Interface item",
+    "Status",
+    "Evidence",
+    "Notes"
+   ],
+   "rows": [
+    [
+     "Betting board arrangement: Small | doubles | triples | any triple | doubles | Big; totals 4–17; 15 two-dice combinations; six single numbers",
+     "VERIFIED",
+     "E090",
+     "Qld Diagram 8(a); payouts printed on the spots"
+    ],
+    [
+     "Payout display on each position",
+     "VERIFIED",
+     "E090, E091",
+     "e.g. '1 wins 62'; singles '1 to 1 on one die … 12 to 1 on three die'"
+    ],
+    [
+     "Win meter, bet meter, credit meter, denomination indicator, time limit",
+     "VERIFIED",
+     "E090, E091",
+     "Time limit corresponds to the required countdown (E012)"
+    ],
+    [
+     "Results (history) table",
+     "VERIFIED",
+     "E090, E091",
+     "Format not specified"
+    ],
+    [
+     "Live view of the dice tumbler",
+     "CORROBORATED",
+     "E090, E091",
+     "Diagram 8(a) 'live feed of field area'; NSW diagram 'LIVE window'"
+    ],
+    [
+     "Chips, repeat bet, double bet, cancel, game rules, language",
+     "VERIFIED",
+     "E090, E091",
+     "Chip values UNKNOWN (E093)"
+    ],
+    [
+     "Jackpot bet button, jackpot bet cancel, round-bonus window",
+     "CORROBORATED",
+     "E090, E091, E059",
+     "Parameters unknown; presence at Star Queensland unconfirmed"
+    ],
+    [
+     "Winning positions illuminated; losing wagers cleared; winnings added to credits",
+     "VERIFIED",
+     "E014, E092",
+     "Sch 16 s7"
+    ],
+    [
+     "Wagers changeable until 'no more bets'",
+     "VERIFIED",
+     "E012",
+     "Sch 16 s5(2)"
+    ],
+    [
+     "Message board (e.g. 'bet placed')",
+     "CORROBORATED",
+     "E091",
+     "NSW Diagram A"
+    ],
+    [
+     "Settlement animations, round transitions, error/cancel presentation, Lucky Sic Bo bonus presentation",
+     "UNKNOWN",
+     "E094",
+     "No public reference"
+    ],
+    [
+     "Repeat-bet and undo behaviour details",
+     "UNKNOWN",
+     "E094",
+     "Only buttons are evidenced"
+    ]
+   ],
+   "widths": [
+    0.38,
+    0.17,
+    0.14,
+    0.31
+   ],
+   "caption": "Table 16. Interface features and their evidence status.",
+   "font": 7.8
+  },
+  {
+   "t": "h1",
+   "text": "15. Game lifecycle diagrams"
+  },
+  {
+   "t": "figure",
+   "path": "figures/fig1_lifecycle.png",
+   "caption": "Figure 4. Round lifecycle for the shooter-format electronic game. Colour shows evidence status of each step.",
+   "width_in": 6.4
+  },
+  {
+   "t": "table",
+   "header": [
+    "Timing item",
+    "Value",
+    "Class",
+    "Evidence"
+   ],
+   "rows": [
+    [
+     "Countdown displayed during wagering",
+     "Required",
+     "VERIFIED",
+     "E012"
+    ],
+    [
+     "Wagering-period length",
+     "Not published (Crown Melbourne default 30 s, comparator)",
+     "UNKNOWN",
+     "E070, E072"
+    ],
+    [
+     "Betting cutoff",
+     "At 'no more bets': no place/change/withdraw",
+     "VERIFIED",
+     "E012"
+    ],
+    [
+     "Shooter selection",
+     "Clockwise among terminals with a wager, or highest wager (NSW)",
+     "VERIFIED",
+     "E008, E052"
+    ],
+    [
+     "Shooter button window",
+     "10 seconds, then automatic roll",
+     "VERIFIED",
+     "E008, E052"
+    ],
+    [
+     "Dice tumble duration; result announcement; payout settlement; delay to next round; average round length",
+     "Not published",
+     "UNKNOWN",
+     "E073"
+    ],
+    [
+     "Terminal synchronisation",
+     "One tumbler/outcome shared by terminals; each terminal's wagers locked at its own 'no more bets' display",
+     "CORROBORATED",
+     "E074"
+    ],
+    [
+     "Invalid roll",
+     "Round void; wagers returned; dice re-tumbled",
+     "CORROBORATED",
+     "E010, E052, E053"
+    ],
+    [
+     "Technical interruption",
+     "Operator recalculates on actual outcome or voids wagers it cannot confirm; pre-expiry wagers voided (Crown)",
+     "VERIFIED",
+     "E015, E052, E053"
+    ],
+    [
+     "Bonus multiplier timing (before/after betting closes)",
+     "Not applicable / unknown: no evidence of multipliers at the Star",
+     "UNKNOWN",
+     "E058"
+    ]
+   ],
+   "widths": [
+    0.29,
+    0.37,
+    0.17,
+    0.17
+   ],
+   "caption": "Table 17. Timing values and verification.",
+   "font": 8.5
+  },
+  {
+   "t": "p",
+   "text": "**Implication:** the lifecycle is implementable as a state machine with configurable, clearly flagged timings. Any numeric duration other than the 10-second shooter window would be an assumption, not a verified value."
+  },
+  {
+   "t": "h1",
+   "text": "16. Mathematical simulation methodology"
+  },
+  {
+   "t": "p",
+   "text": "Without a live feed, a simulator can reproduce the **outcome distribution and settlement** of the game exactly if the physical dice are fair and independent. It cannot reproduce timing, interface behaviour or any dynamic mechanic whose parameters are unpublished."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Aspect",
+    "Replicable mathematically?",
+    "Notes"
+   ],
+   "rows": [
+    [
+     "Independent dice, uniform over 216 outcomes",
+     "Yes",
+     "Rejection-sampled CSPRNG for play; seeded xoshiro128** for reproducible research"
+    ],
+    [
+     "Physical dice vs software outcomes",
+     "Partly",
+     "Physical dice may have wear or bias; OLGR requires bias monitoring (E016, E018). Fairness is an assumption."
+    ],
+    [
+     "Statistical independence of rounds",
+     "Yes (assumed by design)",
+     "Tested with serial-correlation and independence tests; cross-stream independence only partly tested"
+    ],
+    [
+     "Payout distribution, EV, variance, RTP",
+     "Yes",
+     "Exact (Section 10)"
+    ],
+    [
+     "Bankroll simulation",
+     "Yes",
+     "Integer-cent accounting; Monte Carlo validated against exact DP"
+    ],
+    [
+     "Dynamic multipliers / jackpot",
+     "No",
+     "Distributions unpublished (E058); would require manufacturer or casino data"
+    ],
+    [
+     "Real timing and UI behaviour",
+     "No",
+     "Section 15"
+    ]
+   ],
+   "widths": [
+    0.32,
+    0.2,
+    0.48
+   ],
+   "caption": "Table 18. What a simulator can and cannot reproduce.",
+   "font": 8.5
+  },
+  {
+   "t": "h3",
+   "text": "Independent verification of the earlier strategy research"
+  },
+  {
+   "t": "p",
+   "text": "An A$100 virtual bankroll, flat A$1-per-position stakes and a session rule matching the simulator's ('a round is played only if the whole stake can be funded') were solved **exactly** by dynamic programming over the per-round distribution. 'Exhausted' means the next stake could not be funded; 'profitable' means ending above A$100. This validates the simulator; it is not a claim that any plan makes money."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Strategy (180:1 table)",
+    "Stake/round",
+    "EV/round",
+    "Loss % of stake",
+    "Rounds",
+    "Mean ending",
+    "P(≥1 winning round)",
+    "P(profitable)",
+    "P(exhausted)"
+   ],
+   "rows": [
+    [
+     "Five specific triples, A$1 each",
+     "A$5",
+     "A$-0.810",
+     "16.2%",
+     "20",
+     "A$83.80",
+     "37.4%",
+     "37.4%",
+     "0.0%"
+    ],
+    [
+     "",
+     "A$5",
+     "A$-0.810",
+     "16.2%",
+     "100",
+     "A$64.49",
+     "37.4%",
+     "18.7%",
+     "81.3%"
+    ],
+    [
+     "Six specific triples, A$1 each",
+     "A$6",
+     "A$-0.972",
+     "16.2%",
+     "20",
+     "A$83.03",
+     "36.3%",
+     "36.3%",
+     "63.7%"
+    ],
+    [
+     "",
+     "A$6",
+     "A$-0.972",
+     "16.2%",
+     "100",
+     "A$62.63",
+     "36.3%",
+     "14.0%",
+     "81.8%"
+    ],
+    [
+     "Six mixed positions, A$6",
+     "A$6",
+     "A$-0.537",
+     "9.0%",
+     "20",
+     "A$89.27",
+     "99.3%",
+     "37.4%",
+     "1.2%"
+    ],
+    [
+     "",
+     "A$6",
+     "A$-0.537",
+     "9.0%",
+     "100",
+     "A$63.27",
+     "99.3%",
+     "26.4%",
+     "60.1%"
+    ],
+    [
+     "Any Triple, A$1",
+     "A$1",
+     "A$-0.111",
+     "11.1%",
+     "20",
+     "A$97.78",
+     "43.1%",
+     "43.1%",
+     "0.0%"
+    ],
+    [
+     "",
+     "A$1",
+     "A$-0.111",
+     "11.1%",
+     "100",
+     "A$88.89",
+     "94.0%",
+     "30.2%",
+     "0.0%"
+    ]
+   ],
+   "widths": [
+    0.22,
+    0.08,
+    0.08,
+    0.09,
+    0.07,
+    0.1,
+    0.13,
+    0.11,
+    0.12
+   ],
+   "caption": "Table 19. Exact results, A$100 start.",
+   "font": 7.5
+  },
+  {
+   "t": "p",
+   "text": "**Reading the table.** The expected loss per round is the house edge times the stake: five triples lose A$0.81 per A$5 round; six triples A$0.97 per A$6 round. After 100 rounds a five-triple plan has an 81.3% chance of having run out of money, yet a 37.4% chance of having won at least one round. **Winning at least one round is not the same as finishing in profit:** after 100 rounds only 18.7% of five-triple sessions end above A$100."
+  },
+  {
+   "t": "figure",
+   "path": "figures/fig4_exhaustion.png",
+   "caption": "Figure 5. Exact probability of bankroll exhaustion by rounds played (A$100, 180:1 pay table). Steps occur because a single win funds roughly 35 more rounds.",
+   "width_in": 6.1
+  },
+  {
+   "t": "p",
+   "text": "Under the 190:1 pay table the five-triple plan's expected loss falls to A$0.58 per round (11.6% of stake) and the six-triple plan to A$0.69; exhaustion probabilities at 100 rounds change little because the number of wins, not their size, drives exhaustion."
+  },
+  {
+   "t": "h3",
+   "text": "Simulator validated against the exact results"
+  },
+  {
+   "t": "p",
+   "text": "The application's Monte Carlo (seed `research-crosscheck-1`, 1,000,000 sessions, 100 rounds, A$100) was compared with the exact dynamic-programming results on 35 metrics across five strategies and two pay tables. The largest |z| was **1.10**; no comparison exceeded 3 standard errors (expected by chance only for a defect-free simulator at this sample size). Full table: `research/verification/math_verification.md` §5."
+  },
+  {
+   "t": "h1",
+   "text": "17. Existing application audit"
+  },
+  {
+   "t": "p",
+   "text": "The application source at `C:\\dev\\sic_bo_simulator` was inspected **read-only**. No application file was changed by this research. Settlement arithmetic, triple exceptions, single-number tiers, void rounds, integer-cent accounting and 'draw after lock' were all found consistent with the verified evidence. The findings below are differences between the application and the evidence; severity reflects effect on fidelity, not on code quality."
+  },
+  {
+   "t": "p",
+   "text": "**Severity summary:** High 2, Medium 6, Low 8, Info 2."
+  },
+  {
+   "t": "kv",
+   "title": "A1 — Default electronic profile pays 180:1 / 11:1  [High]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "`qld-sch8a-electronic-diagram` (default) pays 180/11 and is labelled partially venue-verified using a table guide."
+    ],
+    [
+     "Verified real-world behaviour",
+     "Operative Schedule 8(a) s6 says 190/12; The Star's NSW Aruze rules and Crown Melbourne Lucky Sic Bo use 190/12; 180/11 is verified for the dealer table only."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E006, E007, E052, E053, E060, E061"
+    ],
+    [
+     "Severity",
+     "High"
+    ],
+    [
+     "Recommended correction",
+     "Make 190/12 the default electronic/Lucky Sic Bo profile, marked PROVISIONAL; keep 180/11 as the dealer-table profile; show the conflict when choosing. This reverses an earlier user decision to keep 180/11, taken before the NSW and Crown evidence existed, so it is the owner's call."
+    ],
+    [
+     "Affected files / components",
+     "src/rules/*.json; src/rules/index.ts (DEFAULT_PROFILE_ID); RulesPage.tsx; docs"
+    ],
+    [
+     "Acceptance testing",
+     "Unit test: default electronic profile triple = 190, double = 12; e2e: board shows 190:1; RTP triple 88.43%."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A2 — Brisbane profile and documentation say no Sic Bo evidence exists  [High]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "`star-brisbane-electronic` is 'unavailable'; RESEARCH.md / KNOWN_LIMITATIONS.md say Brisbane pages show no Sic Bo content."
+    ],
+    [
+     "Verified real-world behaviour",
+     "Brisbane publishes a Sic Bo guide with the full pay table; Gold Coast's guide also has a pay-table page 2 that the docs missed."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E031, E032"
+    ],
+    [
+     "Severity",
+     "High"
+    ],
+    [
+     "Recommended correction",
+     "Add selectable venue profiles `star-goldcoast-sic-bo-table` and `star-brisbane-sic-bo-table` (VERIFIED, no odd/even/four-number); correct the documents; keep electronic Brisbane as unavailable."
+    ],
+    [
+     "Affected files / components",
+     "src/rules (new JSON), star-brisbane-electronic.json, RESEARCH.md, KNOWN_LIMITATIONS.md, README.md"
+    ],
+    [
+     "Acceptance testing",
+     "Unit test: both profiles exist, payouts equal guide, odd/even absent; e2e: profile selectable."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A3 — Table profile offers Odd/Even and four-number bets and is labelled partially venue-verified  [Medium]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "`qld-sch8-table` includes odd, even and four-number with venueVerification 'partial'."
+    ],
+    [
+     "Verified real-world behaviour",
+     "Neither venue guide lists those bets; they are legally permitted only."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E003, E036"
+    ],
+    [
+     "Severity",
+     "Medium"
+    ],
+    [
+     "Recommended correction",
+     "Relabel as 'statutory only, not offered by either venue per guides'; set venueVerification 'none'."
+    ],
+    [
+     "Affected files / components",
+     "src/rules/qld-sch8-table.json; RulesPage.tsx"
+    ],
+    [
+     "Acceptance testing",
+     "Unit test on the label/flag; rules page shows the caveat."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A4 — Triple-wins-double assumption recorded as medium confidence  [Medium]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "`doubleRule.tripleCountsAsDouble` evidence is 'medium' with a toggle that models the opposite reading."
+    ],
+    [
+     "Verified real-world behaviour",
+     "NSW rule 3.9.4 states it explicitly and the venue's 2.8–16.2% margin statement is arithmetically inconsistent with the alternative."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E033, E062"
+    ],
+    [
+     "Severity",
+     "Medium"
+    ],
+    [
+     "Recommended correction",
+     "Upgrade to CORROBORATED/high; keep the toggle only as a labelled sensitivity switch."
+    ],
+    [
+     "Affected files / components",
+     "src/rules/*.json evidence blocks; GAME_RULES.md"
+    ],
+    [
+     "Acceptance testing",
+     "Doc and evidence-block test; sensitivity tests unchanged."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A5 — Minimum and maximum wagers not displayed during play  [Medium]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "Limits appear only in error messages and on the Rules page."
+    ],
+    [
+     "Verified real-world behaviour",
+     "Schedule 16 s3(2)(a) requires terminals to display minimum and maximum permissible wagers."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E011, E013"
+    ],
+    [
+     "Severity",
+     "Medium"
+    ],
+    [
+     "Recommended correction",
+     "Show the per-position limits on the Play screen (flagged 'configurable default — real limits not published')."
+    ],
+    [
+     "Affected files / components",
+     "src/ui/PlayPage.tsx; Board.tsx"
+    ],
+    [
+     "Acceptance testing",
+     "e2e: limits text present on Play screen."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A6 — No betting countdown / 'time limit'  [Medium]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "Betting stays open until Confirm; no timer."
+    ],
+    [
+     "Verified real-world behaviour",
+     "Terminals must show a countdown and close at 'no more bets'; Diagram 8(a) has a TIME LIMIT element. Duration unknown."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E012, E070, E090"
+    ],
+    [
+     "Severity",
+     "Medium"
+    ],
+    [
+     "Recommended correction",
+     "Add an optional countdown (default off to avoid urgency; configurable length, flagged unverified) that locks the slip at zero without auto-confirming."
+    ],
+    [
+     "Affected files / components",
+     "src/ui/PlayPage.tsx; store settings"
+    ],
+    [
+     "Acceptance testing",
+     "e2e with reduced timers: bets lock at 0; no wager placed automatically."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A7 — RNG test battery covers only part of OLGR's list  [Medium]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "Tests: equi-distribution (joint, faces, per-die, sums), triple z-test, a one-lag independence test and lag-1 autocorrelation."
+    ],
+    [
+     "Verified real-world behaviour",
+     "OLGR names nine tests: equi-distribution, gap, poker, coupon collector, permutation, run, spectral, serial correlation, sub-sequences; also grouped-result testing and flagging results that are 'too uniform'."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E016"
+    ],
+    [
+     "Severity",
+     "Medium"
+    ],
+    [
+     "Recommended correction",
+     "Add gap, poker (groups of 5 results), coupon-collector, run, sub-sequence and grouped-bet-category tests, and a lower-tail check; run on ≥100,000 results."
+    ],
+    [
+     "Affected files / components",
+     "src/rng/battery.ts; tests/rng.test.ts; docs"
+    ],
+    [
+     "Acceptance testing",
+     "New unit tests; report lists each test and p-value."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A8 — No shooter mechanic  [Low]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "Single player rolls on Confirm."
+    ],
+    [
+     "Verified real-world behaviour",
+     "Shooter-format games: nominated shooter presses a button within 10 s, else auto-roll."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E008, E052"
+    ],
+    [
+     "Severity",
+     "Low"
+    ],
+    [
+     "Recommended correction",
+     "Optional 'Shoot' step for Lucky Sic Bo-style profiles with a 10 s auto-roll."
+    ],
+    [
+     "Affected files / components",
+     "src/ui/PlayPage.tsx"
+    ],
+    [
+     "Acceptance testing",
+     "e2e: auto-roll after 10 s (fake timers)."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A9 — Losing wagers remain on the layout after settlement  [Low]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "Losing chips shown dimmed until the next chip."
+    ],
+    [
+     "Verified real-world behaviour",
+     "Terminals clear losing wagers and credit winnings."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E014"
+    ],
+    [
+     "Severity",
+     "Low"
+    ],
+    [
+     "Recommended correction",
+     "Option to clear losing chips after a short highlight of winners."
+    ],
+    [
+     "Affected files / components",
+     "src/ui/Board.tsx; PlayPage.tsx"
+    ],
+    [
+     "Acceptance testing",
+     "e2e: losing stakes removed after settlement when enabled."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A10 — No Double Bet button; Cancel vs Undo/Clear naming  [Low]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "Undo, Clear, Repeat only."
+    ],
+    [
+     "Verified real-world behaviour",
+     "Diagram 8(a) and NSW Diagram A show Repeat Bet, Double Bet, Cancel."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E090, E091"
+    ],
+    [
+     "Severity",
+     "Low"
+    ],
+    [
+     "Recommended correction",
+     "Add Double Bet; rename Clear to Cancel (keep Undo)."
+    ],
+    [
+     "Affected files / components",
+     "src/ui/PlayPage.tsx"
+    ],
+    [
+     "Acceptance testing",
+     "e2e: Double Bet doubles every wager within limits."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A11 — No in-terminal help or language control  [Low]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "Rules are on a separate page."
+    ],
+    [
+     "Verified real-world behaviour",
+     "Terminals provide a help button (Sch 16 s3(2)(i)); game-rules and language buttons in the diagrams."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E011, E090"
+    ],
+    [
+     "Severity",
+     "Low"
+    ],
+    [
+     "Recommended correction",
+     "Add a 'Game rules' dialog showing the profile's payouts and a locale control stub only if translations exist."
+    ],
+    [
+     "Affected files / components",
+     "src/ui/PlayPage.tsx"
+    ],
+    [
+     "Acceptance testing",
+     "e2e: dialog lists payouts."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A12 — Previous-round amount bet not shown  [Low]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "Shows previous round net only."
+    ],
+    [
+     "Verified real-world behaviour",
+     "Terminals show credits bet, winning result and credits won for the previous round."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E011"
+    ],
+    [
+     "Severity",
+     "Low"
+    ],
+    [
+     "Recommended correction",
+     "Add 'Previous bet' and 'Previous win' fields."
+    ],
+    [
+     "Affected files / components",
+     "src/ui/PlayPage.tsx"
+    ],
+    [
+     "Acceptance testing",
+     "e2e: fields match last round."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A13 — Void-round confidence understated  [Low]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "Evidence 'medium'."
+    ],
+    [
+     "Verified real-world behaviour",
+     "Crown Perth defines Void as returning all wagers; NSW and Crown Melbourne agree."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E063"
+    ],
+    [
+     "Severity",
+     "Low"
+    ],
+    [
+     "Recommended correction",
+     "Upgrade to CORROBORATED; add 're-tumble' wording."
+    ],
+    [
+     "Affected files / components",
+     "src/rules/*.json; GAME_RULES.md"
+    ],
+    [
+     "Acceptance testing",
+     "Doc check."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A14 — Rules schema lacks supplier, equipment and 5-level classification  [Medium]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "Evidence has source/ref/confidence only; no manufacturer fields."
+    ],
+    [
+     "Verified real-world behaviour",
+     "Brief requires classification, manufacturer and timing metadata per game."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E050–E056"
+    ],
+    [
+     "Severity",
+     "Medium"
+    ],
+    [
+     "Recommended correction",
+     "Add classification (VERIFIED/CORROBORATED/PROVISIONAL/UNKNOWN/CONTRADICTED), manufacturer and timing blocks; adopt `sicbo_verified_rules.json`."
+    ],
+    [
+     "Affected files / components",
+     "src/engine/types.ts; src/rules/"
+    ],
+    [
+     "Acceptance testing",
+     "Schema validation test; every value has a classification."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A15 — Profile naming overstates venue linkage  [Low]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "Default profile venue field says 'The Star Gold Coast (indicative)'."
+    ],
+    [
+     "Verified real-world behaviour",
+     "No document ties a terminal pay table to the Gold Coast."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E061"
+    ],
+    [
+     "Severity",
+     "Low"
+    ],
+    [
+     "Recommended correction",
+     "Rename to reflect provenance (e.g. 'Electronic — statutory diagram reading')."
+    ],
+    [
+     "Affected files / components",
+     "src/rules/qld-sch8a-electronic-diagram.json"
+    ],
+    [
+     "Acceptance testing",
+     "Rules-page snapshot."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A16 — Chip values and limits are defaults  [Low]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "A$1…A$100 chips, A$1–A$5,000 limits."
+    ],
+    [
+     "Verified real-world behaviour",
+     "Real values unpublished; NSW diagram suggests 1, 5, 10, 25, 100 (low-res)."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E071, E093"
+    ],
+    [
+     "Severity",
+     "Low"
+    ],
+    [
+     "Recommended correction",
+     "Keep as defaults but show the label on the Play screen; avoid presenting A$2 as verified."
+    ],
+    [
+     "Affected files / components",
+     "src/rules/*.json; PlayPage.tsx"
+    ],
+    [
+     "Acceptance testing",
+     "UI label test."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A17 — Jackpot wager and round bonus not modelled  [Info]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "Absent."
+    ],
+    [
+     "Verified real-world behaviour",
+     "Present in the rule/diagrams; parameters unpublished."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E009, E059"
+    ],
+    [
+     "Severity",
+     "Info"
+    ],
+    [
+     "Recommended correction",
+     "Blocked by missing data; keep unavailable and documented."
+    ],
+    [
+     "Affected files / components",
+     "—"
+    ],
+    [
+     "Acceptance testing",
+     "N/A until data exists."
+    ]
+   ]
+  },
+  {
+   "t": "kv",
+   "title": "A18 — Live-feed guard has only mocked tests  [Info]",
+   "rows": [
+    [
+     "Existing behaviour",
+     "Guard unit-tested with mock events."
+    ],
+    [
+     "Verified real-world behaviour",
+     "No feed exists."
+    ],
+    [
+     "Supporting source (evidence IDs)",
+     "E080"
+    ],
+    [
+     "Severity",
+     "Info"
+    ],
+    [
+     "Recommended correction",
+     "Keep disabled; add real integration tests only when an authorised feed exists."
+    ],
+    [
+     "Affected files / components",
+     "src/providers/live.ts"
+    ],
+    [
+     "Acceptance testing",
+     "N/A."
+    ]
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Confirmed correct (no action)"
+  },
+  {
+   "t": "bullets",
+   "items": [
+    "All offered positions settle exactly as the verified rules require across all 216 outcomes (independent oracle tests).",
+    "Big/Small lose on triples; totals win on 6/9/12/15 triples; single numbers pay 1/2/12; two-dice combination pays 6.",
+    "No-spin rounds return stakes; no negative balance; integer cents; dice are drawn only after bets are locked (OLGR RNG clause 4.11).",
+    "Pay-table arithmetic, RTP and house-edge figures match the independent Python results."
+   ]
+  },
+  {
+   "t": "h1",
+   "text": "18. Recommended development changes"
+  },
+  {
+   "t": "p",
+   "text": "Prioritised from the evidence only. The full roadmap with acceptance criteria is in `Sic_Bo_Application_Improvement_Plan.md`."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Priority",
+    "Change",
+    "Why (evidence)",
+    "Audit refs"
+   ],
+   "rows": [
+    [
+     "1 — Critical",
+     "Reassess the default electronic pay table (190/12 vs 180/11) and show provenance/conflict in the UI",
+     "E006, E007, E052, E053, E060",
+     "A1, A15"
+    ],
+    [
+     "1 — Critical",
+     "Add verified Gold Coast and Brisbane dealer-table profiles; fix Brisbane/Gold Coast documentation errors",
+     "E031, E032, E033",
+     "A2, A3"
+    ],
+    [
+     "2 — High",
+     "Adopt the five-level classification and equipment/timing metadata in the rules schema",
+     "Brief; E050–E056",
+     "A14, A4, A13"
+    ],
+    [
+     "2 — High",
+     "Show min/max wagers, previous-round fields, optional countdown; optional shooter step",
+     "Sch 16 s3, s5; E008, E012",
+     "A5, A6, A8, A12"
+    ],
+    [
+     "3 — Medium",
+     "Extend the RNG statistical battery to OLGR's nine tests",
+     "E016",
+     "A7"
+    ],
+    [
+     "3 — Medium",
+     "UI parity items: Double Bet, Cancel, help dialog, clearing losing wagers",
+     "E090, E091, E014",
+     "A9, A10, A11"
+    ],
+    [
+     "Blocked",
+     "Lucky Sic Bo bonuses/multipliers/jackpot; real timings; chip values; live results; Brisbane electronic profile",
+     "E058, E070, E073, E093, E080, E055",
+     "A16–A18"
+    ]
+   ],
+   "widths": [
+    0.13,
+    0.43,
+    0.28,
+    0.16
+   ],
+   "caption": "Table 20. Recommended changes (condensed).",
+   "font": 8.5
+  },
+  {
+   "t": "h1",
+   "text": "19. Research limitations and final feasibility assessment"
+  },
+  {
+   "t": "h3",
+   "text": "Limitations"
+  },
+  {
+   "t": "bullets",
+   "items": [
+    "Search tooling was limited: results were sparse for niche topics, and many pages are JavaScript-rendered; primary documents were found by following links, not by search ranking.",
+    "No access to videos, photographs of the terminals, manufacturer manuals, OLGR approval records or on-site observation; hence interface behaviour, timings and chip values remain UNKNOWN.",
+    "Comparators (Sydney, Crown Melbourne, Crown Perth) show how the product family is configured elsewhere; they do not prove Queensland terminals match.",
+    "The venue guides are marketing/how-to documents dated 2025-06 and describe dealer tables; the Casino Gaming Rule governs in a dispute.",
+    "Physical dice may deviate from perfect fairness; this was not and cannot be tested from public data.",
+    "Web content may change after 30 Nov 2026; re-verify before relying on any entry."
+   ]
+  },
+  {
+   "t": "h3",
+   "text": "Feasibility matrix"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Capability",
+    "Feasibility",
+    "Basis and conditions"
+   ],
+   "rows": [
+    [
+     "Exact betting rules",
+     "Partially verified",
+     "Dealer-table rules fully verified at both venues; electronic and Lucky Sic Bo rules verified only at statute level"
+    ],
+    [
+     "Exact payout multipliers — dealer table",
+     "Fully verified and implementable",
+     "Both venue guides, Sch 8, exact maths (E031, E032, E033)"
+    ],
+    [
+     "Exact payout multipliers — electronic / Lucky Sic Bo",
+     "Requires further evidence",
+     "Triples/doubles contested; 190/12 provisional (E060, E061)"
+    ],
+    [
+     "Exact game interface behaviour",
+     "Partially verified",
+     "Element inventory verified; chip values, animations, transitions unknown (E090–E094)"
+    ],
+    [
+     "Exact round timing",
+     "Requires further evidence",
+     "Only the 10 s shooter window verified (E008, E070, E073)"
+    ],
+    [
+     "Actual live casino outcomes",
+     "Currently unavailable",
+     "No authorised feed exists (E080)"
+    ],
+    [
+     "Historical casino outcomes",
+     "Requires authorised external access",
+     "No public dataset; would need release by The Star/OLGR (E084)"
+    ],
+    [
+     "Virtual bankroll management",
+     "Fully verified and implementable",
+     "Own accounting; reconciled in tests"
+    ],
+    [
+     "Mathematical probability accuracy",
+     "Fully verified and implementable",
+     "Exact enumeration; Monte Carlo agrees (E100, E101)"
+    ],
+    [
+     "Casino-specific rule configurations",
+     "Partially verified",
+     "Dealer tables verified per venue; electronic/Lucky Sic Bo provisional; Brisbane electronic unknown"
+    ],
+    [
+     "Strategy simulation",
+     "Fully verified and implementable",
+     "Validated against exact DP (E101)"
+    ]
+   ],
+   "widths": [
+    0.3,
+    0.25,
+    0.45
+   ],
+   "caption": "Table 21. Final feasibility matrix.",
+   "font": 8.5
+  },
+  {
+   "t": "p",
+   "text": "**Coverage metric (defined, not an accuracy score).** For each game configuration in `sicbo_verified_rules.json`, count its leaf values (payouts, settlement rules, restrictions, timing, void rules, manufacturer, equipment, multipliers). 'Firm coverage' = (VERIFIED + CORROBORATED) ÷ all leaf values. It measures how much of the configuration is evidenced, **not** how similar the simulator would be to the real game."
+  },
+  {
+   "t": "table",
+   "header": [
+    "Game configuration",
+    "Fields",
+    "Verif.",
+    "Corrob.",
+    "Prov.",
+    "Unkn.",
+    "Contra.",
+    "Firm %"
+   ],
+   "rows": [
+    [
+     "star-goldcoast-sic-bo-table",
+     "51",
+     "31",
+     "3",
+     "0",
+     "17",
+     "0",
+     "67%"
+    ],
+    [
+     "star-brisbane-sic-bo-table",
+     "51",
+     "31",
+     "3",
+     "0",
+     "17",
+     "0",
+     "67%"
+    ],
+    [
+     "star-goldcoast-lucky-sic-bo",
+     "55",
+     "12",
+     "4",
+     "25",
+     "14",
+     "0",
+     "29%"
+    ],
+    [
+     "star-goldcoast-electronic-sic-bo",
+     "50",
+     "10",
+     "3",
+     "21",
+     "14",
+     "2",
+     "26%"
+    ],
+    [
+     "star-brisbane-electronic-sic-bo",
+     "18",
+     "3",
+     "1",
+     "0",
+     "14",
+     "0",
+     "22%"
+    ]
+   ],
+   "widths": [
+    0.38,
+    0.08,
+    0.09,
+    0.1,
+    0.09,
+    0.09,
+    0.1,
+    0.07
+   ],
+   "caption": "Table 22. Evidence coverage by game configuration (computed from the rules file).",
+   "font": 7.8
+  },
+  {
+   "t": "h1",
+   "text": "20. Complete references and appendices"
+  },
+  {
+   "t": "h2",
+   "text": "References (all accessed 30 November 2026)"
+  },
+  {
+   "t": "numbered",
+   "items": [
+    "Queensland Casino Gaming Rule (OLGR dataset page) — [https://www.publications.qld.gov.au/dataset/gaming-rules](https://www.publications.qld.gov.au/dataset/gaming-rules)",
+    "Queensland Casino Gaming Rule — document (made 23 Dec 2025; effective 24 Dec 2025) — [https://www.publications.qld.gov.au/dataset/a2d5b837-0ec3-4bd9-84f1-b429db4ad2c0/resource/b3bf8085-db9e-404f-b468-0216027d00e8/download/casino-gaming-rule-qld-24-december-2025.pdf](https://www.publications.qld.gov.au/dataset/a2d5b837-0ec3-4bd9-84f1-b429db4ad2c0/resource/b3bf8085-db9e-404f-b468-0216027d00e8/download/casino-gaming-rule-qld-24-december-2025.pdf)",
+    "OLGR Random number generators minimum technical requirements v1.4.1 — [https://www.publications.qld.gov.au/dataset/2117b434-a133-48ab-acef-96a3feb2f905/resource/8cef84d5-10cb-421a-beee-064eb60196ae/download/randomnumbergeneratorsminimumtechnicalrequirementsv141.pdf](https://www.publications.qld.gov.au/dataset/2117b434-a133-48ab-acef-96a3feb2f905/resource/8cef84d5-10cb-421a-beee-064eb60196ae/download/randomnumbergeneratorsminimumtechnicalrequirementsv141.pdf)",
+    "OLGR Minimum technical requirements for fully automated table games v1.1 — [https://publications.qld.gov.au/dataset/17843c90-7d26-4014-b67e-1128472334ad/resource/958dcd63-18b5-48a1-8362-3642b00e202a/download/minimum-technical-requirements-fully-automated-table-games-v1.1.pdf](https://publications.qld.gov.au/dataset/17843c90-7d26-4014-b67e-1128472334ad/resource/958dcd63-18b5-48a1-8362-3642b00e202a/download/minimum-technical-requirements-fully-automated-table-games-v1.1.pdf)",
+    "OLGR Casino dice minimum technical requirements v1.5 — [https://publications.qld.gov.au/dataset/0ec34325-923d-4ab1-ac66-81e37db0da57/resource/1d11690a-155c-40c5-9ee4-62b0eb55aeaf/download/casino-dice-minimum-requirements-v1.5.pdf](https://publications.qld.gov.au/dataset/0ec34325-923d-4ab1-ac66-81e37db0da57/resource/1d11690a-155c-40c5-9ee4-62b0eb55aeaf/download/casino-dice-minimum-requirements-v1.5.pdf)",
+    "OLGR Casino equipment technical requirements (page) — [https://business.qld.gov.au/industries/hospitality-tourism-sport/liquor-gaming/gaming/technical-services/casino-equipment](https://business.qld.gov.au/industries/hospitality-tourism-sport/liquor-gaming/gaming/technical-services/casino-equipment)",
+    "The Star Gold Coast — How To Play: Sic Bo (PDF, 2025-06) — [https://www.star.com.au/sites/default/files/2025-06/TSG%20-%20GAM1962%20Sic%20Bo%20297x210_Proof%2003.pdf](https://www.star.com.au/sites/default/files/2025-06/TSG%20-%20GAM1962%20Sic%20Bo%20297x210_Proof%2003.pdf)",
+    "The Star Gold Coast — Table Games | How To Play Guides — [https://www.star.com.au/goldcoast/casino/guides](https://www.star.com.au/goldcoast/casino/guides)",
+    "The Star Gold Coast — Dice Games — [https://www.star.com.au/goldcoast/casino/table-games/dice-games](https://www.star.com.au/goldcoast/casino/table-games/dice-games)",
+    "The Star Gold Coast — Lucky Sic Bo — [https://www.star.com.au/goldcoast/casino/luckysicbo](https://www.star.com.au/goldcoast/casino/luckysicbo)",
+    "The Star Brisbane — How To Play: Sic Bo (PDF, 2025-06) — [https://www.star.com.au/sites/default/files/2025-06/TSB%20-%20Sic%20Bo.pdf](https://www.star.com.au/sites/default/files/2025-06/TSB%20-%20Sic%20Bo.pdf)",
+    "The Star Brisbane — Table Games | How To Play Guides — [https://www.star.com.au/brisbane/casino/guides](https://www.star.com.au/brisbane/casino/guides)",
+    "The Star Brisbane — New Games — [https://www.star.com.au/brisbane/casino/new-games](https://www.star.com.au/brisbane/casino/new-games)",
+    "The Star Brisbane — Casino Guides and Rules — [https://www.star.com.au/brisbane/casino/guides-and-rules](https://www.star.com.au/brisbane/casino/guides-and-rules)",
+    "The Star — robots.txt — [https://www.star.com.au/robots.txt](https://www.star.com.au/robots.txt)",
+    "The Star — Terms of Use — [https://www.star.com.au/terms-of-use](https://www.star.com.au/terms-of-use)",
+    "Inside Asian Gaming: 'Aruze rolls the dice' (28 Aug 2017) — [https://asgam.com/2017/08/28/aruze-rolls-the-dice/](https://asgam.com/2017/08/28/aruze-rolls-the-dice/)",
+    "Casino Control Act 1992 (NSW) Order — Aruze Sic Bo Electronic Table Game rules (effective 2 Jun 2016), published by The Star Sydney — [https://www.star.com.au/sites/default/files/2024-08/nc_SYD-Aruze%20Sic%20Bo%20Electronic%20Table%20Game.pdf](https://www.star.com.au/sites/default/files/2024-08/nc_SYD-Aruze%20Sic%20Bo%20Electronic%20Table%20Game.pdf)",
+    "Crown Perth — 2015 Rules of Authorised Games, FATG (amended 20 Feb 2024) — [https://www.crownperth.com.au/getmedia/76c2bf72-0c0b-41dd-a933-a74bd76fcad6/crown-perth-casino-etg-all-games-rules.pdf](https://www.crownperth.com.au/getmedia/76c2bf72-0c0b-41dd-a933-a74bd76fcad6/crown-perth-casino-etg-all-games-rules.pdf)",
+    "Crown Melbourne — Semi-Automated Table Games Rules v18.0 (VGCCC approved 10 Jun 2025) — [https://www.crownmelbourne.com.au/getsydmedia/c76d72ec-b112-4cef-a425-86d6f3d12da6/crown-melbourne-gaming-semi-automated-table-games-rules.pdf?ext=.pdf](https://www.crownmelbourne.com.au/getsydmedia/c76d72ec-b112-4cef-a425-86d6f3d12da6/crown-melbourne-gaming-semi-automated-table-games-rules.pdf?ext=.pdf)",
+    "casino.org — Super Sic Bo live tracker (online live-dealer; unrelated) — [https://www.casino.org/casinoscores/super-sic-bo/](https://www.casino.org/casinoscores/super-sic-bo/)",
+    "GGRAsia — Aruze Gaming products in tune with times (2016, search summary only) — [https://www.ggrasia.com/aruze-gaming-products-in-tune-with-times-executive](https://www.ggrasia.com/aruze-gaming-products-in-tune-with-times-executive)"
+   ]
+  },
+  {
+   "t": "pagebreak"
+  },
+  {
+   "t": "h2",
+   "text": "Appendix A — Evidence register (condensed; full CSV in Sic_Bo_Evidence_Register.csv)"
+  },
+  {
+   "t": "table",
+   "header": [
+    "ID",
+    "Claim (abridged)",
+    "Casino",
+    "Class",
+    "Conf."
+   ],
+   "rows": [
+    [
+     "E001",
+     "The current Queensland Casino Gaming Rule was made 23 Dec 2025 and is effective 24 Dec 2025; the OLGR dataset resource was last updated 24 Dec 2025 (…",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E002",
+     "Schedule 8 'Sic-bo' regulates a dealer table with a dice tumbler holding 3 identical sealed dice and an entry terminal; Schedule 8(a) 'Electronic Sic…",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E003",
+     "Permissible wagers (Sch 8 s5): totals 4–17, any triple, big, small, odd, even, dice combinations, doubles, triples, individual die face values, four-…",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E004",
+     "Big, Small, Odd and Even lose on any triple; Dice Totals win whenever the total appears 'in any combination' (so triples 2-2-2, 3-3-3, 4-4-4, 5-5-5 w…",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E005",
+     "Schedule 8 s12 pay table: small/big 1:1; specific triple 180:1; specific double 11:1; any triple 31:1; totals 4/17 62, 5/16 31, 6/15 18, 7/14 12, 8/1…",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E006",
+     "Schedule 8(a) s4 and s6: on electronic Sic Bo, Odd/Even and Four-number combination are 'not offered'; Doubles pay 12 to 1; Triples pay 190 to 1 (oth…",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E007",
+     "Diagram 8(a) (player-terminal layout, 'substantially as shown') prints 'each double 1 wins 11' and 'triple 1 wins 180' — conflicting with Sch 8(a) s6…",
+     "Queensland",
+     "CONTRADICTED",
+     "High"
+    ],
+    [
+     "E008",
+     "Electronic Sic Bo: a nominated player presses the shoot button, chosen clockwise among terminals with a wager; the dice auto-activate after 10 second…",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E009",
+     "Electronic Sic Bo may offer an optional jackpot wager decided by an approved RNG; no prize amounts, odds or contribution rates are published.",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E010",
+     "A 'no spin' is announced if a die is not flat or the tumbler malfunctions (Sch 8 s17). Refund mechanics are not spelled out in the Queensland text.",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E011",
+     "Schedule 16 s3: a player terminal must display minimum and maximum wagers, when bets may be placed, 'no more bets', credits available, credits bet/wo…",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E012",
+     "Schedule 16 s5: wagers may be made, changed or withdrawn until 'no more bets'; a countdown of the remaining time must be displayed. The wagering-peri…",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E013",
+     "Minimum and maximum wagers are set by the casino operator and may differ between player terminals.",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E014",
+     "After the result, losing wagers are cleared from the terminal layout, winnings and returned winning wagers are added to the credit total.",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E015",
+     "A mis-displayed or incorrectly entered result is recalculated on the actual outcome; operator may refuse amounts credited through malfunction.",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E016",
+     "OLGR RNG standard v1.4.1: results must be statistically independent, uniformly distributed and unpredictable; classes dice as 'Mechanical RNGs'; list…",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E017",
+     "OLGR minimum technical requirements for fully automated table games v1.1 (incept 18 Feb 2025): FATG appearance and rules must comply with the Casino…",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E018",
+     "OLGR casino dice requirements v1.5 (2024): Sic Bo dice have rounded corners, 15.70–16.10 mm or 24.00–24.13 mm, transparent cellulose, faces 1–6 with…",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E019",
+     "OLGR's casino-equipment page lists 11 technical requirement documents and says equipment must be submitted to the Gaming Services Branch Technical Un…",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E020",
+     "Search-result summary of OLGR guidance: non-QCOM fully automated table games approved in other Australian jurisdictions may be considered for the Que…",
+     "Queensland",
+     "PROVISIONAL",
+     "Low"
+    ],
+    [
+     "E030",
+     "The Star Gold Coast lists Sic Bo as a dice game on its table-games pages.",
+     "The Star Gold Coast",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E031",
+     "The Star Gold Coast's Sic Bo how-to-play guide (page 2, 'SIC-BO WITH AN AUTOMATIC TUMBLER') prints: specific triple 180:1, any triple 31:1, specific…",
+     "The Star Gold Coast",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E032",
+     "The Star Brisbane publishes an identical Sic Bo guide (TSB - Sic Bo.pdf) with the same pay table; only the venue branding and guest-support contact d…",
+     "The Star Brisbane",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E033",
+     "Both guides state house margins 'vary from 2.8% (big, small or combinations of two dice) to 16.2% for a specific triple'. Exact enumeration reproduce…",
+     "Gold Coast and Brisbane",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E034",
+     "Both guides direct players to 'the sign displaying the minimum and maximum bets at the table'; no limits are published.",
+     "Gold Coast and Brisbane",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E035",
+     "Both guides state Sic Bo 'is able to be played on an Electronic Terminal' whose help menu shows instructions; neither prints a terminal pay table.",
+     "Gold Coast and Brisbane",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E036",
+     "The guides' bet lists contain no Odd, Even or Four-number combination bet (venue tables as documented).",
+     "Gold Coast and Brisbane",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E037",
+     "The Star Gold Coast's Lucky Sic Bo page: exclusive to The Star Gold Coast; 'puts you in the shooter's seat', players take turns pressing the shooter…",
+     "The Star Gold Coast",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E038",
+     "Whether Lucky Sic Bo at The Star Gold Coast uses physical dice launched by a tumbler (vs software-generated dice).",
+     "The Star Gold Coast",
+     "PROVISIONAL",
+     "Medium"
+    ],
+    [
+     "E039",
+     "No pay table, betting limits, chip values, jackpot or bonus details are published for Lucky Sic Bo at The Star Gold Coast.",
+     "The Star Gold Coast",
+     "UNKNOWN",
+     "High"
+    ],
+    [
+     "E040",
+     "Whether The Star Brisbane offers Lucky Sic Bo: no mention found on its casino, new-games, guides-and-rules or guides pages.",
+     "The Star Brisbane",
+     "UNKNOWN",
+     "Medium"
+    ],
+    [
+     "E041",
+     "The Star Brisbane 'New Games' page lists LNW slot titles only; it is not evidence about electronic table games or Light & Wonder table products.",
+     "The Star Brisbane",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E042",
+     "Both venues' 'Casino Gaming Rule' buttons link to the official Queensland dataset; there is no separate venue copy that could be outdated.",
+     "Gold Coast and Brisbane",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E050",
+     "'Lucky Sic Bo' is an Aruze Gaming Inc product; Inside Asian Gaming (28 Aug 2017) calls Dragon Sic Bo 'the next step up from Aruze's Lucky Sic Bo – ke…",
+     "Industry",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E051",
+     "Crown Perth's FATG rules (amended 20 Feb 2024) define 'Lucky Sic Bo' as the named FATG product developed by Aruze Gaming Australia Pty Ltd and 'Fusio…",
+     "Crown Perth (WA) (comp.)",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E052",
+     "The Star Pty Limited (Sydney) has NSW-approved rules (order 2 Jun 2016) for the 'Aruze Sic Bo Electronic Table Game': an automated dice tumbler with…",
+     "The Star Sydney (NSW) (comp.)",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E053",
+     "Crown Melbourne's Semi-Automated Table Game rules v18.0 (VGCCC approved 10 Jun 2025, effective 16 Jun 2025) define Lucky Sic Bo with a dice tumbler,…",
+     "Crown Melbourne (Vic) (comp.)",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E054",
+     "Whether The Star Gold Coast's Lucky Sic Bo is the Aruze product: same trade name, same shooter-button play, Aruze's ETG approved for The Star in NSW;…",
+     "The Star Gold Coast",
+     "PROVISIONAL",
+     "Medium"
+    ],
+    [
+     "E055",
+     "Manufacturer, hardware model, software version and installation date of any Sic Bo equipment at The Star Brisbane.",
+     "The Star Brisbane",
+     "UNKNOWN",
+     "High"
+    ],
+    [
+     "E056",
+     "Hardware model, software version, installation date and gaming platform of Lucky Sic Bo or any Sic Bo terminal at The Star Gold Coast.",
+     "The Star Gold Coast",
+     "UNKNOWN",
+     "High"
+    ],
+    [
+     "E057",
+     "Aruze's Dragon Sic Bo (Macau, 2017) adds multipliers 2x/3x/5x/8x or random choice and a Jackpot Chance side game; base specific triple 150:1.",
+     "Industry (Macau)",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E058",
+     "Whether The Star Gold Coast's Lucky Sic Bo offers random multipliers or other dynamic payout mechanics (and their distribution).",
+     "The Star Gold Coast",
+     "UNKNOWN",
+     "High"
+    ],
+    [
+     "E059",
+     "The NSW-approved Aruze terminal layout includes an 'Extra Bet Jackpot' button and a 'Round Bonus' window — jackpot/bonus features exist in the Star-A…",
+     "The Star Sydney (NSW) (comp.)",
+     "CORROBORATED",
+     "Medium"
+    ],
+    [
+     "E060",
+     "The 190:1 triple / 12:1 double pay table appears in three independent regulator-approved documents for Aruze-type electronic Sic Bo: Qld Sch 8(a) s6…",
+     "Electronic (multi-jurisdiction)",
+     "CORROBORATED",
+     "High"
+    ],
+    [
+     "E061",
+     "Whether The Star Gold Coast's Lucky Sic Bo (or any Queensland Star terminal) pays 190:1 / 12:1 rather than 180:1 / 11:1.",
+     "The Star Gold Coast",
+     "PROVISIONAL",
+     "Medium"
+    ],
+    [
+     "E062",
+     "A triple counts as a win on the matching specific double (pays once).",
+     "Star Sydney; Gold Coast and Brisbane (arithmetic)",
+     "CORROBORATED",
+     "High"
+    ],
+    [
+     "E063",
+     "A Void round invalidates the round and returns all wagers (Crown Perth definition; Crown Melbourne no-spin = Void; NSW cocked dice = void).",
+     "Comparators",
+     "CORROBORATED",
+     "Medium"
+    ],
+    [
+     "E064",
+     "Pay tables differ between products and jurisdictions: Aruze's Macau Dragon Sic Bo lists a specific triple at 150 to 1 before multipliers (vs 180 or 1…",
+     "Industry (Macau)",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E070",
+     "Duration of the wagering (betting) window at The Star Gold Coast or Brisbane electronic Sic Bo.",
+     "Gold Coast and Brisbane",
+     "UNKNOWN",
+     "High"
+    ],
+    [
+     "E071",
+     "Minimum/maximum wagers, maximum total round wager and chip denominations at Star Queensland terminals and tables.",
+     "Gold Coast and Brisbane",
+     "UNKNOWN",
+     "High"
+    ],
+    [
+     "E072",
+     "Crown Melbourne semi-automated games: default wagering period 30 seconds where the operator has not determined otherwise.",
+     "Crown Melbourne (Vic) (comp.)",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E073",
+     "Dice tumble duration, result-announcement delay, settlement delay, delay before the next round, and average round duration at The Star Queensland ven…",
+     "Gold Coast and Brisbane",
+     "UNKNOWN",
+     "High"
+    ],
+    [
+     "E074",
+     "Multiple player terminals share one physical tumbler/outcome per round (nominated shooter presses the button; 'player terminals' are served by a tabl…",
+     "Queensland; Star Sydney",
+     "CORROBORATED",
+     "High"
+    ],
+    [
+     "E075",
+     "Whether results at Queensland Star electronic Sic Bo are generated by physical dice read by sensors (vs a software RNG).",
+     "Gold Coast and Brisbane",
+     "PROVISIONAL",
+     "Medium"
+    ],
+    [
+     "E080",
+     "No official public API, WebSocket/SSE feed, licensed data service, official dataset or authorised research programme providing live or historical Sic…",
+     "Gold Coast and Brisbane",
+     "UNKNOWN",
+     "Medium"
+    ],
+    [
+     "E081",
+     "star.com.au robots.txt returns HTTP 200 and is the Drupal default with 'Crawl-delay: 10'; it does not authorise or describe any data feed.",
+     "The Star (web)",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E082",
+     "The Star's Terms of Use (13.9k characters) contain no explicit statement on automated access in a keyword scan (automat*, scrap*, robot, crawl*, harv…",
+     "The Star (web)",
+     "PROVISIONAL",
+     "Low"
+    ],
+    [
+     "E083",
+     "Public 'live result' sites such as casino.org Casinoscores track online live-dealer Sic Bo (Evolution 'Super Sic Bo'), not land-based games at The St…",
+     "Third party",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E084",
+     "No downloadable dataset of land-based Sic Bo results (CSV/JSON) was found from any Australian casino, regulator or research group.",
+     "Industry",
+     "UNKNOWN",
+     "Medium"
+    ],
+    [
+     "E085",
+     "Aruze Gaming and related vendor product pages are marketing pages; no public developer documentation or result-distribution protocol was found for Lu…",
+     "Industry",
+     "UNKNOWN",
+     "Medium"
+    ],
+    [
+     "E090",
+     "Diagram 8(a) shows the electronic player-terminal layout: jackpot values, time limit, win meter, bet meter, denomination, credit meter, results table…",
+     "Queensland",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E091",
+     "The NSW Diagram A for the Aruze terminal shows a live window onto the dice tumbler, results (history) window, extra-bet jackpot button, round-bonus w…",
+     "The Star Sydney (NSW) (comp.)",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E092",
+     "Winning positions are illuminated (table: Sch 8 s3(2); guides: 'winning bets are illuminated on the table').",
+     "Queensland; Gold Coast; Brisbane",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E093",
+     "Chip denominations on Star Queensland terminals.",
+     "Gold Coast and Brisbane",
+     "UNKNOWN",
+     "High"
+    ],
+    [
+     "E094",
+     "Settlement animations, round transitions, error/cancel presentation and Lucky Sic Bo bonus presentation: no official photographs, manufacturer videos…",
+     "Gold Coast and Brisbane",
+     "UNKNOWN",
+     "Medium"
+    ],
+    [
+     "E100",
+     "Exhaustive enumeration of all 216 ordered outcomes (exact fractions, Python) reproduces every probability, RTP and house-edge figure in the report; s…",
+     "n/a",
+     "VERIFIED",
+     "High"
+    ],
+    [
+     "E101",
+     "The application's Monte Carlo (1,000,000 sessions × 7 cases, fixed seed) agrees with exact dynamic-programming results on 35 comparisons (largest |z|…",
+     "n/a",
+     "VERIFIED",
+     "High"
+    ]
+   ],
+   "widths": [
+    0.07,
+    0.52,
+    0.17,
+    0.16,
+    0.08
+   ],
+   "caption": null,
+   "font": 7
+  },
+  {
+   "t": "pagebreak"
+  },
+  {
+   "t": "h2",
+   "text": "Appendix B — Exact per-bet results for both candidate pay tables"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Bet",
+    "Winning outcomes",
+    "Pays",
+    "Fair odds",
+    "RTP",
+    "House edge"
+   ],
+   "rows": [
+    [
+     "small",
+     "105/216",
+     "1:1",
+     "1.06:1",
+     "97.22%",
+     "2.78%"
+    ],
+    [
+     "big",
+     "105/216",
+     "1:1",
+     "1.06:1",
+     "97.22%",
+     "2.78%"
+    ],
+    [
+     "any_triple",
+     "6/216",
+     "31:1",
+     "35.00:1",
+     "88.89%",
+     "11.11%"
+    ],
+    [
+     "triple_1",
+     "1/216",
+     "180:1",
+     "215.00:1",
+     "83.80%",
+     "16.20%"
+    ],
+    [
+     "double_1",
+     "16/216",
+     "11:1",
+     "12.50:1",
+     "88.89%",
+     "11.11%"
+    ],
+    [
+     "total_4",
+     "3/216",
+     "62:1",
+     "71.00:1",
+     "87.50%",
+     "12.50%"
+    ],
+    [
+     "total_5",
+     "6/216",
+     "31:1",
+     "35.00:1",
+     "88.89%",
+     "11.11%"
+    ],
+    [
+     "total_6",
+     "10/216",
+     "18:1",
+     "20.60:1",
+     "87.96%",
+     "12.04%"
+    ],
+    [
+     "total_7",
+     "15/216",
+     "12:1",
+     "13.40:1",
+     "90.28%",
+     "9.72%"
+    ],
+    [
+     "total_8",
+     "21/216",
+     "8:1",
+     "9.29:1",
+     "87.50%",
+     "12.50%"
+    ],
+    [
+     "total_9",
+     "25/216",
+     "7:1",
+     "7.64:1",
+     "92.59%",
+     "7.41%"
+    ],
+    [
+     "total_10",
+     "27/216",
+     "6:1",
+     "7.00:1",
+     "87.50%",
+     "12.50%"
+    ],
+    [
+     "total_11",
+     "27/216",
+     "6:1",
+     "7.00:1",
+     "87.50%",
+     "12.50%"
+    ],
+    [
+     "total_12",
+     "25/216",
+     "7:1",
+     "7.64:1",
+     "92.59%",
+     "7.41%"
+    ],
+    [
+     "total_13",
+     "21/216",
+     "8:1",
+     "9.29:1",
+     "87.50%",
+     "12.50%"
+    ],
+    [
+     "total_14",
+     "15/216",
+     "12:1",
+     "13.40:1",
+     "90.28%",
+     "9.72%"
+    ],
+    [
+     "total_15",
+     "10/216",
+     "18:1",
+     "20.60:1",
+     "87.96%",
+     "12.04%"
+    ],
+    [
+     "total_16",
+     "6/216",
+     "31:1",
+     "35.00:1",
+     "88.89%",
+     "11.11%"
+    ],
+    [
+     "total_17",
+     "3/216",
+     "62:1",
+     "71.00:1",
+     "87.50%",
+     "12.50%"
+    ],
+    [
+     "pair_12",
+     "30/216",
+     "6:1",
+     "6.20:1",
+     "97.22%",
+     "2.78%"
+    ],
+    [
+     "single_1",
+     "91/216",
+     "1/2/12:1",
+     "–",
+     "96.30%",
+     "3.70%"
+    ]
+   ],
+   "widths": [
+    0.24,
+    0.16,
+    0.14,
+    0.16,
+    0.14,
+    0.16
+   ],
+   "caption": "Table guides / Diagram 8(a): triples 180:1, doubles 11:1",
+   "font": 7.8
+  },
+  {
+   "t": "table",
+   "header": [
+    "Bet",
+    "Winning outcomes",
+    "Pays",
+    "Fair odds",
+    "RTP",
+    "House edge"
+   ],
+   "rows": [
+    [
+     "small",
+     "105/216",
+     "1:1",
+     "1.06:1",
+     "97.22%",
+     "2.78%"
+    ],
+    [
+     "big",
+     "105/216",
+     "1:1",
+     "1.06:1",
+     "97.22%",
+     "2.78%"
+    ],
+    [
+     "any_triple",
+     "6/216",
+     "31:1",
+     "35.00:1",
+     "88.89%",
+     "11.11%"
+    ],
+    [
+     "triple_1",
+     "1/216",
+     "190:1",
+     "215.00:1",
+     "88.43%",
+     "11.57%"
+    ],
+    [
+     "double_1",
+     "16/216",
+     "12:1",
+     "12.50:1",
+     "96.30%",
+     "3.70%"
+    ],
+    [
+     "total_4",
+     "3/216",
+     "62:1",
+     "71.00:1",
+     "87.50%",
+     "12.50%"
+    ],
+    [
+     "total_5",
+     "6/216",
+     "31:1",
+     "35.00:1",
+     "88.89%",
+     "11.11%"
+    ],
+    [
+     "total_6",
+     "10/216",
+     "18:1",
+     "20.60:1",
+     "87.96%",
+     "12.04%"
+    ],
+    [
+     "total_7",
+     "15/216",
+     "12:1",
+     "13.40:1",
+     "90.28%",
+     "9.72%"
+    ],
+    [
+     "total_8",
+     "21/216",
+     "8:1",
+     "9.29:1",
+     "87.50%",
+     "12.50%"
+    ],
+    [
+     "total_9",
+     "25/216",
+     "7:1",
+     "7.64:1",
+     "92.59%",
+     "7.41%"
+    ],
+    [
+     "total_10",
+     "27/216",
+     "6:1",
+     "7.00:1",
+     "87.50%",
+     "12.50%"
+    ],
+    [
+     "total_11",
+     "27/216",
+     "6:1",
+     "7.00:1",
+     "87.50%",
+     "12.50%"
+    ],
+    [
+     "total_12",
+     "25/216",
+     "7:1",
+     "7.64:1",
+     "92.59%",
+     "7.41%"
+    ],
+    [
+     "total_13",
+     "21/216",
+     "8:1",
+     "9.29:1",
+     "87.50%",
+     "12.50%"
+    ],
+    [
+     "total_14",
+     "15/216",
+     "12:1",
+     "13.40:1",
+     "90.28%",
+     "9.72%"
+    ],
+    [
+     "total_15",
+     "10/216",
+     "18:1",
+     "20.60:1",
+     "87.96%",
+     "12.04%"
+    ],
+    [
+     "total_16",
+     "6/216",
+     "31:1",
+     "35.00:1",
+     "88.89%",
+     "11.11%"
+    ],
+    [
+     "total_17",
+     "3/216",
+     "62:1",
+     "71.00:1",
+     "87.50%",
+     "12.50%"
+    ],
+    [
+     "pair_12",
+     "30/216",
+     "6:1",
+     "6.20:1",
+     "97.22%",
+     "2.78%"
+    ],
+    [
+     "single_1",
+     "91/216",
+     "1/2/12:1",
+     "–",
+     "96.30%",
+     "3.70%"
+    ]
+   ],
+   "widths": [
+    0.24,
+    0.16,
+    0.14,
+    0.16,
+    0.14,
+    0.16
+   ],
+   "caption": "Schedule 8(a) clause 6 / Aruze comparators: triples 190:1, doubles 12:1",
+   "font": 7.8
+  },
+  {
+   "t": "h2",
+   "text": "Appendix C — Simulator vs exact (selected rows)"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Strategy",
+    "Metric",
+    "Exact",
+    "Simulated",
+    "z"
+   ],
+   "rows": [
+    [
+     "five-triples",
+     "mean ending (A$)",
+     "64.4911",
+     "64.3853",
+     "-0.66"
+    ],
+    [
+     "five-triples",
+     "P(profitable)",
+     "18.707%",
+     "18.680%",
+     "-0.71"
+    ],
+    [
+     "five-triples",
+     "P(≥1 winning round)",
+     "37.400%",
+     "37.419%",
+     "+0.40"
+    ],
+    [
+     "five-triples",
+     "P(cannot fund)",
+     "81.293%",
+     "81.320%",
+     "+0.71"
+    ],
+    [
+     "five-triples",
+     "P(doubles ever)",
+     "34.734%",
+     "34.717%",
+     "-0.35"
+    ],
+    [
+     "six-mixed-a6",
+     "mean ending (A$)",
+     "63.2746",
+     "63.2785",
+     "+0.04"
+    ],
+    [
+     "six-mixed-a6",
+     "P(profitable)",
+     "26.422%",
+     "26.430%",
+     "+0.17"
+    ],
+    [
+     "six-mixed-a6",
+     "P(≥1 winning round)",
+     "99.298%",
+     "99.295%",
+     "-0.39"
+    ],
+    [
+     "six-mixed-a6",
+     "P(cannot fund)",
+     "60.095%",
+     "60.088%",
+     "-0.14"
+    ],
+    [
+     "six-mixed-a6",
+     "P(doubles ever)",
+     "26.499%",
+     "26.491%",
+     "-0.18"
+    ]
+   ],
+   "widths": [
+    0.22,
+    0.28,
+    0.18,
+    0.18,
+    0.14
+   ],
+   "caption": "Selected comparisons; all 35 in research/verification/math_verification.md.",
+   "font": 7.8
+  },
+  {
+   "t": "h2",
+   "text": "Appendix D — Quality-control results"
+  },
+  {
+   "t": "qc_placeholder"
+  },
+  {
+   "t": "h2",
+   "text": "Appendix E — Glossary"
+  },
+  {
+   "t": "table",
+   "header": [
+    "Term",
+    "Meaning"
+   ],
+   "rows": [
+    [
+     "Net odds N:1",
+     "Profit of N times the stake; the stake is also returned."
+    ],
+    [
+     "RTP / house edge",
+     "Long-run share of amount wagered returned / kept."
+    ],
+    [
+     "Exhausted",
+     "The bankroll cannot fund the next required stake (simulator definition)."
+    ],
+    [
+     "FATG / ETG",
+     "Fully automated table game / electronic table game (Queensland and NSW usage)."
+    ],
+    [
+     "Shooter",
+     "The player who presses the button that activates the dice tumbler."
+    ],
+    [
+     "Comparator",
+     "A document about another venue or jurisdiction used only for comparison."
+    ]
+   ],
+   "widths": [
+    0.25,
+    0.75
+   ],
+   "caption": null,
+   "font": 8.5
+  }
+ ],
+ "audit": [
+  [
+   "A1",
+   "High",
+   "Default electronic profile pays 180:1 / 11:1",
+   "`qld-sch8a-electronic-diagram` (default) pays 180/11 and is labelled partially venue-verified using a table guide.",
+   "Operative Schedule 8(a) s6 says 190/12; The Star's NSW Aruze rules and Crown Melbourne Lucky Sic Bo use 190/12; 180/11 is verified for the dealer table only.",
+   "E006, E007, E052, E053, E060, E061",
+   "Make 190/12 the default electronic/Lucky Sic Bo profile, marked PROVISIONAL; keep 180/11 as the dealer-table profile; show the conflict when choosing. This reverses an earlier user decision to keep 180/11, taken before the NSW and Crown evidence existed, so it is the owner's call.",
+   "src/rules/*.json; src/rules/index.ts (DEFAULT_PROFILE_ID); RulesPage.tsx; docs",
+   "Unit test: default electronic profile triple = 190, double = 12; e2e: board shows 190:1; RTP triple 88.43%."
+  ],
+  [
+   "A2",
+   "High",
+   "Brisbane profile and documentation say no Sic Bo evidence exists",
+   "`star-brisbane-electronic` is 'unavailable'; RESEARCH.md / KNOWN_LIMITATIONS.md say Brisbane pages show no Sic Bo content.",
+   "Brisbane publishes a Sic Bo guide with the full pay table; Gold Coast's guide also has a pay-table page 2 that the docs missed.",
+   "E031, E032",
+   "Add selectable venue profiles `star-goldcoast-sic-bo-table` and `star-brisbane-sic-bo-table` (VERIFIED, no odd/even/four-number); correct the documents; keep electronic Brisbane as unavailable.",
+   "src/rules (new JSON), star-brisbane-electronic.json, RESEARCH.md, KNOWN_LIMITATIONS.md, README.md",
+   "Unit test: both profiles exist, payouts equal guide, odd/even absent; e2e: profile selectable."
+  ],
+  [
+   "A3",
+   "Medium",
+   "Table profile offers Odd/Even and four-number bets and is labelled partially venue-verified",
+   "`qld-sch8-table` includes odd, even and four-number with venueVerification 'partial'.",
+   "Neither venue guide lists those bets; they are legally permitted only.",
+   "E003, E036",
+   "Relabel as 'statutory only, not offered by either venue per guides'; set venueVerification 'none'.",
+   "src/rules/qld-sch8-table.json; RulesPage.tsx",
+   "Unit test on the label/flag; rules page shows the caveat."
+  ],
+  [
+   "A4",
+   "Medium",
+   "Triple-wins-double assumption recorded as medium confidence",
+   "`doubleRule.tripleCountsAsDouble` evidence is 'medium' with a toggle that models the opposite reading.",
+   "NSW rule 3.9.4 states it explicitly and the venue's 2.8–16.2% margin statement is arithmetically inconsistent with the alternative.",
+   "E033, E062",
+   "Upgrade to CORROBORATED/high; keep the toggle only as a labelled sensitivity switch.",
+   "src/rules/*.json evidence blocks; GAME_RULES.md",
+   "Doc and evidence-block test; sensitivity tests unchanged."
+  ],
+  [
+   "A5",
+   "Medium",
+   "Minimum and maximum wagers not displayed during play",
+   "Limits appear only in error messages and on the Rules page.",
+   "Schedule 16 s3(2)(a) requires terminals to display minimum and maximum permissible wagers.",
+   "E011, E013",
+   "Show the per-position limits on the Play screen (flagged 'configurable default — real limits not published').",
+   "src/ui/PlayPage.tsx; Board.tsx",
+   "e2e: limits text present on Play screen."
+  ],
+  [
+   "A6",
+   "Medium",
+   "No betting countdown / 'time limit'",
+   "Betting stays open until Confirm; no timer.",
+   "Terminals must show a countdown and close at 'no more bets'; Diagram 8(a) has a TIME LIMIT element. Duration unknown.",
+   "E012, E070, E090",
+   "Add an optional countdown (default off to avoid urgency; configurable length, flagged unverified) that locks the slip at zero without auto-confirming.",
+   "src/ui/PlayPage.tsx; store settings",
+   "e2e with reduced timers: bets lock at 0; no wager placed automatically."
+  ],
+  [
+   "A7",
+   "Medium",
+   "RNG test battery covers only part of OLGR's list",
+   "Tests: equi-distribution (joint, faces, per-die, sums), triple z-test, a one-lag independence test and lag-1 autocorrelation.",
+   "OLGR names nine tests: equi-distribution, gap, poker, coupon collector, permutation, run, spectral, serial correlation, sub-sequences; also grouped-result testing and flagging results that are 'too uniform'.",
+   "E016",
+   "Add gap, poker (groups of 5 results), coupon-collector, run, sub-sequence and grouped-bet-category tests, and a lower-tail check; run on ≥100,000 results.",
+   "src/rng/battery.ts; tests/rng.test.ts; docs",
+   "New unit tests; report lists each test and p-value."
+  ],
+  [
+   "A8",
+   "Low",
+   "No shooter mechanic",
+   "Single player rolls on Confirm.",
+   "Shooter-format games: nominated shooter presses a button within 10 s, else auto-roll.",
+   "E008, E052",
+   "Optional 'Shoot' step for Lucky Sic Bo-style profiles with a 10 s auto-roll.",
+   "src/ui/PlayPage.tsx",
+   "e2e: auto-roll after 10 s (fake timers)."
+  ],
+  [
+   "A9",
+   "Low",
+   "Losing wagers remain on the layout after settlement",
+   "Losing chips shown dimmed until the next chip.",
+   "Terminals clear losing wagers and credit winnings.",
+   "E014",
+   "Option to clear losing chips after a short highlight of winners.",
+   "src/ui/Board.tsx; PlayPage.tsx",
+   "e2e: losing stakes removed after settlement when enabled."
+  ],
+  [
+   "A10",
+   "Low",
+   "No Double Bet button; Cancel vs Undo/Clear naming",
+   "Undo, Clear, Repeat only.",
+   "Diagram 8(a) and NSW Diagram A show Repeat Bet, Double Bet, Cancel.",
+   "E090, E091",
+   "Add Double Bet; rename Clear to Cancel (keep Undo).",
+   "src/ui/PlayPage.tsx",
+   "e2e: Double Bet doubles every wager within limits."
+  ],
+  [
+   "A11",
+   "Low",
+   "No in-terminal help or language control",
+   "Rules are on a separate page.",
+   "Terminals provide a help button (Sch 16 s3(2)(i)); game-rules and language buttons in the diagrams.",
+   "E011, E090",
+   "Add a 'Game rules' dialog showing the profile's payouts and a locale control stub only if translations exist.",
+   "src/ui/PlayPage.tsx",
+   "e2e: dialog lists payouts."
+  ],
+  [
+   "A12",
+   "Low",
+   "Previous-round amount bet not shown",
+   "Shows previous round net only.",
+   "Terminals show credits bet, winning result and credits won for the previous round.",
+   "E011",
+   "Add 'Previous bet' and 'Previous win' fields.",
+   "src/ui/PlayPage.tsx",
+   "e2e: fields match last round."
+  ],
+  [
+   "A13",
+   "Low",
+   "Void-round confidence understated",
+   "Evidence 'medium'.",
+   "Crown Perth defines Void as returning all wagers; NSW and Crown Melbourne agree.",
+   "E063",
+   "Upgrade to CORROBORATED; add 're-tumble' wording.",
+   "src/rules/*.json; GAME_RULES.md",
+   "Doc check."
+  ],
+  [
+   "A14",
+   "Medium",
+   "Rules schema lacks supplier, equipment and 5-level classification",
+   "Evidence has source/ref/confidence only; no manufacturer fields.",
+   "Brief requires classification, manufacturer and timing metadata per game.",
+   "E050–E056",
+   "Add classification (VERIFIED/CORROBORATED/PROVISIONAL/UNKNOWN/CONTRADICTED), manufacturer and timing blocks; adopt `sicbo_verified_rules.json`.",
+   "src/engine/types.ts; src/rules/",
+   "Schema validation test; every value has a classification."
+  ],
+  [
+   "A15",
+   "Low",
+   "Profile naming overstates venue linkage",
+   "Default profile venue field says 'The Star Gold Coast (indicative)'.",
+   "No document ties a terminal pay table to the Gold Coast.",
+   "E061",
+   "Rename to reflect provenance (e.g. 'Electronic — statutory diagram reading').",
+   "src/rules/qld-sch8a-electronic-diagram.json",
+   "Rules-page snapshot."
+  ],
+  [
+   "A16",
+   "Low",
+   "Chip values and limits are defaults",
+   "A$1…A$100 chips, A$1–A$5,000 limits.",
+   "Real values unpublished; NSW diagram suggests 1, 5, 10, 25, 100 (low-res).",
+   "E071, E093",
+   "Keep as defaults but show the label on the Play screen; avoid presenting A$2 as verified.",
+   "src/rules/*.json; PlayPage.tsx",
+   "UI label test."
+  ],
+  [
+   "A17",
+   "Info",
+   "Jackpot wager and round bonus not modelled",
+   "Absent.",
+   "Present in the rule/diagrams; parameters unpublished.",
+   "E009, E059",
+   "Blocked by missing data; keep unavailable and documented.",
+   "—",
+   "N/A until data exists."
+  ],
+  [
+   "A18",
+   "Info",
+   "Live-feed guard has only mocked tests",
+   "Guard unit-tested with mock events.",
+   "No feed exists.",
+   "E080",
+   "Keep disabled; add real integration tests only when an authorised feed exists.",
+   "src/providers/live.ts",
+   "N/A."
+  ]
+ ]
+}

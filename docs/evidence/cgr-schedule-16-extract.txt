@@ -1,0 +1,188 @@
+Schedule 16         Electronic Table Games
+
+1  Conducting and playing electronic table games
+
+             This schedule applies to any table game able to be played
+             on a player terminal using a gaming system approved by the
+             chief executive.
+
+2  Playing table games on a player terminal
+
+   (1) Table games played on a player terminal are to be played in
+          accordance with the rules for the game and any additional
+          requirements in this schedule.
+
+   (2) A fully automated table game product that resembles or is
+          based upon an existing table game must closely match
+          player expectations with regard to appearance and rules.
+
+   (3) For each game for which player terminals are used, the
+          chief executive must approve the maximum number of
+          player terminals for that game.
+
+3  Player terminal
+
+   (1) A player terminal must display a layout similar to the layout
+          shown for the game or other layout as approved by the chief
+          executive.
+
+   (2) A player terminal also must display the following
+          information--
+
+             (a) the minimum and maximum permissible wagers;
+
+             (b) areas to show boxes for applicable wagers;
+
+             (c) when a player may place bets;
+
+             (d) the words `no more bets' when a player may not place
+                   a bet;
+
+             (e) the total number of credits available to the player;
+
+             (f) the number of credits bet by the player for the
+                   previous round of play;
+
+             Schedule 16 - Electronic Table Games
+                            CGR 2023 v1
+                      352
+            Casino Gaming Rule
+
+          (g) the winning result for the previous round of play;
+
+          (h) the number of credits won by the player for the
+                 previous round of play;
+
+          (i) a help button to provide information on bet options and how to
+                 play.
+
+   (3) The player terminal must not accept a wager or a change to
+          or withdrawal of a wager after `no more bets' has been
+          displayed.
+
+4  Playing
+
+   (1) A player plays the game using a player terminal.
+
+   (2) A player may buy in at a player terminal by inserting either
+          cash, voucher, or other cash equivalent approved by the
+          chief executive that will automatically credit to the credit
+          meter on the player terminal.
+
+   (3) Where multiple games are available on a player terminal,
+          the player may place bets on all games available on the
+          player terminal concurrently, as approved by the chief
+          executive.
+
+5  How wagers are made and changed
+
+   (1) The player makes a wager by touching an area on the player
+          terminal designated for making wagers.
+
+   (2) The player may make, change or withdraw a wager during
+          the wagering period until the words `no more bets' are
+          displayed on the player terminal.
+
+   (3) Bets must be placed according to the rule for the game and
+          in accordance with the bet limits set by the casino operator.
+
+   (4) A wagering period will apply during which a countdown of
+          the remaining time for the round of play must display on
+          the player terminal.
+
+6  No unauthorised interference with gaming equipment
+
+            During play a person, other than a dealer, attendant or
+            gaming supervisor, involved in the conduct of the game,
+
+            Schedule 16 - Electronic Table Games
+                           CGR 2023 v1
+                       353
+             Casino Gaming Rule
+
+   must not interfere with--
+   (a) the operation of a player terminal; or
+   (b) any other equipment used for the game.
+
+7  Dealing with wagers
+
+   (1) In a game, the winning result must be displayed on the
+          player terminal.
+
+   (2) The layout displayed on the player terminal must be cleared
+          of losing wagers.
+
+   (3) If the player has made a winning wager--
+
+   (a) the wager and the player's winnings must be
+         displayed on the player terminal;
+
+   (b) the player's winnings must be added to the total of the
+         player's credits; and
+
+   (c) the player's winning wager must be added to the total
+         of the player's credits once collected and the total of
+         the credits must be displayed on the player terminal.
+
+   (4) In this section--
+
+   collect means the clearance of all wagers from play onto the
+    player's credit total.
+
+8  Minimum and maximum wagers on electronic table game
+
+   The amount of the minimum and maximum wager set by a
+   casino operator for a game may be different between each
+   player terminal.
+
+9  Payments
+
+   (1) This section applies when a player seeks payment of the
+          player's credits from a player terminal.
+
+   (2) The player terminal may dispense a voucher, or other cash
+          equivalent, for the value of credits due to the player.
+
+   (3) If a player terminal does not dispense a voucher, or
+          automatically transfer the credits to a player card/account,
+
+   Schedule 16 - Electronic Table Games
+                  CGR 2023 v1
+                                             354
+                                   Casino Gaming Rule
+
+                      an attendant or gaming manager must either--
+                       (a) give the player a voucher for the value of the credits
+
+                              due; or
+                       (b) give the player in chips to the value of credits due r.
+                       (c) The player may redeem a voucher with the casino
+
+                              operator for an amount equivalent to the value of the
+                              credits stated in the voucher or in another way
+                              approved by the chief executive.
+
+10 Irregularities ­ player terminal
+               (1) This section applies to an electronic table game if, after the
+                      result has been determined--
+                       (a) the winning result is not displayed on the player
+                              terminal; or
+                       (b) the result is incorrectly displayed on the player
+                              terminal.
+               (2) Where a gaming manager has reason to believe that an
+                      incorrect result has been entered into the game system or
+                      communicated to the player terminal, they shall cause the
+                      results to be recalculated on the basis of the actual outcome.
+               (3) If the correct result cannot be displayed to implement the
+                      correct payment, then the gaming manager must ensure the
+                      payments for the round of play are paid correctly.
+               (4) Where in the opinion of the casino operator an amount has
+                      been credited to a player by a player terminal or game
+                      system;
+                       (a) as a result of the terminal or game system
+                              malfunctioning; or
+                       (b) after a terminal or the game system has malfunctioned
+                              and before it has been repaired, the casino operator
+                              may refuse to pay or credit the player with the amount.
+
+                           Schedule 16 - Electronic Table Games

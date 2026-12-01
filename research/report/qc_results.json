@@ -1,0 +1,144 @@
+{
+ "rows": [
+  [
+   "All six requested files exist",
+   "PASS",
+   "Queensland_Sic_Bo_Research_Report.pdf, Queensland_Sic_Bo_Research_Report.docx, Sic_Bo_API_Investigation.md, sicbo_verified_rules.json, Sic_Bo_Evidence_Register.csv, Sic_Bo_Application_Improvement_Plan.md"
+  ],
+  [
+   "PDF opens and is complete",
+   "PASS",
+   "33 pages; outline entries: 26"
+  ],
+  [
+   "Word document is a valid package with well-formed XML",
+   "PASS",
+   "26 parts; images: 5; hyperlinks: 22"
+  ],
+  [
+   "JSON and CSV parse",
+   "PASS",
+   "5 games, 5 reference configs; 67 evidence rows × 11 columns"
+  ],
+  [
+   "Markdown deliverables are non-trivial",
+   "PASS",
+   "Sic_Bo_API_Investigation.md: 10 KB, Sic_Bo_Application_Improvement_Plan.md: 10 KB"
+  ],
+  [
+   "Every cited evidence ID exists in the register",
+   "PASS",
+   "none dangling across 6 files"
+  ],
+  [
+   "Register uses only the five classifications",
+   "PASS",
+   "67 entries each with URL, access date and section"
+  ],
+  [
+   "Payouts in rules JSON equal the Goldcoast guide text (star-goldcoast-sic-bo-table)",
+   "PASS",
+   "all 20 payout values match the PDF text parsed by regex"
+  ],
+  [
+   "Payouts in rules JSON equal the Brisbane guide text (star-brisbane-sic-bo-table)",
+   "PASS",
+   "all 20 payout values match the PDF text parsed by regex"
+  ],
+  [
+   "Gold Coast and Brisbane guides give the same pay table (each verified separately)",
+   "PASS",
+   "parsed payout dictionaries identical"
+  ],
+  [
+   "Core probability facts re-derived independently (105/216, 16.20%, 11.57%, 16 vs 15 double outcomes)",
+   "PASS",
+   "brute-force enumeration in the QC script itself (third implementation)"
+  ],
+  [
+   "Key figures appear in both the PDF and the Word report",
+   "PASS",
+   "checked: 16.20%, 2.78%, 16.67%, 190:1, 180:1, E052, E053"
+  ],
+  [
+   "Percentage figures are identical in PDF and Word",
+   "PASS",
+   "78 distinct percentages each"
+  ],
+  [
+   "Evidence IDs cited are identical in PDF and Word",
+   "PASS",
+   "67 IDs each"
+  ],
+  [
+   "All 20 required report sections present in both documents (cover + sections 2–20)",
+   "PASS",
+   "20 sections; missing PDF: []; missing Word: []"
+  ],
+  [
+   "Report counts match the data (register size, audit findings)",
+   "PASS",
+   "67 evidence entries; 18 audit findings"
+  ],
+  [
+   "Simulator cross-check statistic quoted equals the computed value",
+   "PASS",
+   "max |z| = 1.10 over 35 comparisons"
+  ],
+  [
+   "Gold Coast and Brisbane configurations are separate game entries",
+   "PASS",
+   "3 Gold Coast and 2 Brisbane entries; each names one venue"
+  ],
+  [
+   "No Star Queensland game has a VERIFIED manufacturer (only evidence-based provisional)",
+   "PASS",
+   "star-goldcoast-sic-bo-table: UNKNOWN; star-brisbane-sic-bo-table: UNKNOWN; star-goldcoast-lucky-sic-bo: PROVISIONAL; star-goldcoast-electronic-sic-bo: UNKNOWN; star-brisbane-electronic-sic-bo: UNKNOWN"
+  ],
+  [
+   "Statutory/comparator configurations are labelled and kept out of venue games[]",
+   "PASS",
+   "5 reference configs"
+  ],
+  [
+   "Unknown values are null, not invented",
+   "PASS",
+   "multipliers/limits/timings are null with classification UNKNOWN"
+  ],
+  [
+   "Queensland rule used is the current instrument (effective 24 Dec 2025)",
+   "PASS",
+   "front-matter text re-read from the extracted PDF"
+  ],
+  [
+   "No credentials, tokens or keys in any deliverable",
+   "PASS",
+   "6 files scanned; only empty placeholders SICBO_API_KEY= / SICBO_API_BASE_URL= / SICBO_TABLE_ID="
+  ],
+  [
+   "Environment placeholders are empty",
+   "PASS",
+   "no value follows SICBO_API_KEY="
+  ],
+  [
+   "No API endpoint is presented (none exists)",
+   "PASS",
+   "no '/api/', '/v1/' or 'api.' URLs in any deliverable"
+  ],
+  [
+   "Source URLs resolve (HTTP check)",
+   "PASS",
+   "24 OK, 1 reachable but refusing automated clients ['www.ggrasia.com:403'], 0 failed []"
+  ],
+  [
+   "Application source files were not modified during the research phase",
+   "PASS",
+   "newest app file is older than the first deliverable (read-only audit honoured)"
+  ],
+  [
+   "Word layout visually rendered; skill XSD validator",
+   "WARN",
+   "No renderer (LibreOffice) is installed here, and the skill XSD validator fails identically on a trivial control document, so it is uninformative. Structural integrity of the .docx was verified instead (package, XML well-formedness, relationships, images, hyperlinks). Open the .docx in Word once to confirm layout."
+  ]
+ ]
+}
