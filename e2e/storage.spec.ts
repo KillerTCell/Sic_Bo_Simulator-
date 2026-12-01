@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { startSimSession, watchConsole } from './helpers';
 
-const ROUTES = ['play', 'lab', 'analytics', 'history', 'data', 'rules'];
+const ROUTES = ['play', 'lab', 'analytics', 'history', 'data', 'rules', 'settings'];
 
 test.describe('Storage model: browser-only, per user, honestly described', () => {
   test('History explains where data lives and never promises permanence; footer says it on every page', async ({ page }) => {
@@ -50,7 +50,7 @@ test.describe('Storage model: browser-only, per user, honestly described', () =>
       await expect(page.locator('main h1').first()).toBeVisible();
       await page.reload();
       await expect(page.locator('main h1').first()).toBeVisible();
-      await expect(page.getByTestId(`nav-${r}`)).toHaveAttribute('aria-current', 'page');
+      await expect(page.getByTestId(['play', 'lab', 'history', 'rules', 'settings'].includes(r) ? `nav-${r}` : `sub-${r}`)).toHaveAttribute('aria-current', 'page');
       expect(c.errors).toEqual([]);
     });
   }

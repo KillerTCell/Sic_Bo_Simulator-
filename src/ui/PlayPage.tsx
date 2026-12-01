@@ -9,7 +9,8 @@ import { LIVE_UNAVAILABLE_MESSAGE } from '../providers/live';
 import { CryptoRng } from '../rng';
 import { getPlayable, getProfile, isPlayable } from '../rules';
 import { Board, BoardHint } from './Board';
-import { DiceStage, Modal, SessionReport, Stat, datalabelClass, duration, money, pct, plClass } from './parts';
+import { DieSvg } from './dice';
+import { DiceStage, Modal, SessionReport, datalabelClass, duration, money, pct, plClass } from './parts';
 import { Badge, CasinoVariantSelect, LimitsLine, PayTable, ProfileFacts, ProfileWarning } from './profile';
 import { SessionOptions } from './SessionOptions';
 import { useApp } from './store';
@@ -273,46 +274,73 @@ function Table({ session, chips, phase, chipCents, datasets, onReport }: { sessi
     void total; app.setChips(doubled); setNotice('');
   };
 
+  const rollLabelFor = session.mode === 'manual' ? 'Lock bets' : session.mode === 'historical' ? 'Reveal result' : shooter.enabled && !settings.autoShoot ? 'Confirm bets' : 'Roll';
   const message = !bettingOpen
     ? local === 'shooter' ? `NO MORE BETS — press SHOOT; dice roll automatically in ${Math.max(0, shooterLeft)} s` : local === 'manual' ? 'NO MORE BETS — enter the observed dice' : 'NO MORE BETS — dice rolling…'
     : settled && last ? (last.settlement.void ? `Round ${last.roundNo}: no spin — stakes returned` : `Round ${last.roundNo}: ${last.dice!.join('-')} · total ${diceTotal(last.dice!)} · won ${money(last.settlement.grossReturnCents)}`)
-    : pending ? `Bets placed ${money(pending)} — press Confirm Bets` : 'Place your bets';
+    : pending ? `Bets placed ${money(pending)} — press ${rollLabelFor}` : 'Place your bets';
   const statusPill = !bettingOpen
     ? <span className="betstate closed" data-testid="bet-state">Bets locked</span>
     : <span className="betstate open" data-testid="bet-state">Betting open</span>;
   const timeMeter = local === 'shooter' ? `SHOOT ${Math.max(0, shooterLeft)}` : settings.countdownEnabled && remaining !== null && bettingOpen ? `${remaining} s` : settings.countdownEnabled ? '—' : 'off';
 
+  const rollLabel = session.mode === 'manual' ? 'Lock bets' : session.mode === 'historical' ? 'Reveal result' : shooter.enabled && !settings.autoShoot ? 'Confirm bets' : 'Roll';
+  const roundTag = (d: Dice) => (isTriple(d) ? 'Triple' : diceTotal(d) >= 11 ? 'Big' : 'Small');
+  const recent = [...session.rounds].reverse().slice(0, 12);
+
   return (
     <div className="table-view">
       <h1 className="sr-only">Sic Bo table — virtual money</h1>
-      <div className="profile-bar">
-        <div className="row">
-          <span className={`datalabel ${datalabelClass(session.mode)}`} data-testid="data-label">{session.dataLabel}</span>
-          <b data-testid="profile-name">{profile.casino} · {profile.variant}</b> <Badge cls={profile.badge} />
-        </div>
-        <div className="row"><span className="virtual-flag" data-testid="virtual-flag">VIRTUAL MONEY — no monetary value</span><span className="small muted sess-id">Session {session.id}</span></div>
-      </div>
-      {session.retrospective && <p className="banner small">Retrospective mode: outcomes come from existing records. Results here are <b>not</b> prospective betting performance.</p>}
-      <ProfileWarning profile={profile} />
-
       <div className="play">
         <div className="p-rail p-rail-t">
-        <div className="meters p-meters" aria-label="Terminal meters">
-          <Stat label="Round" value={session.rounds.length + 1} testId="round-no" />
-          <Stat label="Time limit" value={timeMeter} testId="time-limit" />
-          <Stat label="Credit (virtual)" value={money(session.balanceCents)} testId="balance" />
-          <Stat label="Bet" value={money(pending)} testId="pending" />
-          <Stat label="Available" value={money(available)} testId="available" />
-          <Stat label="Win (returned)" value={last ? money(last.settlement.grossReturnCents) : '–'} testId="win-meter" />
-          <Stat label="Total wagered" value={money(st.turnoverCents)} testId="turnover" />
-          <Stat label="Previous round" value={st.lastRoundNetCents === null ? '–' : money(st.lastRoundNetCents, true)} tone={st.lastRoundNetCents ? (st.lastRoundNetCents > 0 ? 'pos' : 'neg') : undefined} testId="prev-pl" />
+          <section className="hud p-hud" aria-label="Round information">
+            <div className="hud-id">
+              <span className={`datalabel ${datalabelClass(session.mode)}`} data-testid="data-label">{session.dataLabel}</span>
+              <b className="hid-name" data-testid="profile-name">{profile.casino} · {profile.variant}</b> <Badge cls={profile.badge} />
+              <span className="virtual-flag" data-testid="virtual-flag">VIRTUAL MONEY — no monetary value</span>
+            </div>
+            {session.retrospective && <p className="banner small">Retrospective mode: outcomes come from existing records. Results here are <b>not</b> prospective betting performance.</p>}
+            <ProfileWarning profile={profile} />
+            <div className="hud-figs" aria-label="Terminal meters">
+              <div className="fig"><span className="l">Virtual balance</span><span className="v num" data-testid="balance">{money(session.balanceCents)}</span></div>
+              <div className="fig"><span className="l">Current wager</span><span className="v num" data-testid="pending">{money(pending)}</span></div>
+              <div className="fig"><span className="l">Last round returned</span><span className="v num" data-testid="win-meter">{last ? money(last.settlement.grossReturnCents) : '–'}</span></div>
+              <div className="fig fig-status"><span className="l">Round status</span>{statusPill}</div>
+            </div>
+            <details className="sess" data-testid="session-details">
+              <summary>Session details</summary>
+              <dl className="kv sess-kv">
+                <dt>Round</dt><dd className="num" data-testid="round-no">{session.rounds.length + 1}</dd>
+                <dt>Time limit</dt><dd className="num" data-testid="time-limit">{timeMeter}</dd>
+                <dt>Available to bet</dt><dd className="num" data-testid="available">{money(available)}</dd>
+                <dt>Total wagered</dt><dd className="num" data-testid="turnover">{money(st.turnoverCents)}</dd>
+                <dt>Previous round net</dt><dd className={`num ${st.lastRoundNetCents ? (st.lastRoundNetCents > 0 ? 'pos' : 'neg') : ''}`} data-testid="prev-pl">{st.lastRoundNetCents === null ? '–' : money(st.lastRoundNetCents, true)}</dd>
+                <dt>Session</dt><dd className="num sess-id">{session.id}</dd>
+                <dt>Starting balance</dt><dd className="num">{money(session.startingCents)}</dd>
+                <dt>Net profit / loss</dt><dd className={`num ${plClass(st.netCents)}`} data-testid="net">{money(st.netCents, true)}</dd>
+                <dt>Total returns</dt><dd className="num">{money(st.returnsCents)}</dd>
+                <dt>Highest / lowest</dt><dd className="num">{money(st.highestCents)} / {money(st.lowestCents)}</dd>
+                <dt>Max drawdown</dt><dd className="num">{money(st.maxDrawdownCents)}</dd>
+                <dt>Rounds completed</dt><dd className="num">{st.rounds}</dd>
+                <dt>Duration</dt><dd className="num"><SessionTimer session={session} /></dd>
+                <dt>Strategy label</dt><dd>{session.strategy}</dd>
+              </dl>
+              <h4>Previous round</h4>
+              {last ? (
+                <dl className="kv sess-kv" data-testid="prev-round">
+                  <dt>Amount bet</dt><dd className="num" data-testid="prev-bet">{money(last.settlement.totalStakeCents)}</dd>
+                  <dt>Result</dt><dd data-testid="prev-result">{last.dice ? `${last.dice.join('-')} (total ${diceTotal(last.dice)})` : 'no spin'}</dd>
+                  <dt>Amount won (returned)</dt><dd className="num" data-testid="prev-won">{money(last.settlement.grossReturnCents)}</dd>
+                  <dt>Net</dt><dd className={`num ${plClass(last.settlement.netCents)}`}>{money(last.settlement.netCents, true)}</dd>
+                </dl>
+              ) : <p className="muted small">No round played yet.</p>}
+            </details>
+          </section>
+          <div className="p-stage" ref={stageRef}>
+            <DiceStage dice={shown} rolling={local === 'rolling'} />
+          </div>
         </div>
 
-        <div className="p-stage" ref={stageRef}>
-          <DiceStage dice={shown} rolling={local === 'rolling'} status={statusPill} />
-        </div>
-
-        </div>
         {settled && last && (
           <p className="small p-outcome" role="status" data-testid="round-outcome">
             {last.settlement.void ? 'No spin — stakes returned.' : `Round ${last.roundNo}: ${last.dice!.join('-')} (total ${diceTotal(last.dice!)}${isTriple(last.dice!) ? ', triple' : ''}). Returned ${money(last.settlement.grossReturnCents)} on ${money(last.settlement.totalStakeCents)} wagered · net ${money(last.settlement.netCents, true)}. ${winners.size ? `Winning positions: ${[...winners].map((w) => labels.get(w) ?? w).join(', ')}.` : 'No winning positions on your slip.'}`}
@@ -324,92 +352,75 @@ function Table({ session, chips, phase, chipCents, datasets, onReport }: { sessi
           <Board profile={profile} stakes={stakes} winners={winners} settled={settled} disabled={!bettingOpen} onAdd={(id) => tryAdd(id)} onRemove={tryRemove} />
         </div>
 
-        <div className="p-rail p-rail-b">
         {/* The dock: on phones and portrait tablets it is pinned to the bottom of the screen so the chips and the primary actions stay
             reachable while the board scrolls; on larger screens it dissolves into the page grid (display: contents). */}
-        <div className="p-dock" role="group" aria-label="Chips and bet actions">
-          <div className="msgboard p-msg" role="status" aria-live="polite" data-testid="message-board">{message}</div>
-          <div className="p-chips controls">
-            <div className="chips" role="group" aria-label="Chip denomination">
-              {profile.limits.denominationsCents.map((c) => (
-                <button key={c} className="chip" aria-pressed={chipCents === c} aria-label={`Chip ${formatAUD(c)}`} data-testid={`chip-${c}`} onClick={() => app.setSettings({ chipCents: c })}>{c / 100}</button>
-              ))}
+        <div className="p-rail p-rail-b">
+          <div className="p-dock" role="group" aria-label="Chips and bet actions">
+            <div className="msgboard p-msg" role="status" aria-live="polite" data-testid="message-board">{message}</div>
+            <div className="p-chips controls">
+              <div className="chips" role="group" aria-label="Chip denomination">
+                {profile.limits.denominationsCents.map((c, i) => (
+                  <button key={c} className="chip" data-tone={i % 6} aria-pressed={chipCents === c} aria-label={`Chip ${formatAUD(c)}`} data-testid={`chip-${c}`} onClick={() => app.setSettings({ chipCents: c })}><span>{c / 100}</span></button>
+                ))}
+              </div>
+              <span className="small denom" data-testid="denomination">Denomination {formatAUD(chipCents)}</span>
             </div>
-            <span className="small muted denom" data-testid="denomination">Denomination {formatAUD(chipCents)}</span>
+            <div className="p-actions controls">
+              {local === 'shooter'
+                ? <button className="primary roll" data-testid="shoot" onClick={shootNow}>Shoot</button>
+                : <button className="primary roll" data-testid="confirm" onClick={confirm} disabled={!bettingOpen || slip.length === 0 || datasetExhausted}>{rollLabel}</button>}
+              <button data-testid="undo" onClick={() => app.undoChip()} disabled={!bettingOpen || settled || chips.length === 0}>Undo</button>
+              <button data-testid="clear" onClick={() => app.clearChips()} disabled={!bettingOpen || settled || chips.length === 0}>Clear</button>
+            </div>
+            <p className="small p-notice" role="status" aria-live="polite" data-testid="notice">{notice}{datasetExhausted && session.mode === 'historical' ? 'Dataset exhausted — end the session to see the report.' : ''}</p>
           </div>
-          <div className="p-actions controls">
-            {local === 'shooter'
-              ? <button className="primary" data-testid="shoot" onClick={shootNow}>Shoot</button>
-              : <button className="primary" data-testid="confirm" onClick={confirm} disabled={!bettingOpen || slip.length === 0 || datasetExhausted}>Confirm Bets</button>}
-            <button data-testid="undo" onClick={() => app.undoChip()} disabled={!bettingOpen || settled || chips.length === 0}>Undo</button>
-            <button data-testid="clear" onClick={() => app.clearChips()} disabled={!bettingOpen || settled || chips.length === 0}>Clear Bets</button>
+          <div className="p-more controls">
+            <button data-testid="repeat" onClick={() => setConfirmRepeat(true)} disabled={!bettingOpen || !last}>Repeat last bets</button>
+            <button data-testid="double" onClick={doubleBet} disabled={!bettingOpen || settled || slip.length === 0}>Double bet</button>
+            <button data-testid="game-rules" onClick={() => setShowRules(true)}>Game guide</button>
+            <button className="danger" data-testid="end-session" onClick={() => setConfirmEnd(true)} disabled={local !== 'open'}>End session</button>
           </div>
-          <p className="small muted p-notice" role="status" aria-live="polite" data-testid="notice">{notice}{datasetExhausted && session.mode === 'historical' ? 'Dataset exhausted — end the session to see the report.' : ''}</p>
         </div>
 
-        <div className="p-more controls">
-          <button data-testid="repeat" onClick={() => setConfirmRepeat(true)} disabled={!bettingOpen || !last}>Repeat Previous Bets</button>
-          <button data-testid="double" onClick={doubleBet} disabled={!bettingOpen || settled || slip.length === 0}>Double Bet</button>
-          <button data-testid="game-rules" onClick={() => setShowRules(true)}>Game Rules</button>
-          <button className="danger" data-testid="end-session" onClick={() => setConfirmEnd(true)} disabled={local !== 'open'}>End Session</button>
-        </div>
+        <aside className="p-hist" aria-label="Results">
+          <h3>Results</h3>
+          {session.rounds.length === 0 ? <p className="muted small">No rounds yet. Place chips and roll.</p> : (
+            <div data-testid="history-strip">
+              <ol className="hlist">
+                {recent.map((r) => (
+                  <li key={r.roundNo} className={r.dice && isTriple(r.dice) ? 'trip' : ''}>
+                    <span className="rn">#{r.roundNo}</span>
+                    {r.dice ? <><span className="mini">{r.dice.map((v, i) => <DieSvg key={i} value={v} tone="red" />)}</span><b className="num tot">{diceTotal(r.dice)}</b><span className="tag">{roundTag(r.dice)}</span></> : <span className="tag">No spin</span>}
+                  </li>
+                ))}
+              </ol>
+              <details className="allrounds"><summary>All rounds</summary>
+                <div className="scroll" style={{ maxHeight: 260 }}><table data-testid="results-table"><thead><tr><th>#</th><th>Dice</th><th className="r">Total</th><th>Type</th></tr></thead>
+                  <tbody>{[...session.rounds].reverse().map((r) => (
+                    <tr key={r.roundNo}><td>{r.roundNo}</td><td>{r.dice ? r.dice.join('-') : 'void'}</td><td className="r num">{r.dice ? diceTotal(r.dice) : '–'}</td><td>{r.dice ? roundTag(r.dice) : 'No spin'}</td></tr>
+                  ))}</tbody></table></div>
+              </details>
+              <p className="small muted fine-print">Past results never change the next roll: every roll is independent.</p>
+            </div>
+          )}
+        </aside>
 
-        </div>
+        <details className="p-wagers" open={slip.length > 0}>
+          <summary>Your wagers{slip.length ? ` (${slip.length})` : ''}</summary>
+          {slip.length === 0 ? <p className="muted small">No chips placed. Pick a chip, then tap betting positions.</p> : (
+            <div className="xscroll"><table data-testid="bet-summary"><tbody>
+              {slip.map((b) => (
+                <tr key={b.positionId}><td>{labels.get(b.positionId)}</td><td className="r num">{money(b.amountCents)}</td><td className="r muted small">{stats.get(b.positionId)!.maxOdds}:1</td>
+                  <td className="r"><button className="ghost" aria-label={`Remove all wagers on ${labels.get(b.positionId)}`} onClick={() => app.setChips(chips.filter((c) => c.positionId !== b.positionId))} disabled={!bettingOpen}>×</button></td></tr>
+              ))}
+            </tbody></table></div>
+          )}
+          {slipEdge && <p className="small muted" style={{ marginTop: '.5rem' }}>Expected loss on this slip: <b>{formatAUD(Math.round(slipEdge.loss))}</b> ({pct(slipEdge.pct)} of the amount wagered). Every position has a house edge.</p>}
+        </details>
+
         <div className="p-notes"><BoardHint profile={profile} /><LimitsLine profile={profile} /></div>
 
         {local === 'manual' && <div className="p-manual"><ManualForm profileName={profile.name} onSubmit={(dice, meta) => settle(mergeBets(chips), dice, meta)} onVoid={() => settle(mergeBets(chips), null, { note: 'No spin (declared void by user)' })} onCancel={() => { setLocal('open'); busy.current = false; }} /></div>}
-
-        <aside className="side p-side" aria-label="Round and session details">
-          <div className="card">
-            <h3>Results</h3>
-            {session.rounds.length === 0 ? <p className="muted small">No rounds yet.</p> : (
-              <div data-testid="history-strip">
-                <div className="scroll" style={{ maxHeight: 190 }}><table data-testid="results-table"><thead><tr><th>#</th><th>Dice</th><th className="r">Total</th><th>Type</th></tr></thead>
-                  <tbody>{[...session.rounds].reverse().slice(0, 20).map((r) => (
-                    <tr key={r.roundNo}><td>{r.roundNo}</td><td>{r.dice ? r.dice.join('-') : 'void'}</td><td className="r num">{r.dice ? diceTotal(r.dice) : '–'}</td><td>{r.dice ? (isTriple(r.dice) ? <b className="gold">Triple</b> : diceTotal(r.dice) >= 11 ? 'Big' : 'Small') : 'No spin'}</td></tr>
-                  ))}</tbody></table></div>
-                <p className="small muted" style={{ marginTop: '.4rem' }}>Past results do not change the probability of the next roll: each roll is independent.</p>
-              </div>
-            )}
-          </div>
-          <div className="card">
-            <h3>Current bet summary</h3>
-            {slip.length === 0 ? <p className="muted small">No chips placed. Pick a chip, then click betting positions.</p> : (
-              <div className="xscroll"><table data-testid="bet-summary"><tbody>
-                {slip.map((b) => (
-                  <tr key={b.positionId}><td>{labels.get(b.positionId)}</td><td className="r num">{money(b.amountCents)}</td><td className="r muted small">{stats.get(b.positionId)!.maxOdds}:1</td>
-                    <td className="r"><button className="ghost" aria-label={`Remove all wagers on ${labels.get(b.positionId)}`} onClick={() => app.setChips(chips.filter((c) => c.positionId !== b.positionId))} disabled={!bettingOpen}>×</button></td></tr>
-                ))}
-              </tbody></table></div>
-            )}
-            {slipEdge && <p className="small muted" style={{ marginTop: '.5rem' }}>Expected loss on this slip: <b>{formatAUD(Math.round(slipEdge.loss))}</b> ({pct(slipEdge.pct)} of the amount wagered). Every position has a house edge.</p>}
-          </div>
-          <div className="card">
-            <h3>Previous round</h3>
-            {last ? (
-              <dl className="kv" data-testid="prev-round">
-                <dt>Amount bet</dt><dd className="num" data-testid="prev-bet">{money(last.settlement.totalStakeCents)}</dd>
-                <dt>Result</dt><dd data-testid="prev-result">{last.dice ? `${last.dice.join('-')} (total ${diceTotal(last.dice)})` : 'no spin'}</dd>
-                <dt>Amount won (returned)</dt><dd className="num" data-testid="prev-won">{money(last.settlement.grossReturnCents)}</dd>
-                <dt>Net</dt><dd className={`num ${plClass(last.settlement.netCents)}`}>{money(last.settlement.netCents, true)}</dd>
-              </dl>
-            ) : <p className="muted small">–</p>}
-          </div>
-          <div className="card">
-            <h3>Session</h3>
-            <dl className="kv">
-              <dt>Starting balance</dt><dd className="num">{money(session.startingCents)}</dd>
-              <dt>Net profit / loss</dt><dd className={`num ${plClass(st.netCents)}`} data-testid="net">{money(st.netCents, true)}</dd>
-              <dt>Total returns</dt><dd className="num">{money(st.returnsCents)}</dd>
-              <dt>Highest / lowest</dt><dd className="num">{money(st.highestCents)} / {money(st.lowestCents)}</dd>
-              <dt>Max drawdown</dt><dd className="num">{money(st.maxDrawdownCents)}</dd>
-              <dt>Remaining budget</dt><dd className="num">{money(session.balanceCents)}</dd>
-              <dt>Rounds completed</dt><dd className="num">{st.rounds}</dd>
-              <dt>Duration</dt><dd className="num"><SessionTimer session={session} /></dd>
-              <dt>Strategy label</dt><dd>{session.strategy}</dd>
-            </dl>
-          </div>
-        </aside>
       </div>
 
       {showRules && (

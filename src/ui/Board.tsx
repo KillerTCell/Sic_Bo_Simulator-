@@ -1,8 +1,8 @@
 import { createContext, useContext, useEffect, useRef, type KeyboardEvent, type ReactNode } from 'react';
 import { formatAUD } from '../engine/money';
 import type { PlayableProfile } from '../engine/types';
+import { DiceGroup } from './dice';
 
-const G = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const W = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'];
 
 export interface BoardProps {
@@ -19,8 +19,8 @@ export interface BoardProps {
 
 const BoardCtx = createContext<BoardProps | null>(null);
 
-/** Top-level component (not nested in Board) so cells keep DOM identity — and keyboard focus — across re-renders. */
-function Cell({ id, label, glyph, name, pay, cls = '', big }: { id: string; label: string; glyph?: ReactNode; name?: string; pay: string; cls?: string; big?: ReactNode }) {
+/** Top-level component (not nested in Board) so cells keep DOM identity, and keyboard focus, across re-renders. */
+function Cell({ id, label, pay, cls = '', children }: { id: string; label: string; pay: string; cls?: string; children: ReactNode }) {
   const { stakes, winners, settled, disabled, onAdd, onRemove } = useContext(BoardCtx)!;
   const stake = stakes.get(id) ?? 0;
   const win = winners.has(id);
@@ -44,8 +44,7 @@ function Cell({ id, label, glyph, name, pay, cls = '', big }: { id: string; labe
       onContextMenu={(e) => { e.preventDefault(); if (!press.current.touch && !disabled) onRemove(id); }}
       onKeyDown={onKey}
     >
-      {big !== undefined ? <span className="big">{big}</span> : glyph !== undefined ? <span className="glyph" aria-hidden="true">{glyph}</span> : null}
-      {name && <span className="name">{name}</span>}
+      {children}
       <span className="pay">{payShow}</span>
       {stake > 0 && <span className={`stake${settled && !win ? ' lost' : ''}`} data-testid={`stake-${id}`}>{formatAUD(stake).replace('A$', '').replace(/\.00$/, '')}</span>}
     </button>
@@ -58,51 +57,63 @@ export function Board(props: BoardProps) {
   /** Terminal wording (Diagram 8(a), E090): "1 wins 62"; the accessible label keeps "62 to 1". */
   const ratio = (n: number) => `1 wins ${n}|${n} to 1`;
 
-  const doubles = (faces: number[]) => faces.map((f) => <Cell key={f} id={`double-${f}`} label={`Double ${W[f]}`} glyph={G[f]! + G[f]} name={`Double ${f}`} pay={ratio(p.double)} />);
-  const triples = (faces: number[]) => faces.map((f) => <Cell key={f} id={`triple-${f}`} label={`Triple ${W[f]}`} glyph={G[f]! + G[f]! + G[f]} name={`Triple ${f}`} pay={ratio(p.triple)} />);
+  const doubles = (faces: number[]) => faces.map((f) => (
+    <Cell key={f} id={`double-${f}`} label={`Double ${W[f]}`} pay={ratio(p.double)} cls="dbl"><DiceGroup faces={[f, f]} vertical /><span className="name">Double {W[f]}</span></Cell>
+  ));
+  const triples = (faces: number[]) => faces.map((f) => (
+    <Cell key={f} id={`triple-${f}`} label={`Triple ${W[f]}`} pay={ratio(p.triple)} cls="trp"><DiceGroup faces={[f, f, f]} /><span className="name">Triple {W[f]}</span></Cell>
+  ));
 
   return (
     <BoardCtx.Provider value={props}>
-    <div className="board" role="group" aria-label="Sic Bo betting board">
-      <div className="board-top">
-        <div className="grp s2 sb-left">
-          <Cell id="small" label="Small, totals 4 to 10, loses on any triple" big="SMALL" name="4–10 · loses on triple" pay={ratio(p.small)} cls="sb tall" />
-          {profile.offered.oddEven && <Cell id="odd" label="Odd, loses on any triple" big="ODD" name="loses on triple" pay={ratio(p.odd!)} cls="sb tall" />}
+      <div className="board" role="group" aria-label="Sic Bo betting board">
+        <div className="board-top">
+          <div className="grp s2 sb-left">
+            <Cell id="small" label="Small, totals 4 to 10, loses on any triple" pay={ratio(p.small)} cls="sb"><span className="serif-xl">Small</span><span className="sub">Are numbers 4 to 10</span><span className="sub fine">Lose if any triple appears</span></Cell>
+            {profile.offered.oddEven && <Cell id="odd" label="Odd, loses on any triple" pay={ratio(p.odd!)} cls="sb"><span className="serif-xl">Odd</span><span className="sub fine">Lose if any triple appears</span></Cell>}
+          </div>
+          <div className="grp g3 dbl-l">{doubles([1, 2, 3])}</div>
+          <div className="grp stack trp-l">{triples([1, 2, 3])}</div>
+          <Cell id="anyTriple" label="Any Triple" pay={ratio(p.anyTriple)} cls="any"><span className="anyd"><DiceGroup faces={[1, 2, 3, 4, 5, 6]} /></span><span className="name">Any Triple</span></Cell>
+          <div className="grp stack trp-r">{triples([4, 5, 6])}</div>
+          <div className="grp g3 dbl-r">{doubles([4, 5, 6])}</div>
+          <div className="grp s2 sb-right">
+            <Cell id="big" label="Big, totals 11 to 17, loses on any triple" pay={ratio(p.big)} cls="sb"><span className="serif-xl">Big</span><span className="sub">Are numbers 11 to 17</span><span className="sub fine">Lose if any triple appears</span></Cell>
+            {profile.offered.oddEven && <Cell id="even" label="Even, loses on any triple" pay={ratio(p.even!)} cls="sb"><span className="serif-xl">Even</span><span className="sub fine">Lose if any triple appears</span></Cell>}
+          </div>
         </div>
-        <div className="grp g3 dbl-l">{doubles([1, 2, 3])}</div>
-        <div className="grp stack trp-l">{triples([1, 2, 3])}</div>
-        <Cell id="anyTriple" label="Any Triple" glyph="◆◆◆" name="Any Triple" pay={ratio(p.anyTriple)} cls="tall any" />
-        <div className="grp stack trp-r">{triples([4, 5, 6])}</div>
-        <div className="grp g3 dbl-r">{doubles([4, 5, 6])}</div>
-        <div className="grp s2 sb-right">
-          <Cell id="big" label="Big, totals 11 to 17, loses on any triple" big="BIG" name="11–17 · loses on triple" pay={ratio(p.big)} cls="sb tall" />
-          {profile.offered.oddEven && <Cell id="even" label="Even, loses on any triple" big="EVEN" name="loses on triple" pay={ratio(p.even!)} cls="sb tall" />}
+
+        <div className="totals">
+          {Array.from({ length: 14 }, (_, i) => i + 4).map((t) => <Cell key={t} id={`total-${t}`} label={`Total ${t}`} pay={ratio(p.total[String(t)]!)} cls="tot"><span className="serif-xl num">{t}</span></Cell>)}
         </div>
-      </div>
 
-      <div className="totals">
-        {Array.from({ length: 14 }, (_, i) => i + 4).map((t) => <Cell key={t} id={`total-${t}`} label={`Total ${t}`} big={t} pay={ratio(p.total[String(t)]!)} />)}
-      </div>
+        <div className="pairs" aria-label="Two-dice combinations">
+          {[1, 2, 3, 4, 5].flatMap((a) => Array.from({ length: 6 - a }, (_, k) => a + 1 + k).map((b) => (
+            <Cell key={`${a}-${b}`} id={`pair-${a}-${b}`} label={`Combination ${a} and ${b}`} pay={ratio(p.pair)} cls="pair"><DiceGroup faces={[a, b]} vertical /><span className="name">{a} &amp; {b}</span></Cell>
+          )))}
+        </div>
 
-      <div className="pairs" aria-label="Two-dice combinations">
-        {[1, 2, 3, 4, 5].flatMap((a) => Array.from({ length: 6 - a }, (_, k) => a + 1 + k).map((b) => (
-          <Cell key={`${a}-${b}`} id={`pair-${a}-${b}`} label={`Combination ${a} and ${b}`} glyph={G[a]! + G[b]} name={`${a} & ${b}`} pay={ratio(p.pair)} />
-        )))}
-      </div>
-
-      <div className="singles" aria-label="Single number">
-        {[1, 2, 3, 4, 5, 6].map((f) => (
-          <Cell key={f} id={`single-${f}`} label={`Single number ${W[f]}`} glyph={G[f]} name={`${W[f]}`} pay={`1 wins ${p.single['1']}·${p.single['2']}·${p.single['3']}|${p.single['1']} to 1 on one die, ${p.single['2']} to 1 on two dice, ${p.single['3']} to 1 on three dice`} />
-        ))}
-      </div>
-      {profile.offered.fourNumber && (
-        <div className="fours" aria-label="Four-number combinations">
-          {[[1, 2, 3, 4], [2, 3, 4, 5], [2, 3, 5, 6], [3, 4, 5, 6]].map((s) => (
-            <Cell key={s.join('')} id={`four-${s.join('')}`} label={`Four-number combination ${s.join(', ')}`} glyph={s.join(' ')} name="any 3 of 4" pay={ratio(p.fourNumber!)} />
+        <div className="singles" aria-label="Single number">
+          {[1, 2, 3, 4, 5, 6].map((f) => (
+            <Cell key={f} id={`single-${f}`} label={`Single number ${W[f]}`} cls="single"
+              pay={`1 wins ${p.single['1']}·${p.single['2']}·${p.single['3']}|${p.single['1']} to 1 on one die, ${p.single['2']} to 1 on two dice, ${p.single['3']} to 1 on three dice`}>
+              <span className="single-row"><span className="serif-l">{W[f]}</span><DiceGroup faces={[f]} /></span>
+            </Cell>
           ))}
         </div>
-      )}
-    </div>
+
+        {profile.offered.fourNumber && (
+          <div className="fours" aria-label="Four-number combinations">
+            {[[1, 2, 3, 4], [2, 3, 4, 5], [2, 3, 5, 6], [3, 4, 5, 6]].map((s) => (
+              <Cell key={s.join('')} id={`four-${s.join('')}`} label={`Four-number combination ${s.join(', ')}`} pay={ratio(p.fourNumber!)} cls="four"><span className="serif-l">{s.join(' ')}</span><span className="name">any 3 of 4</span></Cell>
+            ))}
+          </div>
+        )}
+
+        <div className="keystrip" aria-hidden="true">
+          <span>1 wins {p.single['1']} on one die</span><span>{p.single['2']} on two dice</span><span>{p.single['3']} on three dice</span>
+        </div>
+      </div>
     </BoardCtx.Provider>
   );
 }

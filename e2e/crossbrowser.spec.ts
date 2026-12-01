@@ -57,8 +57,11 @@ test('navigation works (inline nav on wide screens, one menu on small ones)', as
   await page.goto('/#/play');
   const menu = page.getByTestId('menu-button');
   for (const [route, h] of [['lab', /Strategy Lab/], ['analytics', /Probability research/], ['history', /History/], ['settings', /Settings/]] as const) {
-    if (await menu.isVisible()) await menu.click();
-    await page.getByTestId(`nav-${route}`).click();
+    if (route === 'analytics') await page.goto('/#/analytics');
+    else {
+      if (await menu.isVisible()) await menu.click();
+      await page.getByTestId(`nav-${route}`).click();
+    }
     await expect(page.locator('main h1').first()).toHaveText(h);
   }
 });

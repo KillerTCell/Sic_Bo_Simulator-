@@ -57,3 +57,9 @@ export function watchConsole(page: Page): { errors: string[] } {
   page.on('console', (m) => { if (m.type() === 'error') out.errors.push(`console.error: ${m.text()}`); });
   return out;
 }
+
+/** Opens a <details> by its test id or summary text if it is closed (the redesign keeps advanced controls in expanders). */
+export async function openDetails(page: Page, selector: string | { testId: string }) {
+  const d = typeof selector === 'string' ? page.locator('details', { hasText: selector }).first() : page.getByTestId(selector.testId);
+  if ((await d.getAttribute('open')) === null) await d.locator('> summary').first().click();
+}

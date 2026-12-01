@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
-import { startSimSession } from './helpers';
+import { openDetails, startSimSession } from './helpers';
 
 test.describe('Analytics: exact calculator, observed frequencies, validation against Monte Carlo', () => {
   test('exact exhaustion calculator reproduces the independent Python results (five triples, Gold Coast table, 100 rounds, A$100)', async ({ page }) => {
@@ -57,11 +57,13 @@ test.describe('Analytics: exact calculator, observed frequencies, validation aga
 
   test('Lab: Monte Carlo agrees with the exact calculation (|z| < 4 on every metric) and states that positive sessions are not positive EV', async ({ page }) => {
     await page.goto('/#/lab');
+    await openDetails(page, { testId: 'lab-advanced' });
     await page.getByTestId('lab-profile').selectOption('star-goldcoast-sic-bo-table');
     await page.getByTestId('lab-trials').selectOption('10000');
     await page.getByTestId('lab-run').click();
     await expect(page.getByTestId('sim-result')).toBeVisible({ timeout: 60_000 });
     await expect(page.getByTestId('ev-note')).toContainText('Positive sessions are not positive expectation');
+    await openDetails(page, { testId: 'more-stats' });
     await page.getByTestId('exact-compare-run').click();
     const rows = page.getByTestId('exact-compare-table').locator('tbody tr');
     await expect(rows).toHaveCount(4);
@@ -77,6 +79,7 @@ test.describe('Analytics: exact calculator, observed frequencies, validation aga
     await page.getByTestId('lab-trials').selectOption('1000');
     await page.getByTestId('lab-run').click();
     await expect(page.getByTestId('sim-result')).toBeVisible({ timeout: 60_000 });
+    await openDetails(page, { testId: 'more-stats' });
     await expect(page.getByTestId('exact-unavailable')).toBeVisible();
   });
 });

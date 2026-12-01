@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { balanceCents, parseMoney, readDice, startSimSession, watchConsole } from './helpers';
+import { balanceCents, openDetails, parseMoney, readDice, startSimSession, watchConsole } from './helpers';
 
 const startWith = async (page: import('@playwright/test').Page, casino: string, variantContains: string, balance = '100') => {
   await page.goto('/#/play');
@@ -43,6 +43,7 @@ test.describe('Casino and game-variant profiles', () => {
     await expect(page.getByTestId('pos-triple-1')).toContainText('1 wins 180');
     await expect(page.getByTestId('pos-odd')).toHaveCount(0);   // neither venue lists odd/even
     await page.goto('/#/rules');
+    await openDetails(page, { testId: 'research' });
     await page.getByLabel('Profile to inspect').selectOption('star-brisbane-electronic-sic-bo');
     await expect(page.getByTestId('unavailable-reason')).toContainText('Queensland rules simulation');
   });
@@ -258,16 +259,16 @@ test.describe('Result modes, errors and offline operation', () => {
   test('works completely offline (no network needed to play, simulate or analyse)', async ({ page, context }) => {
     await startSimSession(page);
     // Pages other than Play download on first visit (code splitting), so visit the ones used offline first.
-    await page.getByTestId('nav-analytics').click(); await expect(page.getByTestId('position-table')).toBeVisible();
-    await page.getByTestId('nav-history').click(); await expect(page.getByTestId('storage-notice')).toBeVisible();
-    await page.getByTestId('nav-play').click(); await expect(page.getByTestId('balance')).toBeVisible();
+    await page.goto('/#/analytics'); await expect(page.getByTestId('position-table')).toBeVisible();
+    await page.goto('/#/history'); await expect(page.getByTestId('storage-notice')).toBeVisible();
+    await page.goto('/#/play'); await expect(page.getByTestId('balance')).toBeVisible();
     await context.setOffline(true);
     await page.getByTestId('pos-big').click(); await page.getByTestId('confirm').click();
     await expect(page.getByTestId('round-outcome')).toBeVisible();
     // (the Lab's worker script is fetched when a run starts, so Lab runs need the local server; see KNOWN_LIMITATIONS)
-    await page.getByTestId('nav-analytics').click();
+    await page.goto('/#/analytics');
     await expect(page.getByTestId('position-table')).toBeVisible();
-    await page.getByTestId('nav-history').click();
+    await page.goto('/#/history');
     await context.setOffline(false);
   });
 

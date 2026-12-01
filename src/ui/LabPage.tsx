@@ -65,55 +65,63 @@ export function ResultView({ s }: { s: SimSummary }) {
   const t = s.theoretical;
   const simPerRound = s.avgRoundsPlayed ? (s.meanEndingCents - s.config.startingCents) / s.avgRoundsPlayed : 0;
   const noStops = s.endReasons[0]!.count === s.trials;
+  const start = s.config.startingCents;
+  const plain = `A typical session like this ends with ${money(Math.round(s.medianEndingCents))} from a ${money(start)} start (the average is ${money(Math.round(s.meanEndingCents))}), and about ${pct(s.pExhausted.p, 0)} of sessions run out of virtual money. Every bet has a house edge, so the average result sits below the starting balance. Sessions that finish ahead are luck, not a method.`;
   return (
     <div data-testid="sim-result">
       <p className="datalabel sim">SIMULATED RESULTS — Monte Carlo of independent fair dice, not casino data</p>
-      <div className="stats">
-        <Stat label="Average ending" value={money(Math.round(s.meanEndingCents))} testId="r-mean" />
-        <Stat label="Median ending" value={money(Math.round(s.medianEndingCents))} />
-        <Stat label="Expected loss" value={money(Math.round(s.expectedLossCents))} tone={s.expectedLossCents > 0 ? 'neg' : 'pos'} testId="r-loss" />
-        <Stat label="Std deviation" value={money(Math.round(s.sdEndingCents))} />
-        <Stat label="P(finish profitably)" value={pct(s.pProfitableSession.p, 2)} testId="r-pprofit" />
-        <Stat label="P(≥1 winning round)" value={pct(s.pAtLeastOneWinningRound.p, 2)} testId="r-pany" />
-        <Stat label="P(bankroll exhausted)" value={pct(s.pExhausted.p, 2)} />
-        <Stat label="P(double bankroll)" value={pct(s.pDoubled.p, 2)} />
-        {s.pProfitTarget && <Stat label="P(reach profit target)" value={pct(s.pProfitTarget.p, 2)} />}
-        <Stat label="Avg rounds played" value={s.avgRoundsPlayed.toFixed(1)} />
-        <Stat label="Total turnover (avg per session)" value={money(Math.round(s.avgTurnoverCents))} testId="r-turnover" />
-        <Stat label="Longest losing streak (avg / max)" value={`${s.longestLosingStreak.mean.toFixed(1)} / ${s.longestLosingStreak.max}`} />
-        <Stat label="Execution time" value={`${(s.elapsedMs / 1000).toFixed(2)}s · ${s.workers} worker${s.workers > 1 ? 's' : ''}`} />
+      <h3 style={{ marginTop: '.7rem' }}>Key results</h3>
+      <div className="keyres">
+        <div className="kfig"><span className="l">Average final balance</span><span className="v num" data-testid="r-mean">{money(Math.round(s.meanEndingCents))}</span><span className="sub">from {money(start)}</span></div>
+        <div className="kfig"><span className="l">Median final balance</span><span className="v num">{money(Math.round(s.medianEndingCents))}</span><span className="sub">the middle result</span></div>
+        <div className="kfig"><span className="l">Expected loss</span><span className={`v num ${s.expectedLossCents > 0 ? 'neg' : 'pos'}`} data-testid="r-loss">{money(Math.round(s.expectedLossCents))}</span><span className="sub">per session on average</span></div>
+        <div className="kfig"><span className="l">Risk of running out</span><span className="v num" data-testid="r-exhaust">{pct(s.pExhausted.p, 1)}</span><span className="sub">sessions that cannot fund the next bet</span></div>
       </div>
-      <p className="banner small" style={{ marginTop: '.6rem' }}><b>Two different probabilities:</b> winning <i>at least one round</i> ({ci(s.pAtLeastOneWinningRound)}) is not the same as <i>finishing the session in profit</i> ({ci(s.pProfitableSession)}). A single big win can still leave a session behind after many small losses. Neither a profitable session nor a profitable strategy tells you anything about the next round.</p>
+      <p className="plain" data-testid="r-plain">{plain}</p>
       {s.theoretical.evPerRoundCents !== null && (
         <p className="banner err small" data-testid="ev-note"><b>Positive sessions are not positive expectation.</b> The exact expected result of this plan is <b>{formatAUD(Math.round(s.theoretical.evPerRoundCents))}</b> per round ({pct(-s.theoretical.evPerRoundCents / Math.max(1, s.theoretical.baseStakeCents ?? 1), 2)} of the amount wagered), negative for every position in every profile. Individual sessions that finish ahead are variance; this is not a way to win real money.</p>
       )}
-      <ExactCompare s={s} />
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,380px),1fr))', marginTop: '.6rem' }}>
-        <div><h4>Net profit / loss distribution (share of sessions)</h4><BarChart title="Distribution of net profit or loss per session" data={bars} yFormat={(v) => `${(v * 100).toFixed(0)}%`} xLabel="Net result (A$, bin centre)" labelEvery={5} desc="Red bars are losses, green bars profits." /></div>
-        <div><h4>Mean bankroll by round</h4><LineChart title="Mean bankroll over the session" series={[{ name: 'Mean bankroll', colour: SERIES_COLOURS[0]!, points: s.path.rounds.map((x, i) => ({ x, y: s.path.meanBankrollCents[i]! })) }]} yFormat={(v) => dollars(v)} xLabel="Round" /></div>
-        <div><h4>Bankroll survival (not yet unable to fund the next stake)</h4><LineChart title="Survival curve" series={[{ name: 'Survival', colour: SERIES_COLOURS[1]!, points: s.path.rounds.map((x, i) => ({ x, y: 1 - s.path.ruinFraction[i]! })) }]} yFormat={(v) => `${(v * 100).toFixed(0)}%`} xLabel="Round" yMin={0} yMax={1} /></div>
-        <div><h4>Maximum drawdown distribution</h4><BarChart title="Distribution of maximum drawdown" data={ddBars} yFormat={(v) => `${(v * 100).toFixed(0)}%`} xLabel="Max drawdown (A$, bin centre)" labelEvery={5} /></div>
-      </div>
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,340px),1fr))', marginTop: '.6rem' }}>
-        <div><h4>Net P/L percentiles</h4>
-          <div className="xscroll"><table><tbody>{Object.entries(s.netPctiles).map(([k, v]) => <tr key={k}><td>P{k.slice(1)}</td><td className={`r num ${v < 0 ? 'neg' : 'pos'}`}>{money(Math.round(v), true)}</td></tr>)}</tbody></table></div></div>
-        <div><h4>Confidence intervals & drawdown</h4>
-          <dl className="kv">
-            <dt>Mean ending (95% CI)</dt><dd className="num">{money(Math.round(s.meanEndingCI[0]))} – {money(Math.round(s.meanEndingCI[1]))}</dd>
-            <dt>P(profitable session)</dt><dd className="num">{pct(s.pProfitableSession.lo)} – {pct(s.pProfitableSession.hi)}</dd>
-            <dt>P(exhausted)</dt><dd className="num">{pct(s.pExhausted.lo)} – {pct(s.pExhausted.hi)}</dd>
-            <dt>Max drawdown mean / p95 / p99</dt><dd className="num">{money(Math.round(s.maxDrawdown.meanCents))} / {money(Math.round(s.maxDrawdown.p95Cents))} / {money(Math.round(s.maxDrawdown.p99Cents))}</dd>
-            <dt>Avg wagered per session</dt><dd className="num">{money(Math.round(s.avgTurnoverCents))}</dd>
-            <dt>Session ended by</dt><dd className="small">{s.endReasons.filter((e) => e.count).map((e) => `${e.label} ${pct(e.fraction, 1)}`).join(' · ')}</dd>
-          </dl></div>
-        <div><h4>Exact-probability cross-check</h4>
-          {t.evPerRoundCents !== null ? (
-            <p className="small" data-testid="exact-check">Exact expected net per round for the base allocation: <b>{formatAUD(Math.round(t.evPerRoundCents))}</b> ({t.evPerRoundCents.toFixed(2)}¢). Simulated mean net per round played: <b>{simPerRound.toFixed(2)}¢</b>. {noStops && t.meanNetIfNoStopsCents !== null ? `No stop rule triggered, so the exact mean session result is ${formatAUD(Math.round(t.meanNetIfNoStopsCents))}; simulated: ${formatAUD(Math.round(s.meanEndingCents - s.config.startingCents))}.` : 'Progression, stop rules, a stake cap or a funding limit change the stake or end sessions early, so “rounds × per-round EV” does not apply to this run. (Expected loss is still house edge × the amount actually wagered: see the average wagered figure.)'}</p>
-          ) : <p className="small muted">Percentage staking changes the stake every round; no single exact per-round figure applies.</p>}
+      <h4>How the final results are spread</h4>
+      <BarChart title="Distribution of net profit or loss per session" data={bars} yFormat={(v) => `${(v * 100).toFixed(0)}%`} xLabel="Net result (A$, bin centre)" labelEvery={5} desc="Red bars are losses, green bars profits." />
+      <div className="row" style={{ margin: '.6rem 0' }}><button data-testid="export-run-csv" onClick={() => downloadText(`backtest-${s.config.seed}.csv`, summaryToCsv(s), 'text/csv')}>Export summary CSV</button><button data-testid="export-run-json" onClick={() => downloadText(`backtest-${s.config.seed}.json`, JSON.stringify(s, null, 2), 'application/json')}>Export full JSON</button></div>
+      <details className="adv more-stats" data-testid="more-stats"><summary>More statistics and charts</summary>
+        <div className="stats" style={{ marginTop: '.6rem' }}>
+          <Stat label="Chance of finishing ahead" value={pct(s.pProfitableSession.p, 2)} testId="r-pprofit" />
+          <Stat label="Chance of at least one winning round" value={pct(s.pAtLeastOneWinningRound.p, 2)} testId="r-pany" />
+          <Stat label="Chance of doubling the bankroll" value={pct(s.pDoubled.p, 2)} />
+          {s.pProfitTarget && <Stat label="Chance of reaching the profit target" value={pct(s.pProfitTarget.p, 2)} />}
+          <Stat label="Spread of results (std deviation)" value={money(Math.round(s.sdEndingCents))} />
+          <Stat label="Average rounds played" value={s.avgRoundsPlayed.toFixed(1)} />
+          <Stat label="Average total wagered" value={money(Math.round(s.avgTurnoverCents))} testId="r-turnover" />
+          <Stat label="Longest losing streak (avg / max)" value={`${s.longestLosingStreak.mean.toFixed(1)} / ${s.longestLosingStreak.max}`} />
+          <Stat label="Run time" value={`${(s.elapsedMs / 1000).toFixed(2)}s · ${s.workers} worker${s.workers > 1 ? 's' : ''}`} />
         </div>
-      </div>
-      <p className="small muted">Reproduce exactly: profile “{s.config.profileId}”, seed “{s.config.seed}”, {s.trials.toLocaleString()} trials × {s.config.rounds} rounds. Trial i draws from the stream (seed, i), so results do not depend on how many workers ran.</p>
-      <div className="row"><button data-testid="export-run-csv" onClick={() => downloadText(`backtest-${s.config.seed}.csv`, summaryToCsv(s), 'text/csv')}>Export summary CSV</button><button data-testid="export-run-json" onClick={() => downloadText(`backtest-${s.config.seed}.json`, JSON.stringify(s, null, 2), 'application/json')}>Export full JSON</button></div>
+        <p className="banner small" style={{ marginTop: '.6rem' }}><b>Two different probabilities:</b> winning <i>at least one round</i> ({ci(s.pAtLeastOneWinningRound)}) is not the same as <i>finishing the session in profit</i> ({ci(s.pProfitableSession)}). A single big win can still leave a session behind after many small losses. Neither a profitable session nor a profitable strategy tells you anything about the next round.</p>
+        <ExactCompare s={s} />
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,380px),1fr))', marginTop: '.6rem' }}>
+          <div><h4>Mean bankroll by round</h4><LineChart title="Mean bankroll over the session" series={[{ name: 'Mean bankroll', colour: SERIES_COLOURS[0]!, points: s.path.rounds.map((x, i) => ({ x, y: s.path.meanBankrollCents[i]! })) }]} yFormat={(v) => dollars(v)} xLabel="Round" /></div>
+          <div><h4>Bankroll survival (not yet unable to fund the next stake)</h4><LineChart title="Survival curve" series={[{ name: 'Survival', colour: SERIES_COLOURS[1]!, points: s.path.rounds.map((x, i) => ({ x, y: 1 - s.path.ruinFraction[i]! })) }]} yFormat={(v) => `${(v * 100).toFixed(0)}%`} xLabel="Round" yMin={0} yMax={1} /></div>
+          <div><h4>Maximum drawdown distribution</h4><BarChart title="Distribution of maximum drawdown" data={ddBars} yFormat={(v) => `${(v * 100).toFixed(0)}%`} xLabel="Max drawdown (A$, bin centre)" labelEvery={5} /></div>
+        </div>
+        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,340px),1fr))', marginTop: '.6rem' }}>
+          <div><h4>Net P/L percentiles</h4>
+            <div className="xscroll"><table><tbody>{Object.entries(s.netPctiles).map(([k, v]) => <tr key={k}><td>P{k.slice(1)}</td><td className={`r num ${v < 0 ? 'neg' : 'pos'}`}>{money(Math.round(v), true)}</td></tr>)}</tbody></table></div></div>
+          <div><h4>Confidence intervals & drawdown</h4>
+            <dl className="kv">
+              <dt>Mean ending (95% CI)</dt><dd className="num">{money(Math.round(s.meanEndingCI[0]))} – {money(Math.round(s.meanEndingCI[1]))}</dd>
+              <dt>P(profitable session)</dt><dd className="num">{pct(s.pProfitableSession.lo)} – {pct(s.pProfitableSession.hi)}</dd>
+              <dt>P(exhausted)</dt><dd className="num">{pct(s.pExhausted.lo)} – {pct(s.pExhausted.hi)}</dd>
+              <dt>Max drawdown mean / p95 / p99</dt><dd className="num">{money(Math.round(s.maxDrawdown.meanCents))} / {money(Math.round(s.maxDrawdown.p95Cents))} / {money(Math.round(s.maxDrawdown.p99Cents))}</dd>
+              <dt>Session ended by</dt><dd className="small">{s.endReasons.filter((e) => e.count).map((e) => `${e.label} ${pct(e.fraction, 1)}`).join(' · ')}</dd>
+            </dl></div>
+          <div><h4>Exact-probability cross-check</h4>
+            {t.evPerRoundCents !== null ? (
+              <p className="small" data-testid="exact-check">Exact expected net per round for the base allocation: <b>{formatAUD(Math.round(t.evPerRoundCents))}</b> ({t.evPerRoundCents.toFixed(2)}¢). Simulated mean net per round played: <b>{simPerRound.toFixed(2)}¢</b>. {noStops && t.meanNetIfNoStopsCents !== null ? `No stop rule triggered, so the exact mean session result is ${formatAUD(Math.round(t.meanNetIfNoStopsCents))}; simulated: ${formatAUD(Math.round(s.meanEndingCents - s.config.startingCents))}.` : 'Progression, stop rules, a stake cap or a funding limit change the stake or end sessions early, so “rounds × per-round EV” does not apply to this run. (Expected loss is still house edge × the amount actually wagered: see the average wagered figure.)'}</p>
+            ) : <p className="small muted">Percentage staking changes the stake every round; no single exact per-round figure applies.</p>}
+          </div>
+        </div>
+        <p className="small muted">Reproduce exactly: profile “{s.config.profileId}”, seed “{s.config.seed}”, {s.trials.toLocaleString()} trials × {s.config.rounds} rounds. Trial i draws from the stream (seed, i), so results do not depend on how many workers ran.</p>
+      </details>
     </div>
   );
 }
@@ -209,20 +217,22 @@ export function LabPage() {
     <div className="grid">
       <div className="card">
         <h1>Strategy Lab</h1>
-        <p className="muted">Offline statistical analysis of staking plans against fair dice. It is separate from interactive play, never places real-world wagers, and produces <b>risk statistics, not betting advice</b>. Because every position has a house edge, no staking plan changes the long-run expectation; progressions only reshape the distribution of outcomes.</p>
-        <p className="banner info small">The presets below are standard implementations of the named staking families (the venues publish no strategies). Edit them or import your own as JSON. Every run uses the same settlement engine as the Play page.</p>
+        <p className="muted">Test how a betting plan performs over thousands of virtual sessions. The results are <b>risk statistics, not betting advice</b>: every bet has a house edge, so no plan beats it in the long run.</p>
+        <ol className="stepbar" aria-label="Steps"><li>Choose a scenario</li><li>Set virtual funds</li><li>Run</li><li>Review results</li></ol>
       </div>
 
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))' }}>
         <div className="card">
-          <h2>1 · Strategy</h2>
-          <label>Choose a strategy
+          <h2><span className="stepn">1</span> Choose a scenario</h2>
+          <p className="small muted">A scenario is a set of wagers and how they change after wins and losses. The presets are standard betting patterns; the venues publish none.</p>
+          <label>Scenario
             <select aria-label="Strategy" data-testid="lab-strategy" value={selId} onChange={(e) => select(e.target.value)}>
               <optgroup label="Presets">{PRESET_STRATEGIES.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</optgroup>
               {app.strategies.length > 0 && <optgroup label="Your strategies">{app.strategies.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}</optgroup>}
             </select>
           </label>
           {draft.description && <p className="small muted">{draft.description}</p>}
+          <details className="adv" data-testid="customise"><summary>Customise this scenario</summary>
           <div className="row" style={{ margin: '.5rem 0' }}>
             <button data-testid="lab-new" onClick={() => { const s = newCustomStrategy(); setSelId(s.id); setDraft(s); setAmountText({}); }}>New custom</button>
             <button data-testid="lab-save" onClick={saveDraft}>Save as custom</button>
@@ -254,33 +264,38 @@ export function LabPage() {
                 <td><button className="ghost" aria-label={`Remove position ${i + 1}`} onClick={() => setDraft((d) => ({ ...d, allocation: d.allocation.filter((_, k) => k !== i) }))}>×</button></td>
               </tr>))}</tbody></table></div>
           <button style={{ marginTop: '.4rem' }} data-testid="lab-add-position" onClick={() => setDraft((d) => ({ ...d, allocation: [...d.allocation, { positionId: positions.find((p) => !d.allocation.some((a) => a.positionId === p.id))?.id ?? 'big', amountCents: 100 }] }))}>Add position</button>
+          </details>
         </div>
 
         <div className="card">
-          <h2>2 · Session rules & simulation</h2>
-          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,180px),1fr))' }}>
-            <ProfileSelect value={pid} onChange={setPid} label="Casino rules profile" testId="lab-profile" />
-            <label>Virtual starting bankroll (A$)<input aria-label="Lab bankroll" data-testid="lab-bankroll" value={t.bankroll} onChange={(e) => setT({ ...t, bankroll: e.target.value })} /></label>
-            <label>Rounds per session<input aria-label="Lab rounds" data-testid="lab-rounds" value={t.rounds} onChange={(e) => setT({ ...t, rounds: e.target.value })} /></label>
-            <label>Session loss limit (A$, optional)<input aria-label="Loss limit" value={t.loss} onChange={(e) => setT({ ...t, loss: e.target.value })} /></label>
-            <label>Profit target (A$, optional)<input aria-label="Profit target" value={t.target} onChange={(e) => setT({ ...t, target: e.target.value })} /></label>
-            <label>Max total stake per round (A$, optional)<input aria-label="Maximum stake" value={t.maxStake} onChange={(e) => setT({ ...t, maxStake: e.target.value })} /></label>
-            <label>Independent trials<select aria-label="Trials" data-testid="lab-trials" value={t.trials} onChange={(e) => setT({ ...t, trials: e.target.value })}>
+          <h2><span className="stepn">2</span> Set virtual funds and run</h2>
+          <div className="grid fit-230">
+            <label>Starting virtual funds (A$)<input aria-label="Lab bankroll" data-testid="lab-bankroll" inputMode="decimal" value={t.bankroll} onChange={(e) => setT({ ...t, bankroll: e.target.value })} /></label>
+            <label>Bets per session<input aria-label="Lab rounds" data-testid="lab-rounds" inputMode="numeric" value={t.rounds} onChange={(e) => setT({ ...t, rounds: e.target.value })} /></label>
+            <label>Number of sessions to simulate<select aria-label="Trials" data-testid="lab-trials" value={t.trials} onChange={(e) => setT({ ...t, trials: e.target.value })}>
               {[1000, 10000, 100000, 1000000].map((n) => <option key={n} value={n}>{n.toLocaleString()}</option>)}</select></label>
-            <label>Simulation seed<span className="row"><input aria-label="Seed" data-testid="lab-seed" value={t.seed} onChange={(e) => setT({ ...t, seed: e.target.value })} style={{ flex: 1 }} /><button onClick={() => setT({ ...t, seed: randomSeed() })} aria-label="Random seed">🎲</button></span></label>
           </div>
+          <details className="adv" data-testid="lab-advanced"><summary>Advanced settings</summary>
+            <div className="grid fit-230" style={{ marginTop: '.5rem' }}>
+              <ProfileSelect value={pid} onChange={setPid} label="Game rules" testId="lab-profile" />
+              <label>Stop if losses reach (A$, optional)<input aria-label="Loss limit" inputMode="decimal" value={t.loss} onChange={(e) => setT({ ...t, loss: e.target.value })} /></label>
+              <label>Stop when ahead by (A$, optional)<input aria-label="Profit target" inputMode="decimal" value={t.target} onChange={(e) => setT({ ...t, target: e.target.value })} /></label>
+              <label>Largest total bet per round (A$, optional)<input aria-label="Maximum stake" inputMode="decimal" value={t.maxStake} onChange={(e) => setT({ ...t, maxStake: e.target.value })} /></label>
+              <label>Random seed (repeat an experiment exactly)<span className="row"><input aria-label="Seed" data-testid="lab-seed" value={t.seed} onChange={(e) => setT({ ...t, seed: e.target.value })} style={{ flex: 1 }} /><button onClick={() => setT({ ...t, seed: randomSeed() })} aria-label="Random seed">New seed</button></span></label>
+            </div>
+          </details>
           <ProfileWarning profile={profile} />
           {/* On phones this bar stays at the bottom of the settings card, so Run / Cancel and the progress remain reachable (and above the on-screen keyboard) while fields are edited. */}
           <div className="run-bar">
             <div className="row">
-              <button className="primary" data-testid="lab-run" onClick={() => exec([draft])} disabled={running}>Run backtest</button>
+              <button className="primary" data-testid="lab-run" onClick={() => exec([draft])} disabled={running}>Run experiment</button>
               <button data-testid="lab-cancel" onClick={() => abort.current?.abort()} disabled={!running}>Cancel</button>
             </div>
             {running && <div style={{ marginTop: '.4rem' }}><progress value={progress} max={1} aria-label="Simulation progress" data-testid="lab-progress" /><p className="small muted" style={{ margin: 0 }}>{label} — {(progress * 100).toFixed(0)}%</p></div>}
           </div>
           {errors.length > 0 && <ul className="banner err" role="alert" data-testid="lab-errors">{errors.map((e) => <li key={e}>{e}</li>)}</ul>}
           <details style={{ marginTop: '.7rem' }}>
-            <summary>Statistical assumptions</summary>
+            <summary>How the simulation works</summary>
             <ul className="small muted">
               <li>Each round draws three independent fair dice (216 equally likely ordered outcomes); no memory, no streaks, no adaptation to bankroll or bets.</li>
               <li>Trial <i>i</i> uses its own seeded xoshiro128** stream from (seed, i). Interactive play uses a different source: the Web Crypto CSPRNG.</li>
@@ -294,8 +309,8 @@ export function LabPage() {
         </div>
       </div>
 
-      <div className="card">
-        <h2>3 · Compare strategies on equal terms</h2>
+      <details className="card adv-card" data-testid="compare-card">
+        <summary><h2 style={{ display: 'inline' }}>Compare several scenarios</h2></summary>
         <p className="small muted">Runs every checked strategy with the <b>same</b> bankroll, rounds, limits, profile, trials and seed. Wager exposure differs by strategy, so the table also shows expected loss per A$100 wagered.</p>
         <div className="row">{all.map((s) => (
           <label key={s.id} className="inline"><input type="checkbox" aria-label={`Compare ${s.name}`} checked={checked.has(s.id)} onChange={() => setChecked((c) => { const n = new Set(c); if (n.has(s.id)) n.delete(s.id); else n.add(s.id); return n; })} /> {s.name}</label>))}
@@ -308,9 +323,9 @@ export function LabPage() {
             <BarChart title="Probability of finishing profitably by strategy" data={runs.map((r, i) => ({ label: `S${i + 1}`, value: r.pProfitableSession.p, colour: SERIES_COLOURS[i % SERIES_COLOURS.length] }))} yFormat={(v) => `${(v * 100).toFixed(0)}%`} desc={runs.map((r, i) => `S${i + 1} = ${r.config.strategy.name}`).join('; ')} />
           </div>
         </div>}
-      </div>
+      </details>
 
-      {result ? <div className="card"><h2>Results — {result.config.strategy.name}</h2><ResultView s={result} /></div> : <div className="empty">Run a backtest to see results here.</div>}
+      {result ? <div className="card"><h2><span className="stepn">4</span> Results — {result.config.strategy.name}</h2><ResultView s={result} /></div> : <div className="empty">Run an experiment to see results here.</div>}
     </div>
   );
 }

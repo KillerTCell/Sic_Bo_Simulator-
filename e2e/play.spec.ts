@@ -239,8 +239,8 @@ test.describe('Play: session, betting board and settlement', () => {
   test('console stays clean while navigating every page', async ({ page }) => {
     const c = watchConsole(page);
     await startSimSession(page);
-    for (const p of ['lab', 'analytics', 'history', 'data', 'rules', 'play']) {
-      await page.getByTestId(`nav-${p}`).click();
+    for (const p of ['lab', 'analytics', 'history', 'data', 'rules', 'settings', 'play']) {
+      await page.goto(`/#/${p}`);
       await expect(page.locator('main h1, main h2').first()).toBeVisible();
     }
     expect(c.errors).toEqual([]);

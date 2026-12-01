@@ -47,13 +47,17 @@ export function ProfileSelect({ value, onChange, label = 'Rules profile', testId
   );
 }
 
-export const ProfileWarning = ({ profile }: { profile: RuleProfile }) =>
-  profile.badge === 'VERIFIED' && profile.kind === 'venue-table' ? null : (
-    <p className="banner small" data-testid="profile-warning">
-      <Badge cls={profile.badge} /> {profile.kind === 'qld-simulation' ? 'Queensland rules simulation — not a claim about any casino terminal.' : 'The pay table for this electronic game is not printed by the venue; it is inferred.'}
-      {profile.conflict && <> <b>Sources disagree:</b> {profile.conflict}</>}
-    </p>
+export const ProfileWarning = ({ profile }: { profile: RuleProfile }) => {
+  if (profile.badge === 'VERIFIED' && profile.kind === 'venue-table') return null;
+  const sim = profile.kind === 'qld-simulation';
+  return (
+    <details className="profile-note-box" data-testid="profile-warning">
+      <summary><Badge cls={profile.badge} /> {sim ? 'Queensland rules simulation — not a claim about any casino terminal.' : 'Pay table inferred, not confirmed by the venue.'} <span className="more">Details</span></summary>
+      <p className="small">{sim ? 'This profile applies the Queensland Casino Gaming Rule exactly as written and makes no claim to replicate a specific casino terminal.' : 'The pay table for this electronic game is not printed by the venue; it is inferred.'}
+        {profile.conflict && <> <b>Sources disagree:</b> {profile.conflict}</>}</p>
+    </details>
   );
+};
 
 const LIMITS_LABEL = 'configurable defaults — the real limits and chip values are not published (E071, E093)';
 

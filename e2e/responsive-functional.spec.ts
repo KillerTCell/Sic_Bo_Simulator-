@@ -16,6 +16,7 @@ const FUNC: VP[] = [
 
 const money = async (page: Page, id: string) => parseMoney((await page.getByTestId(id).textContent())!);
 async function go(page: Page, v: VP, route: string) {
+  if (route === 'analytics' || route === 'data') { await page.goto(`/#/${route}`); return; }
   if (hasMenu(v)) await page.getByTestId('menu-button').click();
   await page.getByTestId(`nav-${route}`).click();
   await expect(page).toHaveURL(new RegExp(`#/${route}$`));
@@ -79,7 +80,7 @@ for (const v of FUNC) {
       const ctx = await openContext(browser, v); const page = await ctx.newPage(); const problems = watchProblems(page);
       await start(page, '321');
       await page.getByTestId('chip-500').click(); await page.getByTestId('pos-small').click();
-      for (const [route, h] of [['lab', /Strategy Lab/], ['analytics', /Probability research/], ['history', /History/], ['data', /Data: historical import/], ['rules', /Rules profiles and sources/], ['settings', /Settings/], ['play', /Sic Bo table/]] as const) {
+      for (const [route, h] of [['lab', /Strategy Lab/], ['analytics', /Probability research/], ['history', /History/], ['data', /Results Data/], ['rules', /Game Guide/], ['settings', /Settings/], ['play', /Sic Bo table/]] as const) {
         await go(page, v, route);
         if (route !== 'play') await expect(page.locator('main h1').first()).toHaveText(h);
       }
@@ -104,6 +105,7 @@ for (const v of FUNC) {
       await page.getByTestId('lab-trials').selectOption('10000');
       await page.getByTestId('lab-run').click();
       await expect(page.getByTestId('sim-result')).toBeVisible({ timeout: 60_000 });
+      await page.getByTestId('more-stats').locator('> summary').click();
       // charts: drawn at the container's real width, never wider than the screen
       const widths = await page.locator('[data-testid="sim-result"] svg.chart').evaluateAll((els) => els.map((e) => ({ w: e.getBoundingClientRect().width, box: (e.parentElement as HTMLElement).getBoundingClientRect().width })));
       expect(widths.length).toBeGreaterThanOrEqual(3);

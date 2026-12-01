@@ -95,7 +95,7 @@ export function AnalyticsPage() {
           <tbody>{KEY_POSITIONS.map(([id, label]) => (
             <tr key={id}><td>{label}</td>{PLAYABLE_PROFILES.map((p) => { const s = positionStats(p).find((x) => x.position.id === id); return <td key={p.id} className="r num">{s ? `${pct(s.houseEdge, 2)} · ${s.position.kind === 'single' ? 'tiered' : s.maxOdds + ':1'}` : <span className="muted">not offered</span>}</td>; })}</tr>
           ))}</tbody></table></div>
-        <p className="small muted">Doubles and triples differ between profiles because Schedule 8(a) clause 6 says 12:1 / 190:1 while Diagram 8(a) and The Star Gold Coast’s guide print 11:1 / 180:1. See Rules &amp; Sources.</p>
+        <p className="small muted">Doubles and triples differ between profiles because Schedule 8(a) clause 6 says 12:1 / 190:1 while Diagram 8(a) and The Star Gold Coast’s guide print 11:1 / 180:1. See the Game Guide (Research &amp; Verification).</p>
       </div>
 
       <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))' }}>

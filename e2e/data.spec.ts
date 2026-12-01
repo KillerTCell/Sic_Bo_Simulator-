@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openDetails } from './helpers';
 import { readDice, watchConsole } from './helpers';
 
 const HEAD = 'roundId,timestamp,casino,gameProfile,table,dice1,dice2,dice3,dataSource';
@@ -17,18 +18,19 @@ test.describe('Historical import, replay and manual log', () => {
     const c = watchConsole(page);
     await page.goto('/#/data');
     await expect(page.getByTestId('no-datasets')).toBeVisible();
+    await openDetails(page, 'Advanced import');
     await page.getByTestId('import-paste').fill(GOOD);
     await page.getByTestId('import-parse').click();
     const res = page.getByTestId('import-result');
-    await expect(res).toContainText('3 valid');
-    await expect(res).toContainText('2 rejected');
+    await expect(res).toContainText('3 rounds ready to import');
+    await expect(res).toContainText('2 rows skipped');
     await expect(res).toContainText('1 duplicates removed');
     await expect(res).toContainText('Malformed timestamp');
     await expect(res).toContainText('Invalid dice');
     await page.getByLabel('Dataset name').fill('Unit data');
     await page.getByTestId('import-save').click();
     await expect(page.getByTestId('import-msg')).toContainText('3 rounds');
-    await expect(page.getByTestId('dataset-table')).toContainText('user-supplied (unverified)');
+    await expect(page.getByTestId('dataset-table')).toContainText('Source not independently verified');
     await page.getByRole('button', { name: 'Frequency check' }).click();
     await expect(page.getByText(/Not a prediction system/)).toBeVisible();
     expect(c.errors).toEqual([]);
@@ -38,11 +40,12 @@ test.describe('Historical import, replay and manual log', () => {
     await page.goto('/#/data');
     const json = JSON.stringify([{ roundId: 'J1', timestamp: '2026-02-01T00:00:00Z', casino: 'C', gameProfile: 'P', dice: [2, 3, 4], dataSource: 'file' }]);
     await page.getByTestId('import-file').setInputFiles({ name: 'rounds.json', mimeType: 'application/json', buffer: Buffer.from(json) });
-    await expect(page.getByTestId('import-result')).toContainText('1 valid');
+    await expect(page.getByTestId('import-result')).toContainText('1 rounds ready to import');
   });
 
   test('bad files produce errors and cannot be saved', async ({ page }) => {
     await page.goto('/#/data');
+    await openDetails(page, 'Advanced import');
     await page.getByTestId('import-paste').fill('hello,world\n1,2');
     await page.getByTestId('import-parse').click();
     await expect(page.getByTestId('import-result')).toContainText('lacks required');
@@ -51,6 +54,7 @@ test.describe('Historical import, replay and manual log', () => {
 
   test('historical replay reveals recorded outcomes only after lock, in original order, with source ids', async ({ page }) => {
     await page.goto('/#/data');
+    await openDetails(page, 'Advanced import');
     await page.getByTestId('import-paste').fill(GOOD);
     await page.getByTestId('import-parse').click();
     await page.getByLabel('Dataset name').fill('Replay set');
@@ -91,7 +95,8 @@ test.describe('Historical import, replay and manual log', () => {
     await page.goto('/#/data');
     await page.getByTestId('obs-add').click();
     await expect(page.getByTestId('obs-errors')).toContainText('1 to 6');
-    await page.getByTestId('obs-d1').fill('2'); await page.getByTestId('obs-d2').fill('5'); await page.getByTestId('obs-d3').fill('5');
+    await page.getByTestId('obs-d1-2').click(); await page.getByTestId('obs-d2-5').click(); await page.getByTestId('obs-d3-5').click();
+    await openDetails(page, 'More details');
     await page.getByTestId('obs-casino').fill('Venue X'); await page.getByTestId('obs-game').fill('Game Y');
     await page.getByLabel('Observation notes').fill('seen on terminal, row 3');
     await page.getByTestId('obs-add').click();
@@ -104,15 +109,16 @@ test.describe('Historical import, replay and manual log', () => {
     const text = await (await import('node:fs/promises')).readFile((await d.path())!, 'utf8');
     expect(text).toContain('manual observation (user-entered)');
     expect(text).toContain('2,5,5,12');
-    await page.getByRole('button', { name: 'Save log as replay dataset' }).click();
-    await expect(page.getByTestId('dataset-table')).toContainText('Manual log');
+    await page.getByRole('button', { name: 'Use these for replay' }).click();
+    await expect(page.getByTestId('dataset-table')).toContainText('Entered results');
     await page.getByRole('button', { name: /Delete observation/ }).click();
     await expect(page.getByTestId('obs-table')).toHaveCount(0);
   });
 
   test('manual observation rejects future times', async ({ page }) => {
     await page.goto('/#/data');
-    await page.getByTestId('obs-d1').fill('1'); await page.getByTestId('obs-d2').fill('1'); await page.getByTestId('obs-d3').fill('1');
+    await page.getByTestId('obs-d1-1').click(); await page.getByTestId('obs-d2-1').click(); await page.getByTestId('obs-d3-1').click();
+    await openDetails(page, 'More details');
     await page.getByTestId('obs-casino').fill('V'); await page.getByTestId('obs-game').fill('G');
     await page.getByLabel('Observation date and time').fill('2999-01-01T10:00');
     await page.getByTestId('obs-add').click();

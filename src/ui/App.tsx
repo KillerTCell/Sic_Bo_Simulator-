@@ -12,16 +12,22 @@ const DataPage = lazy(() => import('./DataPage').then((m) => ({ default: m.DataP
 const RulesPage = lazy(() => import('./RulesPage').then((m) => ({ default: m.RulesPage })));
 const SettingsPage = lazy(() => import('./SettingsPage').then((m) => ({ default: m.SettingsPage })));
 
-const ROUTES = [
+// Five primary destinations. Probability and Data are sections inside Strategy Lab and History (same pages, same deep links).
+const PRIMARY = [
   { path: '/play', label: 'Play' },
   { path: '/lab', label: 'Strategy Lab' },
-  { path: '/analytics', label: 'Probability' },
   { path: '/history', label: 'History' },
-  { path: '/data', label: 'Data' },
-  { path: '/rules', label: 'Rules & Sources' },
+  { path: '/rules', label: 'Game Guide' },
   { path: '/settings', label: 'Settings' },
 ] as const;
+const SECONDARY = [{ path: '/analytics', label: 'Odds & Probability', group: '/lab' }, { path: '/data', label: 'Results Data', group: '/history' }] as const;
+const GROUPS: Record<string, { path: string; label: string }[]> = {
+  '/lab': [{ path: '/lab', label: 'Experiments' }, { path: '/analytics', label: 'Odds & Probability' }],
+  '/history': [{ path: '/history', label: 'Sessions & Backtests' }, { path: '/data', label: 'Results Data' }],
+};
+const groupOf = (path: string) => SECONDARY.find((r) => r.path === path)?.group ?? path;
 
+const MODE_NAME = { simulated: 'Simulation mode', historical: 'Historical replay', manual: 'Manual entry', live: 'Live results' } as const;
 const SOURCE_TAG = { simulated: ['sim', 'SIM'], historical: ['hist', 'HIST'], manual: ['man', 'MANUAL'], live: ['ok', 'LIVE'] } as const;
 
 function useRoute(): string {
@@ -45,7 +51,8 @@ export function App() {
     if (typeof ResizeObserver === 'undefined') { addEventListener('resize', set); return () => removeEventListener('resize', set); }
     const ro = new ResizeObserver(set); ro.observe(el); return () => ro.disconnect();
   }, []);
-  const page = ROUTES.find((r) => r.path === route) ?? ROUTES[0];
+  const page = [...PRIMARY, ...SECONDARY].find((r) => r.path === route) ?? PRIMARY[0];
+  const group = groupOf(page.path);
   // On-screen keyboard: lift sticky bottom bars (chips dock, Lab run bar) above it. visualViewport works in iOS Safari and Chrome.
   useEffect(() => {
     const vv = window.visualViewport; if (!vv) return;
@@ -79,15 +86,18 @@ export function App() {
             <span aria-hidden="true" className="menu-icon" /> Menu
           </button>
           <nav className={`nav${menuOpen ? ' open' : ''}`} id="site-nav" aria-label="Main navigation">
-            {ROUTES.map((r) => <a key={r.path} href={`#${r.path}`} aria-current={r.path === page.path ? 'page' : undefined} data-testid={`nav-${r.path.slice(1)}`}>{r.label}</a>)}
+            {PRIMARY.map((r) => <a key={r.path} href={`#${r.path}`} aria-current={r.path === group ? 'page' : undefined} data-testid={`nav-${r.path.slice(1)}`}>{r.label}</a>)}
+            <span className="nav-more" aria-hidden="true">More</span>
+            {SECONDARY.map((r) => <a key={r.path} className="nav-secondary" href={`#${r.path}`} aria-current={r.path === page.path ? 'page' : undefined} data-testid={`nav-${r.path.slice(1)}`}>{r.label}</a>)}
             <span className="vm-pill vm-in-menu">All money here is virtual · no real-money features</span>
           </nav>
-          <span className="vm-pill" title="No real-money functionality exists in this application"><span className="vm-long">Virtual money · educational only</span><span className="vm-short">Virtual money</span></span>
+          <span className="vm-pill" title="No real-money functionality exists in this application">{session ? <><span className="vm-long">{MODE_NAME[session.mode]} · virtual money</span><span className="vm-short">{MODE_NAME[session.mode]}</span></> : <><span className="vm-long">Virtual money · educational only</span><span className="vm-short">Virtual money</span></>}</span>
         </div>
         {menuOpen && <div className="nav-scrim" onClick={() => setMenuOpen(false)} aria-hidden="true" />}
       </header>
       <main className="wrap" id="main">
         {storageError && <p className="banner err" role="alert">{storageError}</p>}
+        {GROUPS[group] && <nav className="subnav" aria-label="Section">{GROUPS[group]!.map((r) => <a key={r.path} href={`#${r.path}`} aria-current={r.path === page.path ? 'page' : undefined} data-testid={`sub-${r.path.slice(1)}`}>{r.label}</a>)}</nav>}
         <Suspense fallback={<p className="muted" role="status">Loading…</p>}>
           {page.path === '/play' && <PlayPage />}
           {page.path === '/lab' && <LabPage />}

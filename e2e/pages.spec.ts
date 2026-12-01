@@ -1,17 +1,27 @@
 import { expect, test } from '@playwright/test';
-import { startSimSession, watchConsole } from './helpers';
+import { openDetails, startSimSession, watchConsole } from './helpers';
 
 test.describe('Navigation, analytics, rules, history', () => {
-  test('every navigation item opens its page and highlights as current', async ({ page }) => {
+  test('five primary destinations; Probability and Data are sections of Strategy Lab and History', async ({ page }) => {
     const c = watchConsole(page);
     await page.goto('/');
-    const expectations: [string, RegExp][] = [['lab', /Strategy Lab/], ['analytics', /Probability research/], ['history', /History/], ['data', /Data: historical import/], ['rules', /Rules profiles and sources/], ['play', /Start a virtual session/]];
-    for (const [route, h] of expectations) {
+    await expect(page.locator('nav[aria-label="Main navigation"] a:visible')).toHaveText(['Play', 'Strategy Lab', 'History', 'Game Guide', 'Settings']);
+    const primary: [string, RegExp][] = [['lab', /Strategy Lab/], ['history', /History/], ['rules', /Game Guide/], ['settings', /Settings/], ['play', /Sic Bo table/]];
+    for (const [route, h] of primary) {
       await page.getByTestId(`nav-${route}`).click();
       await expect(page.getByTestId(`nav-${route}`)).toHaveAttribute('aria-current', 'page');
-      await expect(page.locator('main').getByRole('heading', { name: h }).first()).toBeVisible();
+      if (route !== 'play') await expect(page.locator('main h1').first()).toHaveText(h);
       await expect(page).toHaveURL(new RegExp(`#/${route}$`));
     }
+    // secondary sections keep their parent highlighted
+    await page.getByTestId('nav-lab').click();
+    await page.getByTestId('sub-analytics').click();
+    await expect(page.locator('main h1').first()).toHaveText(/Probability research/);
+    await expect(page.getByTestId('nav-lab')).toHaveAttribute('aria-current', 'page');
+    await page.getByTestId('nav-history').click();
+    await page.getByTestId('sub-data').click();
+    await expect(page.locator('main h1').first()).toHaveText(/Results Data/);
+    await expect(page.getByTestId('nav-history')).toHaveAttribute('aria-current', 'page');
     expect(c.errors).toEqual([]);
   });
 
@@ -25,7 +35,7 @@ test.describe('Navigation, analytics, rules, history', () => {
     await page.getByTestId('lab-trials').selectOption('1000');
     await page.getByTestId('lab-run').click();
     await expect(page.getByTestId('sim-result')).toBeVisible();
-    for (const p of ['analytics', 'history', 'data', 'rules']) await page.getByTestId(`nav-${p}`).click();
+    for (const p of ['analytics', 'history', 'data', 'rules']) await page.goto(`/#/${p}`);
     expect(external).toEqual([]);
   });
 
@@ -37,8 +47,8 @@ test.describe('Navigation, analytics, rules, history', () => {
 
   test('every enabled button and control has an accessible name', async ({ page }) => {
     await startSimSession(page);
-    for (const route of ['play', 'lab', 'analytics', 'history', 'data', 'rules']) {
-      await page.getByTestId(`nav-${route}`).click();
+    for (const route of ['play', 'lab', 'analytics', 'history', 'data', 'rules', 'settings']) {
+      await page.goto(`/#/${route}`); await page.waitForTimeout(150);
       const bad = await page.evaluate(() => [...document.querySelectorAll('button, select, input:not([type="hidden"]), textarea, a[href]')].filter((e) => {
         const el = e as HTMLElement;
         const label = el.getAttribute('aria-label') || el.getAttribute('aria-labelledby') || (el as HTMLInputElement).labels?.[0]?.textContent || el.textContent || el.getAttribute('title') || el.getAttribute('placeholder');
@@ -91,6 +101,7 @@ test.describe('Navigation, analytics, rules, history', () => {
 
   test('rules page: evidence for every payout; unavailable venue profiles state why', async ({ page }) => {
     await page.goto('/#/rules');
+    await openDetails(page, { testId: 'research' });
     await expect(page.getByTestId('evidence-table')).toBeVisible();
     expect(await page.getByTestId('evidence-table').locator('tbody tr').count()).toBeGreaterThan(10);
     await expect(page.getByTestId('evidence-table')).toContainText('Specific triple');

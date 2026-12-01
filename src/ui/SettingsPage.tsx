@@ -18,7 +18,7 @@ export function SettingsPage() {
       </div>
       <div className="card">
         <h2>Game rules and sources</h2>
-        <p className="small muted">Every payout, its evidence and its verification status are on the <a href="#/rules">Rules &amp; Sources</a> page. During play, the <b>Game Rules</b> button opens the pay table for the current profile.</p>
+        <p className="small muted">Every payout, its evidence and its verification status are in the <a href="#/rules">Game Guide</a> (under Research &amp; Verification). During play, the <b>Game Rules</b> button opens the pay table for the current profile.</p>
       </div>
       <StorageNotice />
     </div>

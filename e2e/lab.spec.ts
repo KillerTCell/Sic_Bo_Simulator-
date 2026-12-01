@@ -1,7 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
-import { watchConsole } from './helpers';
+import { openDetails, watchConsole } from './helpers';
 
+const openAll = async (page: Page) => { for (const testId of ['lab-advanced', 'customise', 'compare-card']) await openDetails(page, { testId }); };
+const moreStats = async (page: Page) => openDetails(page, { testId: 'more-stats' });
 const configure = async (page: Page, o: { bankroll?: string; rounds?: string; trials?: string; seed?: string } = {}) => {
+  await openDetails(page, { testId: 'lab-advanced' });
   if (o.bankroll) await page.getByTestId('lab-bankroll').fill(o.bankroll);
   if (o.rounds) await page.getByTestId('lab-rounds').fill(o.rounds);
   if (o.trials) await page.getByTestId('lab-trials').selectOption(o.trials);
@@ -11,11 +14,12 @@ const configure = async (page: Page, o: { bankroll?: string; rounds?: string; tr
 test.describe('Strategy Lab and Monte Carlo backtesting', () => {
   test('runs a preset, shows probabilities, charts and the exact-probability cross-check; same seed reproduces exactly', async ({ page }) => {
     const c = watchConsole(page);
-    await page.goto('/#/lab');
+    await page.goto('/#/lab'); await openAll(page);
     await configure(page, { bankroll: '100', rounds: '50', trials: '1000', seed: 'e2e-seed' });
     await page.getByTestId('lab-run').click();
     await expect(page.getByTestId('sim-result')).toBeVisible();
     await expect(page.getByTestId('sim-result')).toContainText('SIMULATED RESULTS');
+    await moreStats(page);
     await expect(page.getByText('Two different probabilities')).toBeVisible();
     await expect(page.getByTestId('exact-check')).toContainText('Exact expected net per round');
     await expect(page.locator('[data-testid="sim-result"] svg.chart')).toHaveCount(4);
@@ -28,7 +32,7 @@ test.describe('Strategy Lab and Monte Carlo backtesting', () => {
   });
 
   test('different seed gives different numbers', async ({ page }) => {
-    await page.goto('/#/lab');
+    await page.goto('/#/lab'); await openAll(page);
     await configure(page, { rounds: '60', trials: '1000', seed: 'aaa' });
     await page.getByTestId('lab-run').click();
     await expect(page.getByTestId('r-mean')).toBeVisible();
@@ -39,17 +43,17 @@ test.describe('Strategy Lab and Monte Carlo backtesting', () => {
   });
 
   test('100,000 independent sessions complete in a worker with progress and a reported execution time', async ({ page }) => {
-    await page.goto('/#/lab');
+    await page.goto('/#/lab'); await openAll(page);
     await page.getByTestId('lab-strategy').selectOption('any-triple');
     await configure(page, { bankroll: '100', rounds: '100', trials: '100000', seed: 'big-run' });
     await page.getByTestId('lab-run').click();
     await expect(page.getByTestId('sim-result')).toBeVisible({ timeout: 80_000 });
-    await expect(page.getByTestId('sim-result')).toContainText('Execution time');
+    await expect(page.getByTestId('sim-result')).toContainText('Run time');
     await expect(page.getByTestId('sim-result')).toContainText('worker');
   });
 
   test('UI stays responsive and Cancel stops a long simulation', async ({ page }) => {
-    await page.goto('/#/lab');
+    await page.goto('/#/lab'); await openAll(page);
     await configure(page, { bankroll: '1000', rounds: '5000', trials: '1000000', seed: 'cancel-me' });
     await page.getByTestId('lab-run').click();
     await expect(page.getByTestId('lab-progress')).toBeVisible();
@@ -63,7 +67,7 @@ test.describe('Strategy Lab and Monte Carlo backtesting', () => {
   });
 
   test('configuration errors are explained, not silently accepted', async ({ page }) => {
-    await page.goto('/#/lab');
+    await page.goto('/#/lab'); await openAll(page);
     await configure(page, { rounds: '0' });
     await page.getByTestId('lab-run').click();
     await expect(page.getByTestId('lab-errors')).toContainText('Rounds must be');
@@ -76,7 +80,7 @@ test.describe('Strategy Lab and Monte Carlo backtesting', () => {
   });
 
   test('custom strategy: create, edit allocation, progression, save, run and find in the selector', async ({ page }) => {
-    await page.goto('/#/lab');
+    await page.goto('/#/lab'); await openAll(page);
     await page.getByTestId('lab-new').click();
     await page.getByTestId('lab-name').fill('My two-position plan');
     await page.getByLabel('Position 1', { exact: true }).selectOption('small');
@@ -97,7 +101,7 @@ test.describe('Strategy Lab and Monte Carlo backtesting', () => {
   });
 
   test('invalid custom allocation (same position twice) is rejected', async ({ page }) => {
-    await page.goto('/#/lab');
+    await page.goto('/#/lab'); await openAll(page);
     await page.getByTestId('lab-new').click();
     await page.getByLabel('Position 2', { exact: true }).selectOption({ index: 0 });
     await page.getByLabel('Position 1', { exact: true }).selectOption({ index: 0 });
@@ -106,7 +110,7 @@ test.describe('Strategy Lab and Monte Carlo backtesting', () => {
   });
 
   test('compare strategies on equal terms; backtests are saved and exportable', async ({ page }) => {
-    await page.goto('/#/lab');
+    await page.goto('/#/lab'); await openAll(page);
     await configure(page, { bankroll: '100', rounds: '60', trials: '1000', seed: 'cmp' });
     await page.getByLabel('Compare Big, A$1 flat').check();
     await page.getByLabel('Compare Any Triple, A$1').check();
@@ -129,23 +133,25 @@ test.describe('Strategy Lab and Monte Carlo backtesting', () => {
   });
 
   test('a martingale with small bankroll reports a positive chance of exhausting the bankroll', async ({ page }) => {
-    await page.goto('/#/lab');
+    await page.goto('/#/lab'); await openAll(page);
     await page.getByTestId('lab-strategy').selectOption('martingale-big');
     await configure(page, { bankroll: '20', rounds: '200', trials: '10000', seed: 'ruin' });
     await page.getByTestId('lab-run').click();
-    await expect(page.getByText('P(bankroll exhausted)')).toBeVisible();
-    const txt = await page.locator('.stat', { hasText: 'P(bankroll exhausted)' }).locator('.v').textContent();
+    await expect(page.getByTestId('r-exhaust')).toBeVisible();
+    const txt = await page.getByTestId('r-exhaust').textContent();
     expect(parseFloat(txt!)).toBeGreaterThan(10);
   });
 
   test('stop rules: loss limit and profit target are honoured and reported', async ({ page }) => {
-    await page.goto('/#/lab');
+    await page.goto('/#/lab'); await openAll(page);
     await page.getByTestId('lab-strategy').selectOption('five-triples');
     await configure(page, { bankroll: '200', rounds: '300', trials: '10000', seed: 'stops' });
     await page.getByLabel('Loss limit').fill('50');
     await page.getByLabel('Profit target').fill('100');
     await page.getByTestId('lab-run').click();
+    await expect(page.getByTestId('sim-result')).toBeVisible({ timeout: 60_000 });
+    await moreStats(page);
     await expect(page.getByText(/loss limit reached/)).toBeVisible();
-    await expect(page.getByText('P(reach profit target)')).toBeVisible();
+    await expect(page.getByText('Chance of reaching the profit target')).toBeVisible();
   });
 });

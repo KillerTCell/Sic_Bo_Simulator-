@@ -41,7 +41,7 @@ for (const v of VIEWPORTS) {
     await expect(page.getByTestId('round-outcome')).toBeVisible();
     // The dice are the result of the game: every pip must be drawn, and large enough to count at a glance.
     const faces = await readDice(page);
-    const pips = await page.locator('.dice-row .die i').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width));
+    const pips = await page.locator('.dice-row .die circle.pip').evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width));
     const diceIssues: string[] = [];
     if (pips.length !== faces.reduce((x, y) => x + y, 0)) diceIssues.push(`dice show ${pips.length} pips for ${faces.join('-')}`);
     if (pips.some((w) => w < 5.5)) diceIssues.push(`dice pips are only ${Math.min(...pips).toFixed(1)}px wide`);
@@ -77,9 +77,9 @@ for (const v of VIEWPORTS) {
     await record('analytics-exact');
     await page.goto('/#/history'); await ready(/History/);
     await record('history');
-    await page.goto('/#/data'); await ready(/Data: historical import/);
+    await page.goto('/#/data'); await ready(/Results Data/);
     await record('data');
-    await page.goto('/#/rules'); await ready(/Rules profiles and sources/);
+    await page.goto('/#/rules'); await ready(/Game Guide/);
     await record('rules');
     await page.goto('/#/settings'); await ready(/Settings/);
     await record('settings');
@@ -107,7 +107,8 @@ for (const v of VIEWPORTS) {
       await menu.click(); await page.keyboard.press('Escape'); await expect(menu).toHaveAttribute('aria-expanded', 'false');
     } else {
       await expect(page.getByTestId('menu-button')).toBeHidden();
-      for (const r of ['play', 'lab', 'analytics', 'history', 'data', 'rules', 'settings']) await expect(page.getByTestId(`nav-${r}`)).toBeVisible();
+      for (const r of ['play', 'lab', 'history', 'rules', 'settings']) await expect(page.getByTestId(`nav-${r}`)).toBeVisible();
+      await expect(page.getByTestId('nav-analytics')).toBeHidden();
     }
 
     expect(found, `layout problems at ${v.w}x${v.h}`).toEqual([]);

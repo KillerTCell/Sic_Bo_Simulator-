@@ -5,18 +5,18 @@ import { formatAUD } from '../engine/money';
 import { persistenceState, requestPersistence, type PersistenceState } from '../storage/db';
 import type { Session, SessionStats } from '../game/session';
 import { LineChart } from './charts';
-
-const PIPS: Record<number, number[]> = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+import { DieSvg } from './dice';
 
 export function DieFace({ value, rolling }: { value: number | null; rolling?: boolean }) {
   return (
     <div className={`die${value === null ? ' empty' : ''}${rolling ? ' rolling' : ''}`} role="img" aria-label={value === null ? 'Die not yet rolled' : `Die showing ${value}`}>
-      {value !== null && Array.from({ length: 9 }, (_, i) => (PIPS[value]!.includes(i) ? <i key={i} style={{ gridArea: `${Math.floor(i / 3) + 1} / ${(i % 3) + 1}` }} /> : null))}
+      <DieSvg value={value} tone="red" />
     </div>
   );
 }
 
-export function DiceStage({ dice, rolling, status }: { dice: Dice | null; rolling: boolean; status: ReactNode }) {
+/** The three dice in the tumbler window. What is shown is always the engine's result; the animation never decides it. */
+export function DiceStage({ dice, rolling, status }: { dice: Dice | null; rolling: boolean; status?: ReactNode }) {
   return (
     <div className="stage" aria-live="polite">
       <div className="tumbler" aria-label="Dice tumbler window"><div className="dice-row">{[0, 1, 2].map((i) => <DieFace key={i} value={dice ? dice[i]! : null} rolling={rolling} />)}</div></div>

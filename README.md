@@ -89,7 +89,7 @@ Design notes: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## Quality
 
-176 unit tests and 186 browser tests (15 required viewports with real screenshots, Firefox, WebKit, device emulation, a production-server suite and a constrained-CPU check), exhaustive settlement checks over every position × all 216 outcomes for every playable profile, an independent Python reference for the maths, an RNG battery with negative controls, and a strict Content-Security-Policy on the production build. Details: [`delivery/TEST_REPORT.md`](delivery/TEST_REPORT.md) and [`delivery/MATHEMATICAL_VALIDATION_REPORT.md`](delivery/MATHEMATICAL_VALIDATION_REPORT.md).
+205 unit tests and 187 browser tests (15 required viewports with real screenshots, Firefox, WebKit, device emulation, a production-server suite and a constrained-CPU check), exhaustive settlement checks over every position × all 216 outcomes for every playable profile, an independent Python reference for the maths, an RNG battery with negative controls, and a strict Content-Security-Policy on the production build. Redesign and verification notes: [`delivery/ui-overhaul/`](delivery/ui-overhaul/UI_OVERHAUL_REPORT.md). Details: [`delivery/TEST_REPORT.md`](delivery/TEST_REPORT.md) and [`delivery/MATHEMATICAL_VALIDATION_REPORT.md`](delivery/MATHEMATICAL_VALIDATION_REPORT.md).
 
 ## Documentation
 
