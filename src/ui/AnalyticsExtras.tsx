@@ -61,7 +61,7 @@ export function ObservedPanel() {
       {n === 0 ? <div className="empty">No results from this source yet.{source === 'live' ? ' Verified live results are unavailable: no authorised feed exists.' : ''}</div> : (
         <>
           <BarChart title="Observed share of each dice total" data={dist.map((d, i) => ({ label: String(d.total), value: sumObs[i]! / n }))} yFormat={(v) => `${(v * 100).toFixed(0)}%`} xLabel="Dice total" desc="Compare with the expected shares in the table below." />
-          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))' }}>
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,260px),1fr))' }}>
             <Stat label="Chi-square, dice totals" value={sumTest ? `χ² ${sumTest.stat.toFixed(1)} (df ${sumTest.df}) · p ${sumTest.p.toFixed(3)}` : 'needs ≥ 100 rolls'} />
             <Stat label="Chi-square, die faces" value={faceTest ? `χ² ${faceTest.stat.toFixed(1)} (df ${faceTest.df}) · p ${faceTest.p.toFixed(3)}` : 'needs ≥ 100 rolls'} />
             <Stat label="Any triple: observed vs 1/36" value={`${anyTrip} of ${n} = ${pct(anyTrip / n, 2)} (95% CI ${pct(tlo, 2)}–${pct(thi, 2)}; expected 2.78%)`} />
@@ -89,7 +89,7 @@ export function BankrollPanel() {
       {rows.length === 0 ? <div className="empty">No completed sessions yet.</div> : (
         <>
           <div className="stats"><Stat label="Sessions" value={rows.length} /><Stat label="Rounds" value={totals.rounds} /><Stat label="Total turnover (virtual)" value={money(totals.turnover)} /><Stat label="Net profit / loss (virtual)" value={money(totals.net, true)} tone={totals.net > 0 ? 'pos' : totals.net < 0 ? 'neg' : undefined} /></div>
-          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(360px,1fr))', marginTop: '.6rem' }}>
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,360px),1fr))', marginTop: '.6rem' }}>
             <BarChart title="Net result of each session (A$)" data={rows.map((r, i) => ({ label: String(i + 1), value: r.st.netCents / 100, colour: r.st.netCents >= 0 ? '#34b184' : '#e4665f' }))} yFormat={(v) => `A$${v.toFixed(0)}`} xLabel="Session (oldest first)" />
             <LineChart title="Cumulative net result (A$)" series={[{ name: 'Cumulative', colour: '#cfa84c', points: cumPts }]} yFormat={(v) => `A$${v.toFixed(0)}`} xLabel="Session" />
           </div>

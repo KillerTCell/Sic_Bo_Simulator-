@@ -73,10 +73,10 @@ export function PayTable({ profile }: { profile: PlayableProfile }) {
   if (profile.offered.oddEven) rows.splice(1, 0, ['Odd / Even', `${p.odd}:1 / ${p.even}:1`]);
   if (profile.offered.fourNumber) rows.push(['Four-number combination', `${p.fourNumber}:1`]);
   return (
-    <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))' }}>
-      <table className="paytable" data-testid="paytable"><tbody>{rows.map(([k, v]) => <tr key={k}><td>{k}</td><td className="r num">{v}</td></tr>)}</tbody></table>
-      <table className="paytable"><thead><tr><th colSpan={2}>Dice totals (net odds)</th></tr></thead>
-        <tbody>{[4, 5, 6, 7, 8, 9, 10].map((t) => <tr key={t}><td>{t} or {21 - t}</td><td className="r num">{p.total[String(t)]}:1</td></tr>)}</tbody></table>
+    <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,260px),1fr))' }}>
+      <div className="xscroll"><table className="paytable" data-testid="paytable"><tbody>{rows.map(([k, v]) => <tr key={k}><td>{k}</td><td className="r num">{v}</td></tr>)}</tbody></table></div>
+      <div className="xscroll"><table className="paytable"><thead><tr><th colSpan={2}>Dice totals (net odds)</th></tr></thead>
+        <tbody>{[4, 5, 6, 7, 8, 9, 10].map((t) => <tr key={t}><td>{t} or {21 - t}</td><td className="r num">{p.total[String(t)]}:1</td></tr>)}</tbody></table></div>
     </div>
   );
 }

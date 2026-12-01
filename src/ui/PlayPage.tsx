@@ -8,9 +8,10 @@ import { validateManualEntry } from '../providers/manual';
 import { LIVE_UNAVAILABLE_MESSAGE } from '../providers/live';
 import { CryptoRng } from '../rng';
 import { getPlayable, getProfile, isPlayable } from '../rules';
-import { Board } from './Board';
+import { Board, BoardHint } from './Board';
 import { DiceStage, Modal, SessionReport, Stat, datalabelClass, duration, money, pct, plClass } from './parts';
 import { Badge, CasinoVariantSelect, LimitsLine, PayTable, ProfileFacts, ProfileWarning } from './profile';
+import { SessionOptions } from './SessionOptions';
 import { useApp } from './store';
 
 const reducedMotion = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,31 +29,29 @@ function Setup() {
   const app = useApp();
   const { settings, setSettings, datasets } = app;
   const [balanceText, setBalanceText] = useState((settings.startingCents / 100).toString());
-  const [capText, setCapText] = useState(settings.maxRoundTotalCents === null ? '' : String(settings.maxRoundTotalCents / 100));
   const [error, setError] = useState('');
   const profile = getProfile(settings.profileId);
   const playable = isPlayable(profile) ? profile : null;
   const cents = parseDollarsToCents(balanceText);
-  const capCents = capText.trim() === '' ? null : parseDollarsToCents(capText);
 
   const start = () => {
     setError('');
     try {
       if (!playable) throw new Error('Choose an available game variant.');
       if (cents === null || cents < playable.limits.minBetCents) throw new Error(`Enter a starting virtual balance of at least ${formatAUD(playable.limits.minBetCents)}.`);
-      if (capText.trim() !== '' && (capCents === null || capCents < playable.limits.minBetCents)) throw new Error('Maximum total wager per round must be a dollar amount of at least the minimum wager, or blank for none.');
+      const cap = settings.maxRoundTotalCents;
+      if (cap !== null && cap < playable.limits.minBetCents) throw new Error('Maximum total wager per round must be at least the minimum wager, or blank for none.');
       app.begin();
     } catch (e) { setError((e as Error).message); }
   };
   // commit typed values to settings so begin() (which reads settings) sees them
   useEffect(() => { if (cents !== null && cents !== settings.startingCents) setSettings({ startingCents: cents }); }, [cents, settings.startingCents, setSettings]);
-  useEffect(() => { const v = capText.trim() === '' ? null : capCents; if ((capText.trim() === '' || capCents !== null) && v !== settings.maxRoundTotalCents) setSettings({ maxRoundTotalCents: v }); }, [capText, capCents, settings.maxRoundTotalCents, setSettings]);
 
   return (
     <div className="setup card" data-testid="setup">
       <h1>Start a virtual session</h1>
       <p className="muted"><b>All money here is virtual and has no monetary value.</b> There are no deposits, withdrawals, payments or casino accounts. Starting a new session is always an explicit action and previous sessions stay in History.</p>
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(230px,1fr))' }}>
+      <div className="grid fit-230">
         <CasinoVariantSelect profileId={settings.profileId} onChange={(id) => setSettings({ profileId: id })} />
         <label>Result source
           <select aria-label="Result source" data-testid="mode-select" value={settings.mode} onChange={(e) => setSettings({ mode: e.target.value as typeof settings.mode })}>
@@ -83,14 +82,7 @@ function Setup() {
 
       <details style={{ marginTop: '.6rem' }}>
         <summary>Session options (timing, display, limits)</summary>
-        <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(240px,1fr))', marginTop: '.5rem' }}>
-          <label className="inline"><input type="checkbox" data-testid="opt-countdown" checked={settings.countdownEnabled} onChange={(e) => setSettings({ countdownEnabled: e.target.checked })} /> Betting countdown (off by default)</label>
-          <label>Countdown length (seconds)<input aria-label="Countdown seconds" data-testid="opt-countdown-seconds" inputMode="numeric" disabled={!settings.countdownEnabled} value={settings.countdownSeconds} onChange={(e) => { const n = Math.floor(Number(e.target.value)); if (Number.isFinite(n) && n >= 1 && n <= 600) setSettings({ countdownSeconds: n }); }} /></label>
-          {playable?.timing.shooter.enabled && <label className="inline"><input type="checkbox" data-testid="opt-autoshoot" checked={settings.autoShoot} onChange={(e) => setSettings({ autoShoot: e.target.checked })} /> Roll immediately (skip the shooter step)</label>}
-          <label className="inline"><input type="checkbox" data-testid="opt-keep-losing" checked={settings.keepLosingChips} onChange={(e) => setSettings({ keepLosingChips: e.target.checked })} /> Keep losing wagers on the layout after settlement</label>
-          <label>Max total wager per round (A$, blank = none)<input aria-label="Max total wager per round" data-testid="opt-round-cap" inputMode="decimal" value={capText} onChange={(e) => setCapText(e.target.value)} /></label>
-        </div>
-        <p className="small muted">The betting-window length is not published for the Star venues (E070); the countdown length is yours to set and is unverified. Terminals must display a countdown (Sch 16 s5(4)); when it expires with chips down, the round plays. It is off by default to avoid pressure.</p>
+        <div style={{ marginTop: '.5rem' }}><SessionOptions shooterEnabled={!!playable?.timing.shooter.enabled} minBetCents={playable?.limits.minBetCents ?? 100} /></div>
       </details>
 
       {playable && <ProfileWarning profile={playable} />}
@@ -141,6 +133,7 @@ function Table({ session, chips, phase, chipCents, datasets, onReport }: { sessi
   const stats = useMemo(() => new Map(positionStats(profile).map((s) => [s.position.id, s])), [profile]);
   const rng = useRef(new CryptoRng());
   const busy = useRef(false);
+  const stageRef = useRef<HTMLDivElement>(null);
   const shooter = profile.timing.shooter;
 
   const last = session.rounds[session.rounds.length - 1] ?? null;
@@ -224,6 +217,8 @@ function Table({ session, chips, phase, chipCents, datasets, onReport }: { sessi
     const v = validateBets(profile, bets, session.balanceCents);
     if (!v.ok) { setNotice(v.error!); return; }
     busy.current = true; setNotice(''); pendingBets.current = bets;
+    // Bets are locked: bring the dice into view (only scrolls if they are off-screen, e.g. below a long board on a phone).
+    if (session.mode !== 'manual') stageRef.current?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' });
     if (session.mode === 'manual') { setLocal('manual'); return; }
     if (shooter.enabled && !settings.autoShoot && session.mode === 'simulated') { setShooterLeft(shooter.windowSeconds ?? 10); setLocal('shooter'); return; }
     await roll(bets);
@@ -288,67 +283,83 @@ function Table({ session, chips, phase, chipCents, datasets, onReport }: { sessi
   const timeMeter = local === 'shooter' ? `SHOOT ${Math.max(0, shooterLeft)}` : settings.countdownEnabled && remaining !== null && bettingOpen ? `${remaining} s` : settings.countdownEnabled ? '—' : 'off';
 
   return (
-    <div>
+    <div className="table-view">
       <h1 className="sr-only">Sic Bo table — virtual money</h1>
       <div className="profile-bar">
         <div className="row">
           <span className={`datalabel ${datalabelClass(session.mode)}`} data-testid="data-label">{session.dataLabel}</span>
           <b data-testid="profile-name">{profile.casino} · {profile.variant}</b> <Badge cls={profile.badge} />
         </div>
-        <div className="row"><span className="virtual-flag" data-testid="virtual-flag">VIRTUAL MONEY — no monetary value</span><span className="small muted">Session {session.id}</span></div>
+        <div className="row"><span className="virtual-flag" data-testid="virtual-flag">VIRTUAL MONEY — no monetary value</span><span className="small muted sess-id">Session {session.id}</span></div>
       </div>
       {session.retrospective && <p className="banner small">Retrospective mode: outcomes come from existing records. Results here are <b>not</b> prospective betting performance.</p>}
       <ProfileWarning profile={profile} />
 
-      <div className="meters" aria-label="Terminal meters">
-        <Stat label="Round" value={session.rounds.length + 1} testId="round-no" />
-        <Stat label="Time limit" value={timeMeter} testId="time-limit" />
-        <Stat label="Credit (virtual balance)" value={money(session.balanceCents)} testId="balance" />
-        <Stat label="Bet" value={money(pending)} testId="pending" />
-        <Stat label="Available" value={money(available)} testId="available" />
-        <Stat label="Win (returned)" value={last ? money(last.settlement.grossReturnCents) : '–'} testId="win-meter" />
-        <Stat label="Total wagered" value={money(st.turnoverCents)} testId="turnover" />
-        <Stat label="Previous round" value={st.lastRoundNetCents === null ? '–' : money(st.lastRoundNetCents, true)} tone={st.lastRoundNetCents ? (st.lastRoundNetCents > 0 ? 'pos' : 'neg') : undefined} testId="prev-pl" />
-      </div>
-
       <div className="play">
-        <div>
-          <DiceStage dice={shown} rolling={local === 'rolling'} status={statusPill} />
-          <div className="msgboard" role="status" aria-live="polite" data-testid="message-board">{message}</div>
-          {settled && last && (
-            <p className="small" role="status" data-testid="round-outcome">
-              {last.settlement.void ? 'No spin — stakes returned.' : `Round ${last.roundNo}: ${last.dice!.join('-')} (total ${diceTotal(last.dice!)}${isTriple(last.dice!) ? ', triple' : ''}). Returned ${money(last.settlement.grossReturnCents)} on ${money(last.settlement.totalStakeCents)} wagered · net ${money(last.settlement.netCents, true)}. ${winners.size ? `Winning positions: ${[...winners].map((w) => labels.get(w) ?? w).join(', ')}.` : 'No winning positions on your slip.'}`}
-              {last.meta.roundId && <> <span className="muted">Source round {last.meta.roundId}.</span></>}
-            </p>
-          )}
-          <Board profile={profile} stakes={stakes} winners={winners} settled={settled} disabled={!bettingOpen} onAdd={(id) => tryAdd(id)} onRemove={tryRemove} />
-          <LimitsLine profile={profile} />
+        <div className="p-rail p-rail-t">
+        <div className="meters p-meters" aria-label="Terminal meters">
+          <Stat label="Round" value={session.rounds.length + 1} testId="round-no" />
+          <Stat label="Time limit" value={timeMeter} testId="time-limit" />
+          <Stat label="Credit (virtual)" value={money(session.balanceCents)} testId="balance" />
+          <Stat label="Bet" value={money(pending)} testId="pending" />
+          <Stat label="Available" value={money(available)} testId="available" />
+          <Stat label="Win (returned)" value={last ? money(last.settlement.grossReturnCents) : '–'} testId="win-meter" />
+          <Stat label="Total wagered" value={money(st.turnoverCents)} testId="turnover" />
+          <Stat label="Previous round" value={st.lastRoundNetCents === null ? '–' : money(st.lastRoundNetCents, true)} tone={st.lastRoundNetCents ? (st.lastRoundNetCents > 0 ? 'pos' : 'neg') : undefined} testId="prev-pl" />
+        </div>
 
-          <div className="controls">
+        <div className="p-stage" ref={stageRef}>
+          <DiceStage dice={shown} rolling={local === 'rolling'} status={statusPill} />
+        </div>
+
+        </div>
+        {settled && last && (
+          <p className="small p-outcome" role="status" data-testid="round-outcome">
+            {last.settlement.void ? 'No spin — stakes returned.' : `Round ${last.roundNo}: ${last.dice!.join('-')} (total ${diceTotal(last.dice!)}${isTriple(last.dice!) ? ', triple' : ''}). Returned ${money(last.settlement.grossReturnCents)} on ${money(last.settlement.totalStakeCents)} wagered · net ${money(last.settlement.netCents, true)}. ${winners.size ? `Winning positions: ${[...winners].map((w) => labels.get(w) ?? w).join(', ')}.` : 'No winning positions on your slip.'}`}
+            {last.meta.roundId && <> <span className="muted">Source round {last.meta.roundId}.</span></>}
+          </p>
+        )}
+
+        <div className="p-board">
+          <Board profile={profile} stakes={stakes} winners={winners} settled={settled} disabled={!bettingOpen} onAdd={(id) => tryAdd(id)} onRemove={tryRemove} />
+        </div>
+
+        <div className="p-rail p-rail-b">
+        {/* The dock: on phones and portrait tablets it is pinned to the bottom of the screen so the chips and the primary actions stay
+            reachable while the board scrolls; on larger screens it dissolves into the page grid (display: contents). */}
+        <div className="p-dock" role="group" aria-label="Chips and bet actions">
+          <div className="msgboard p-msg" role="status" aria-live="polite" data-testid="message-board">{message}</div>
+          <div className="p-chips controls">
             <div className="chips" role="group" aria-label="Chip denomination">
               {profile.limits.denominationsCents.map((c) => (
                 <button key={c} className="chip" aria-pressed={chipCents === c} aria-label={`Chip ${formatAUD(c)}`} data-testid={`chip-${c}`} onClick={() => app.setSettings({ chipCents: c })}>{c / 100}</button>
               ))}
             </div>
-            <span className="small muted" data-testid="denomination">Denomination {formatAUD(chipCents)}</span>
+            <span className="small muted denom" data-testid="denomination">Denomination {formatAUD(chipCents)}</span>
           </div>
-          <div className="controls">
+          <div className="p-actions controls">
             {local === 'shooter'
               ? <button className="primary" data-testid="shoot" onClick={shootNow}>Shoot</button>
               : <button className="primary" data-testid="confirm" onClick={confirm} disabled={!bettingOpen || slip.length === 0 || datasetExhausted}>Confirm Bets</button>}
             <button data-testid="undo" onClick={() => app.undoChip()} disabled={!bettingOpen || settled || chips.length === 0}>Undo</button>
             <button data-testid="clear" onClick={() => app.clearChips()} disabled={!bettingOpen || settled || chips.length === 0}>Clear Bets</button>
-            <button data-testid="repeat" onClick={() => setConfirmRepeat(true)} disabled={!bettingOpen || !last}>Repeat Previous Bets</button>
-            <button data-testid="double" onClick={doubleBet} disabled={!bettingOpen || settled || slip.length === 0}>Double Bet</button>
-            <button data-testid="game-rules" onClick={() => setShowRules(true)}>Game Rules</button>
-            <button className="danger" data-testid="end-session" onClick={() => setConfirmEnd(true)} disabled={local !== 'open'}>End Session</button>
           </div>
-          <p className="small muted" style={{ minHeight: '1.3em' }} role="status" aria-live="polite" data-testid="notice">{notice}{datasetExhausted && session.mode === 'historical' ? 'Dataset exhausted — end the session to see the report.' : ''}</p>
-
-          {local === 'manual' && <ManualForm profileName={profile.name} onSubmit={(dice, meta) => settle(mergeBets(chips), dice, meta)} onVoid={() => settle(mergeBets(chips), null, { note: 'No spin (declared void by user)' })} onCancel={() => { setLocal('open'); busy.current = false; }} />}
+          <p className="small muted p-notice" role="status" aria-live="polite" data-testid="notice">{notice}{datasetExhausted && session.mode === 'historical' ? 'Dataset exhausted — end the session to see the report.' : ''}</p>
         </div>
 
-        <aside className="side" aria-label="Round and session details">
+        <div className="p-more controls">
+          <button data-testid="repeat" onClick={() => setConfirmRepeat(true)} disabled={!bettingOpen || !last}>Repeat Previous Bets</button>
+          <button data-testid="double" onClick={doubleBet} disabled={!bettingOpen || settled || slip.length === 0}>Double Bet</button>
+          <button data-testid="game-rules" onClick={() => setShowRules(true)}>Game Rules</button>
+          <button className="danger" data-testid="end-session" onClick={() => setConfirmEnd(true)} disabled={local !== 'open'}>End Session</button>
+        </div>
+
+        </div>
+        <div className="p-notes"><BoardHint profile={profile} /><LimitsLine profile={profile} /></div>
+
+        {local === 'manual' && <div className="p-manual"><ManualForm profileName={profile.name} onSubmit={(dice, meta) => settle(mergeBets(chips), dice, meta)} onVoid={() => settle(mergeBets(chips), null, { note: 'No spin (declared void by user)' })} onCancel={() => { setLocal('open'); busy.current = false; }} /></div>}
+
+        <aside className="side p-side" aria-label="Round and session details">
           <div className="card">
             <h3>Results</h3>
             {session.rounds.length === 0 ? <p className="muted small">No rounds yet.</p> : (
@@ -364,12 +375,12 @@ function Table({ session, chips, phase, chipCents, datasets, onReport }: { sessi
           <div className="card">
             <h3>Current bet summary</h3>
             {slip.length === 0 ? <p className="muted small">No chips placed. Pick a chip, then click betting positions.</p> : (
-              <table data-testid="bet-summary"><tbody>
+              <div className="xscroll"><table data-testid="bet-summary"><tbody>
                 {slip.map((b) => (
                   <tr key={b.positionId}><td>{labels.get(b.positionId)}</td><td className="r num">{money(b.amountCents)}</td><td className="r muted small">{stats.get(b.positionId)!.maxOdds}:1</td>
                     <td className="r"><button className="ghost" aria-label={`Remove all wagers on ${labels.get(b.positionId)}`} onClick={() => app.setChips(chips.filter((c) => c.positionId !== b.positionId))} disabled={!bettingOpen}>×</button></td></tr>
                 ))}
-              </tbody></table>
+              </tbody></table></div>
             )}
             {slipEdge && <p className="small muted" style={{ marginTop: '.5rem' }}>Expected loss on this slip: <b>{formatAUD(Math.round(slipEdge.loss))}</b> ({pct(slipEdge.pct)} of the amount wagered). Every position has a house edge.</p>}
           </div>
@@ -421,7 +432,7 @@ function Table({ session, chips, phase, chipCents, datasets, onReport }: { sessi
       {confirmRepeat && last && (
         <Modal title="Repeat previous bets?" onClose={() => setConfirmRepeat(false)}>
           <p>This replaces any chips now on the board with the wagers from round {last.roundNo}. Nothing is placed until you press Confirm Bets.</p>
-          <table><tbody>{last.bets.map((b) => <tr key={b.positionId}><td>{labels.get(b.positionId)}</td><td className="r num">{money(b.amountCents)}</td></tr>)}<tr><th>Total</th><th className="r num">{money(last.bets.reduce((t, b) => t + b.amountCents, 0))}</th></tr></tbody></table>
+          <div className="xscroll"><table><tbody>{last.bets.map((b) => <tr key={b.positionId}><td>{labels.get(b.positionId)}</td><td className="r num">{money(b.amountCents)}</td></tr>)}<tr><th>Total</th><th className="r num">{money(last.bets.reduce((t, b) => t + b.amountCents, 0))}</th></tr></tbody></table></div>
           <div className="row" style={{ marginTop: '.8rem' }}><button className="primary" data-testid="repeat-confirm" onClick={repeatPrevious}>Yes, load these bets</button><button onClick={() => setConfirmRepeat(false)}>Cancel</button></div>
         </Modal>
       )}
@@ -441,6 +452,8 @@ function ManualForm({ onSubmit, onVoid, onCancel, profileName }: { onSubmit: (d:
   const nowLocal = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
   const [v, setV] = useState({ d1: '', d2: '', d3: '', observedAt: nowLocal(), casino: app.settings.manualCasino, gameProfile: app.settings.manualGame || profileName, notes: '' });
   const [errors, setErrors] = useState<string[]>([]);
+  const formRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { formRef.current?.scrollIntoView({ block: 'nearest', behavior: reducedMotion() ? 'auto' : 'smooth' }); }, []);
   const set = (k: keyof typeof v) => (e: { target: { value: string } }) => setV((s) => ({ ...s, [k]: e.target.value }));
   const submit = () => {
     const r = validateManualEntry({ ...v, observedAt: v.observedAt ? new Date(v.observedAt).toISOString() : '' });
@@ -449,7 +462,7 @@ function ManualForm({ onSubmit, onVoid, onCancel, profileName }: { onSubmit: (d:
     onSubmit(r.value.dice, { observedAt: r.value.observedAt, casino: r.value.casino, gameProfile: r.value.gameProfile, table: r.value.table, note: r.value.notes });
   };
   return (
-    <div className="card" data-testid="manual-form">
+    <div className="card" data-testid="manual-form" ref={formRef}>
       <h3>Enter the observed dice (bets are locked)</h3>
       <p className="small muted">Manually entered results are labelled as such and are retrospective. They are never treated as verified live data.</p>
       <div className="row">

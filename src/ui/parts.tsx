@@ -102,13 +102,14 @@ export function StorageNotice() {
   useEffect(() => { void persistenceState().then(setState); }, []);
   return (
     <div className="banner info small" data-testid="storage-notice" role="note">
-      <b>Where your data is kept.</b> Sessions, strategies, backtests and imported data are stored <b>only in this browser on this device</b> (IndexedDB). Nothing is sent to a server,
-      so each person, browser and device has its own separate virtual wallet and history, and nothing is shared or backed up. Clearing site data, using a private window or a browser
-      storage clean-up can delete it permanently — use <b>Export</b> to keep a copy.
+      <b>Where your data is kept.</b> Sessions, strategies, backtests and imported data are stored <b>only in this browser on this device</b> (IndexedDB), never on a server.
       {state === 'persistent' && <> <span data-testid="persist-state">The browser has agreed to keep this data.</span></>}
-      {state === 'best-effort' && <> <span data-testid="persist-state">The browser may remove it if the device runs low on space.</span>{' '}
-        <button data-testid="persist-request" onClick={() => void requestPersistence().then(setState)}>Ask the browser to keep it</button></>}
+      {state === 'best-effort' && <> <span data-testid="persist-state">The browser may remove it if the device runs low on space.</span></>}
       {state === 'unsupported' && <> <span data-testid="persist-state">This browser cannot promise to keep the data.</span></>}
+      <details className="notice-more"><summary>More about storage</summary>
+        <p>Nothing is sent to a server, so each person, browser and device has its own separate virtual wallet and history, and nothing is shared or backed up. Clearing site data, using a private window or a browser storage clean-up can delete it permanently — use <b>Export</b> to keep a copy.</p>
+      </details>
+      {state === 'best-effort' && <button data-testid="persist-request" onClick={() => void requestPersistence().then(setState)}>Ask the browser to keep it</button>}
     </div>
   );
 }

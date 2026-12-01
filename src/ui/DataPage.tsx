@@ -128,11 +128,11 @@ export function DataPage() {
       <div className="card">
         <h2>Saved datasets</h2>
         {app.datasets.length === 0 ? <div className="empty" data-testid="no-datasets">No datasets yet. Import a file above.</div> : (
-          <table data-testid="dataset-table"><thead><tr><th>Name</th><th>Rounds</th><th>Imported</th><th>Provenance</th><th /></tr></thead>
+          <div className="xscroll"><table data-testid="dataset-table"><thead><tr><th>Name</th><th>Rounds</th><th>Imported</th><th>Provenance</th><th /></tr></thead>
             <tbody>{app.datasets.map((d) => (
               <tr key={d.id}><td>{d.name}</td><td>{d.records.length}</td><td>{new Date(d.importedAt).toLocaleString('en-AU')}</td><td><span className="pill hist">{d.provenance}</span></td>
                 <td className="row"><button onClick={() => setSelected(d.id === selected ? '' : d.id)}>Frequency check</button><button className="danger" aria-label={`Delete dataset ${d.name}`} onClick={() => { if (selected === d.id) setSelected(''); app.deleteDataset(d.id); }}>Delete</button></td></tr>
-            ))}</tbody></table>
+            ))}</tbody></table></div>
         )}
         {ds && <div style={{ marginTop: '.8rem' }}><FrequencyCheck totals={totals} label={ds.name} /></div>}
       </div>

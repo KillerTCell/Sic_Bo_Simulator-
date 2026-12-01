@@ -98,7 +98,7 @@ export function AnalyticsPage() {
         <p className="small muted">Doubles and triples differ between profiles because Schedule 8(a) clause 6 says 12:1 / 190:1 while Diagram 8(a) and The Star Gold Coast’s guide print 11:1 / 180:1. See Rules &amp; Sources.</p>
       </div>
 
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(420px,1fr))' }}>
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))' }}>
         <div className="card">
           <h2>Dice-sum distribution</h2>
           <BarChart title="Probability of each dice total" data={dist.map((d) => ({ label: String(d.total), value: d.probability }))} yFormat={(v) => `${(v * 100).toFixed(1)}%`} xLabel="Total of three dice" />
@@ -115,7 +115,7 @@ export function AnalyticsPage() {
           <hr style={{ borderColor: 'var(--line)' }} />
           <div className="row"><label>Rounds (n)<input aria-label="Rounds for triple probability" data-testid="calc-n" value={n} onChange={(e) => setN(e.target.value)} style={{ width: '7rem' }} /></label></div>
           <p data-testid="calc-triple-result">P(at least one triple in {nn} rounds) = 1 − (35/36)<sup>{nn}</sup> = <b>{pct(pAtLeastOneWin(1 / 36, nn), 3)}</b></p>
-          <table><thead><tr><th>Rounds</th>{[10, 36, 50, 100, 200, 500].map((x) => <th key={x} className="r">{x}</th>)}</tr></thead><tbody><tr><td>P(≥1 triple)</td>{[10, 36, 50, 100, 200, 500].map((x) => <td key={x} className="r num">{pct(pAtLeastOneWin(1 / 36, x), 1)}</td>)}</tr></tbody></table>
+          <div className="xscroll"><table><thead><tr><th>Rounds</th>{[10, 36, 50, 100, 200, 500].map((x) => <th key={x} className="r">{x}</th>)}</tr></thead><tbody><tr><td>P(≥1 triple)</td>{[10, 36, 50, 100, 200, 500].map((x) => <td key={x} className="r num">{pct(pAtLeastOneWin(1 / 36, x), 1)}</td>)}</tr></tbody></table></div>
           <p className="small muted">That is the chance of seeing a triple, not of profiting: one win does not necessarily cover the losing rounds.</p>
         </div>
       </div>
@@ -128,7 +128,7 @@ export function AnalyticsPage() {
         <h2>Strategy charts from saved backtests</h2>
         <div className="row"><button onClick={runRef} disabled={busy} data-testid="run-reference">Run reference simulations</button><span className="small muted" role="status">{msg}</span></div>
         {recent.length === 0 ? <div className="empty" style={{ marginTop: '.6rem' }}>No backtests yet. Run the reference simulations above or use the Strategy Lab.</div> : (
-          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(420px,1fr))', marginTop: '.6rem' }} data-testid="strategy-charts">
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))', marginTop: '.6rem' }} data-testid="strategy-charts">
             <div><h4>Bankroll survival curves</h4><LineChart title="Bankroll survival curves" series={recent.map((b, i) => ({ name: b.summary.config.strategy.name, colour: SERIES_COLOURS[i]!, points: b.summary.path.rounds.map((x, j) => ({ x, y: 1 - b.summary.path.ruinFraction[j]! })) }))} yFormat={(v) => `${(v * 100).toFixed(0)}%`} yMin={0} yMax={1} xLabel="Round" /></div>
             <div><h4>Mean bankroll by round</h4><LineChart title="Mean bankroll by round" series={recent.map((b, i) => ({ name: b.summary.config.strategy.name, colour: SERIES_COLOURS[i]!, points: b.summary.path.rounds.map((x, j) => ({ x, y: b.summary.path.meanBankrollCents[j]! / 100 })) }))} yFormat={(v) => `A$${v.toFixed(0)}`} xLabel="Round" /></div>
             <div><h4>Ending bankroll distribution — {recent[0]!.summary.config.strategy.name}</h4><BarChart title="Ending net result distribution" data={recent[0]!.summary.histogram.counts.map((c, j) => ({ label: `${(((recent[0]!.summary.histogram.edges[j]! + recent[0]!.summary.histogram.edges[j + 1]!) / 2) / 100).toFixed(0)}`, value: c / recent[0]!.summary.trials, colour: recent[0]!.summary.histogram.edges[j + 1]! <= 0 ? '#e4665f' : '#34b184' }))} yFormat={(v) => `${(v * 100).toFixed(0)}%`} xLabel="Net result (A$)" labelEvery={5} /></div>

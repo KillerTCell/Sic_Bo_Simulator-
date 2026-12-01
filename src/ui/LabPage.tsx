@@ -88,15 +88,15 @@ export function ResultView({ s }: { s: SimSummary }) {
         <p className="banner err small" data-testid="ev-note"><b>Positive sessions are not positive expectation.</b> The exact expected result of this plan is <b>{formatAUD(Math.round(s.theoretical.evPerRoundCents))}</b> per round ({pct(-s.theoretical.evPerRoundCents / Math.max(1, s.theoretical.baseStakeCents ?? 1), 2)} of the amount wagered), negative for every position in every profile. Individual sessions that finish ahead are variance; this is not a way to win real money.</p>
       )}
       <ExactCompare s={s} />
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(380px,1fr))', marginTop: '.6rem' }}>
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,380px),1fr))', marginTop: '.6rem' }}>
         <div><h4>Net profit / loss distribution (share of sessions)</h4><BarChart title="Distribution of net profit or loss per session" data={bars} yFormat={(v) => `${(v * 100).toFixed(0)}%`} xLabel="Net result (A$, bin centre)" labelEvery={5} desc="Red bars are losses, green bars profits." /></div>
         <div><h4>Mean bankroll by round</h4><LineChart title="Mean bankroll over the session" series={[{ name: 'Mean bankroll', colour: SERIES_COLOURS[0]!, points: s.path.rounds.map((x, i) => ({ x, y: s.path.meanBankrollCents[i]! })) }]} yFormat={(v) => dollars(v)} xLabel="Round" /></div>
         <div><h4>Bankroll survival (not yet unable to fund the next stake)</h4><LineChart title="Survival curve" series={[{ name: 'Survival', colour: SERIES_COLOURS[1]!, points: s.path.rounds.map((x, i) => ({ x, y: 1 - s.path.ruinFraction[i]! })) }]} yFormat={(v) => `${(v * 100).toFixed(0)}%`} xLabel="Round" yMin={0} yMax={1} /></div>
         <div><h4>Maximum drawdown distribution</h4><BarChart title="Distribution of maximum drawdown" data={ddBars} yFormat={(v) => `${(v * 100).toFixed(0)}%`} xLabel="Max drawdown (A$, bin centre)" labelEvery={5} /></div>
       </div>
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(340px,1fr))', marginTop: '.6rem' }}>
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,340px),1fr))', marginTop: '.6rem' }}>
         <div><h4>Net P/L percentiles</h4>
-          <table><tbody>{Object.entries(s.netPctiles).map(([k, v]) => <tr key={k}><td>P{k.slice(1)}</td><td className={`r num ${v < 0 ? 'neg' : 'pos'}`}>{money(Math.round(v), true)}</td></tr>)}</tbody></table></div>
+          <div className="xscroll"><table><tbody>{Object.entries(s.netPctiles).map(([k, v]) => <tr key={k}><td>P{k.slice(1)}</td><td className={`r num ${v < 0 ? 'neg' : 'pos'}`}>{money(Math.round(v), true)}</td></tr>)}</tbody></table></div></div>
         <div><h4>Confidence intervals & drawdown</h4>
           <dl className="kv">
             <dt>Mean ending (95% CI)</dt><dd className="num">{money(Math.round(s.meanEndingCI[0]))} – {money(Math.round(s.meanEndingCI[1]))}</dd>
@@ -213,7 +213,7 @@ export function LabPage() {
         <p className="banner info small">The presets below are standard implementations of the named staking families (the venues publish no strategies). Edit them or import your own as JSON. Every run uses the same settlement engine as the Play page.</p>
       </div>
 
-      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(420px,1fr))' }}>
+      <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,420px),1fr))' }}>
         <div className="card">
           <h2>1 · Strategy</h2>
           <label>Choose a strategy
@@ -244,7 +244,7 @@ export function LabPage() {
             {draft.progression.type !== 'none' && <label>Max steps<input aria-label="Progression max steps" style={{ width: '5rem' }} value={draft.progression.maxSteps} onChange={(e) => upd({ progression: { ...draft.progression, maxSteps: Number(e.target.value) } })} /></label>}
           </div>
           <h4 style={{ marginTop: '.7rem' }}>Wager allocation</h4>
-          <table data-testid="lab-allocation"><thead><tr><th>Position</th>{draft.kind === 'fixed' && <th>Base wager (A$)</th>}<th /></tr></thead>
+          <div className="xscroll"><table data-testid="lab-allocation"><thead><tr><th>Position</th>{draft.kind === 'fixed' && <th>Base wager (A$)</th>}<th /></tr></thead>
             <tbody>{draft.allocation.map((a, i) => (
               <tr key={i}>
                 <td><select aria-label={`Position ${i + 1}`} value={a.positionId} onChange={(e) => setAlloc(i, { positionId: e.target.value })}>
@@ -252,13 +252,13 @@ export function LabPage() {
                   {positions.map((p) => <option key={p.id} value={p.id}>{p.label}</option>)}</select></td>
                 {draft.kind === 'fixed' && <td><input aria-label={`Wager ${i + 1}`} style={{ width: '6rem' }} value={amountText[i] ?? String(a.amountCents / 100)} onChange={(e) => { setAmountText({ ...amountText, [i]: e.target.value }); const c = parseDollarsToCents(e.target.value); if (c !== null) setAlloc(i, { amountCents: c }); }} /></td>}
                 <td><button className="ghost" aria-label={`Remove position ${i + 1}`} onClick={() => setDraft((d) => ({ ...d, allocation: d.allocation.filter((_, k) => k !== i) }))}>×</button></td>
-              </tr>))}</tbody></table>
+              </tr>))}</tbody></table></div>
           <button style={{ marginTop: '.4rem' }} data-testid="lab-add-position" onClick={() => setDraft((d) => ({ ...d, allocation: [...d.allocation, { positionId: positions.find((p) => !d.allocation.some((a) => a.positionId === p.id))?.id ?? 'big', amountCents: 100 }] }))}>Add position</button>
         </div>
 
         <div className="card">
           <h2>2 · Session rules & simulation</h2>
-          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(180px,1fr))' }}>
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,180px),1fr))' }}>
             <ProfileSelect value={pid} onChange={setPid} label="Casino rules profile" testId="lab-profile" />
             <label>Virtual starting bankroll (A$)<input aria-label="Lab bankroll" data-testid="lab-bankroll" value={t.bankroll} onChange={(e) => setT({ ...t, bankroll: e.target.value })} /></label>
             <label>Rounds per session<input aria-label="Lab rounds" data-testid="lab-rounds" value={t.rounds} onChange={(e) => setT({ ...t, rounds: e.target.value })} /></label>
@@ -270,11 +270,14 @@ export function LabPage() {
             <label>Simulation seed<span className="row"><input aria-label="Seed" data-testid="lab-seed" value={t.seed} onChange={(e) => setT({ ...t, seed: e.target.value })} style={{ flex: 1 }} /><button onClick={() => setT({ ...t, seed: randomSeed() })} aria-label="Random seed">🎲</button></span></label>
           </div>
           <ProfileWarning profile={profile} />
-          <div className="row" style={{ marginTop: '.8rem' }}>
-            <button className="primary" data-testid="lab-run" onClick={() => exec([draft])} disabled={running}>Run backtest</button>
-            <button data-testid="lab-cancel" onClick={() => abort.current?.abort()} disabled={!running}>Cancel</button>
+          {/* On phones this bar stays at the bottom of the settings card, so Run / Cancel and the progress remain reachable (and above the on-screen keyboard) while fields are edited. */}
+          <div className="run-bar">
+            <div className="row">
+              <button className="primary" data-testid="lab-run" onClick={() => exec([draft])} disabled={running}>Run backtest</button>
+              <button data-testid="lab-cancel" onClick={() => abort.current?.abort()} disabled={!running}>Cancel</button>
+            </div>
+            {running && <div style={{ marginTop: '.4rem' }}><progress value={progress} max={1} aria-label="Simulation progress" data-testid="lab-progress" /><p className="small muted" style={{ margin: 0 }}>{label} — {(progress * 100).toFixed(0)}%</p></div>}
           </div>
-          {running && <div style={{ marginTop: '.5rem' }}><progress value={progress} max={1} aria-label="Simulation progress" data-testid="lab-progress" /><p className="small muted">{label} — {(progress * 100).toFixed(0)}%</p></div>}
           {errors.length > 0 && <ul className="banner err" role="alert" data-testid="lab-errors">{errors.map((e) => <li key={e}>{e}</li>)}</ul>}
           <details style={{ marginTop: '.7rem' }}>
             <summary>Statistical assumptions</summary>
@@ -300,7 +303,7 @@ export function LabPage() {
         <div className="row" style={{ marginTop: '.5rem' }}><button data-testid="lab-compare" disabled={running || checked.size < 2} onClick={() => exec(all.filter((s) => checked.has(s.id)))}>Compare {checked.size} checked strategies</button></div>
         {runs.length > 1 && <div style={{ marginTop: '.7rem' }} data-testid="compare-result">
           <ComparisonTable runs={runs} />
-          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(380px,1fr))', marginTop: '.6rem' }}>
+          <div className="grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,380px),1fr))', marginTop: '.6rem' }}>
             <LineChart title="Mean bankroll by strategy" series={runs.map((r, i) => ({ name: r.config.strategy.name, colour: SERIES_COLOURS[i % SERIES_COLOURS.length]!, points: r.path.rounds.map((x, k) => ({ x, y: r.path.meanBankrollCents[k]! })) }))} yFormat={dollars} xLabel="Round" />
             <BarChart title="Probability of finishing profitably by strategy" data={runs.map((r, i) => ({ label: `S${i + 1}`, value: r.pProfitableSession.p, colour: SERIES_COLOURS[i % SERIES_COLOURS.length] }))} yFormat={(v) => `${(v * 100).toFixed(0)}%`} desc={runs.map((r, i) => `S${i + 1} = ${r.config.strategy.name}`).join('; ')} />
           </div>

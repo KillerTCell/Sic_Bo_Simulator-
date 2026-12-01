@@ -1,4 +1,6 @@
-import { Suspense, lazy, useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { formatAUD } from '../engine/money';
+import { getProfile } from '../rules';
 import { PlayPage } from './PlayPage';
 import { useApp } from './store';
 
@@ -8,6 +10,7 @@ const AnalyticsPage = lazy(() => import('./AnalyticsPage').then((m) => ({ defaul
 const HistoryPage = lazy(() => import('./HistoryPage').then((m) => ({ default: m.HistoryPage })));
 const DataPage = lazy(() => import('./DataPage').then((m) => ({ default: m.DataPage })));
 const RulesPage = lazy(() => import('./RulesPage').then((m) => ({ default: m.RulesPage })));
+const SettingsPage = lazy(() => import('./SettingsPage').then((m) => ({ default: m.SettingsPage })));
 
 const ROUTES = [
   { path: '/play', label: 'Play' },
@@ -16,7 +19,10 @@ const ROUTES = [
   { path: '/history', label: 'History' },
   { path: '/data', label: 'Data' },
   { path: '/rules', label: 'Rules & Sources' },
+  { path: '/settings', label: 'Settings' },
 ] as const;
+
+const SOURCE_TAG = { simulated: ['sim', 'SIM'], historical: ['hist', 'HIST'], manual: ['man', 'MANUAL'], live: ['ok', 'LIVE'] } as const;
 
 function useRoute(): string {
   const get = () => (location.hash.replace(/^#/, '') || '/play').split('?')[0]!;
@@ -27,19 +33,58 @@ function useRoute(): string {
 
 export function App() {
   const route = useRoute();
-  const { storageError } = useApp();
+  const { storageError, session } = useApp();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuBtn = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  // Publish the real header height so sticky regions (landscape rail, scroll targets) sit exactly below it at any size.
+  useLayoutEffect(() => {
+    const el = headerRef.current; if (!el) return;
+    const set = () => document.documentElement.style.setProperty('--hdr-h', `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    set();
+    if (typeof ResizeObserver === 'undefined') { addEventListener('resize', set); return () => removeEventListener('resize', set); }
+    const ro = new ResizeObserver(set); ro.observe(el); return () => ro.disconnect();
+  }, []);
   const page = ROUTES.find((r) => r.path === route) ?? ROUTES[0];
+  // On-screen keyboard: lift sticky bottom bars (chips dock, Lab run bar) above it. visualViewport works in iOS Safari and Chrome.
+  useEffect(() => {
+    const vv = window.visualViewport; if (!vv) return;
+    const set = () => { const covered = window.innerHeight - vv.height - vv.offsetTop; document.documentElement.style.setProperty('--kb', covered > 80 ? `${Math.round(covered)}px` : '0px'); };
+    set(); vv.addEventListener('resize', set); vv.addEventListener('scroll', set);
+    return () => { vv.removeEventListener('resize', set); vv.removeEventListener('scroll', set); };
+  }, []);
   useEffect(() => { document.title = `${page.label} · Sic Bo Strategy Simulator (virtual money)`; }, [page]);
+  // The menu is just the same <nav> collapsed on narrow screens: close it on navigation and on Escape.
+  useEffect(() => { setMenuOpen(false); }, [route]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') { setMenuOpen(false); menuBtn.current?.focus(); } };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
+
+  const source = session ? SOURCE_TAG[session.mode] : null;
   return (
     <>
-      <header className="topbar">
+      <header className="topbar" ref={headerRef}>
         <div className="topbar-in">
-          <div className="brand"><b>◆</b> Sic Bo Simulator <span className="muted small">Queensland rules</span></div>
-          <nav className="nav" aria-label="Main navigation">
+          <div className="brand"><b>◆</b> <span className="brand-name">Sic Bo<span className="brand-more"> Simulator</span></span> <span className="muted small brand-sub">Queensland rules</span></div>
+          {session && source && (
+            <a className="hdr-status" href="#/play" aria-label={`Current session: ${getProfile(session.profileId).short}, ${session.dataLabel}, virtual balance ${formatAUD(session.balanceCents)}`} data-testid="hdr-status">
+              <span className="hdr-profile">{getProfile(session.profileId).short}</span>
+              <span className="hdr-line"><span className={`pill ${source[0]}`}>{source[1]}</span><span className="hdr-balance num" data-testid="hdr-balance">{formatAUD(session.balanceCents)}</span><span className="hdr-v">virtual</span></span>
+            </a>
+          )}
+          <button ref={menuBtn} type="button" className="menu-btn" aria-expanded={menuOpen} aria-controls="site-nav" data-testid="menu-button" onClick={() => setMenuOpen((o) => !o)}>
+            <span aria-hidden="true" className="menu-icon" /> Menu
+          </button>
+          <nav className={`nav${menuOpen ? ' open' : ''}`} id="site-nav" aria-label="Main navigation">
             {ROUTES.map((r) => <a key={r.path} href={`#${r.path}`} aria-current={r.path === page.path ? 'page' : undefined} data-testid={`nav-${r.path.slice(1)}`}>{r.label}</a>)}
+            <span className="vm-pill vm-in-menu">All money here is virtual · no real-money features</span>
           </nav>
-          <span className="vm-pill" title="No real-money functionality exists in this application">Virtual money · educational only</span>
+          <span className="vm-pill" title="No real-money functionality exists in this application"><span className="vm-long">Virtual money · educational only</span><span className="vm-short">Virtual money</span></span>
         </div>
+        {menuOpen && <div className="nav-scrim" onClick={() => setMenuOpen(false)} aria-hidden="true" />}
       </header>
       <main className="wrap" id="main">
         {storageError && <p className="banner err" role="alert">{storageError}</p>}
@@ -50,6 +95,7 @@ export function App() {
           {page.path === '/history' && <HistoryPage />}
           {page.path === '/data' && <DataPage />}
           {page.path === '/rules' && <RulesPage />}
+          {page.path === '/settings' && <SettingsPage />}
         </Suspense>
       </main>
       <footer className="footer">
