@@ -1,0 +1,2125 @@
+{
+  "schema_version": "1.0.0",
+  "generated": "2026-11-30",
+  "documentation": "See Queensland_Sic_Bo_Research_Report.pdf and Sic_Bo_Evidence_Register.csv",
+  "conventions": {
+    "payout_units": "net-profit odds N:1 (stake returned in addition)",
+    "currency": "AUD",
+    "unknown_values": "null with classification UNKNOWN — never invented",
+    "classification_legend": {
+      "VERIFIED": "supported by authoritative evidence",
+      "CORROBORATED": "supported by multiple credible sources",
+      "PROVISIONAL": "plausible, not independently confirmed",
+      "UNKNOWN": "insufficient evidence",
+      "CONTRADICTED": "conflicting evidence exists"
+    },
+    "separation": "games[] are venue-specific; reference_configs[] are statutory or other-venue comparators and MUST NOT be treated as Star Queensland configurations"
+  },
+  "games": [
+    {
+      "id": "star-goldcoast-sic-bo-table",
+      "version": "1.0 (guide dated 2025-06)",
+      "verified_on": "2026-11-30",
+      "casino": "The Star Gold Coast",
+      "variant": "Sic-bo with an automatic tumbler (dealer table)",
+      "kind": "venue_verified_table",
+      "overall_classification": "VERIFIED",
+      "confidence": "High",
+      "manufacturer": {
+        "value": null,
+        "classification": "UNKNOWN",
+        "evidence": [
+          "E056"
+        ]
+      },
+      "equipment": {
+        "dice": {
+          "value": "3 physical dice in an automatic tumbler",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E031",
+            "E018"
+          ]
+        },
+        "terminals": {
+          "value": "table may also be played on an Electronic Terminal (separate game)",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E035"
+          ]
+        }
+      },
+      "sources": [
+        "E031",
+        "E033",
+        "E034",
+        "E036"
+      ],
+      "positions_offered": [
+        "small",
+        "big",
+        "specific_triple",
+        "any_triple",
+        "specific_double",
+        "totals_4_to_17",
+        "two_dice_combination",
+        "single_number"
+      ],
+      "positions_not_listed": [
+        "odd",
+        "even",
+        "four_number_combination"
+      ],
+      "payouts": {
+        "small": {
+          "value": 1,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E031",
+            "E033"
+          ]
+        },
+        "big": {
+          "value": 1,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E031",
+            "E033"
+          ]
+        },
+        "specific_triple": {
+          "value": 180,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E031",
+            "E033"
+          ]
+        },
+        "any_triple": {
+          "value": 31,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E031",
+            "E033"
+          ]
+        },
+        "specific_double": {
+          "value": 11,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E031",
+            "E033"
+          ]
+        },
+        "totals": {
+          "4": {
+            "value": 62,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          },
+          "5": {
+            "value": 31,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          },
+          "6": {
+            "value": 18,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          },
+          "7": {
+            "value": 12,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          },
+          "8": {
+            "value": 8,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          },
+          "9": {
+            "value": 7,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          },
+          "10": {
+            "value": 6,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          },
+          "11": {
+            "value": 6,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          },
+          "12": {
+            "value": 7,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          },
+          "13": {
+            "value": 8,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          },
+          "14": {
+            "value": 12,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          },
+          "15": {
+            "value": 18,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          },
+          "16": {
+            "value": 31,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          },
+          "17": {
+            "value": 62,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          }
+        },
+        "two_dice_combination": {
+          "value": 6,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E031",
+            "E033"
+          ]
+        },
+        "single_number": {
+          "one_die": {
+            "value": 1,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          },
+          "two_dice": {
+            "value": 2,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          },
+          "three_dice": {
+            "value": 12,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E031",
+              "E033"
+            ]
+          }
+        },
+        "odd": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E036"
+          ],
+          "note": "Not listed in the venue guide."
+        },
+        "even": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E036"
+          ],
+          "note": "Not listed in the venue guide."
+        },
+        "four_number_combination": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E036"
+          ],
+          "note": "Not listed in the venue guide."
+        }
+      },
+      "settlement_rules": {
+        "triples_lose": {
+          "big": {
+            "value": true,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E004"
+            ]
+          },
+          "small": {
+            "value": true,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E004"
+            ]
+          }
+        },
+        "totals_win_on_triples": {
+          "value": true,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E004"
+          ]
+        },
+        "triple_wins_specific_double": {
+          "value": true,
+          "classification": "CORROBORATED",
+          "evidence": [
+            "E033",
+            "E062"
+          ]
+        },
+        "two_dice_combination_wins": {
+          "value": "both numbers appear on the dice (pays once)",
+          "classification": "CORROBORATED",
+          "evidence": [
+            "E005",
+            "E052"
+          ]
+        },
+        "payouts_are_net_profit_odds": {
+          "value": true,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E005",
+            "E031"
+          ],
+          "note": "'Pays N to 1' = N units profit plus the stake returned."
+        }
+      },
+      "multipliers": {
+        "value": null,
+        "classification": "UNKNOWN",
+        "evidence": [
+          "E058"
+        ],
+        "note": "No multiplier mechanic appears in the guide."
+      },
+      "betting_restrictions": {
+        "minimum_wager_per_position": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E071",
+            "E013"
+          ],
+          "note": "Set per table/terminal by the operator and shown on signage/terminal."
+        },
+        "maximum_wager_per_position": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E071",
+            "E013"
+          ]
+        },
+        "maximum_total_round_wager": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E071"
+          ]
+        },
+        "chip_denominations": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E093"
+          ]
+        }
+      },
+      "round_timing": {
+        "wagering_period_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E070"
+          ]
+        },
+        "countdown_displayed": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E012"
+          ]
+        },
+        "betting_cutoff_rule": {
+          "value": "no wager placed, changed or withdrawn after 'no more bets'",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E012"
+          ]
+        },
+        "shooter_window_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E008"
+          ]
+        },
+        "dice_tumble_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "result_announcement_delay_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "settlement_delay_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "delay_before_next_round_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "average_round_duration_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        }
+      },
+      "void_rules": {
+        "no_spin_or_cocked_dice": {
+          "value": "round void; wagers returned; dice re-tumbled",
+          "classification": "CORROBORATED",
+          "evidence": [
+            "E010",
+            "E052",
+            "E053",
+            "E063"
+          ]
+        },
+        "malfunction": {
+          "value": "operator recalculates on the actual outcome, or voids wagers it cannot confirm",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E015",
+            "E052"
+          ]
+        }
+      },
+      "known_limits_of_evidence": [
+        "Applies to the dealer table described in the guide, not to electronic terminals.",
+        "Guide is a marketing/how-to document dated 2025-06; the Casino Gaming Rule governs in a dispute."
+      ]
+    },
+    {
+      "id": "star-brisbane-sic-bo-table",
+      "version": "1.0 (guide dated 2025-06)",
+      "verified_on": "2026-11-30",
+      "casino": "The Star Brisbane",
+      "variant": "Sic-bo with an automatic tumbler (dealer table)",
+      "kind": "venue_verified_table",
+      "overall_classification": "VERIFIED",
+      "confidence": "High",
+      "manufacturer": {
+        "value": null,
+        "classification": "UNKNOWN",
+        "evidence": [
+          "E055"
+        ]
+      },
+      "equipment": {
+        "dice": {
+          "value": "3 physical dice in an automatic tumbler",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E032",
+            "E018"
+          ]
+        },
+        "terminals": {
+          "value": "table may also be played on an Electronic Terminal (separate game)",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E035"
+          ]
+        }
+      },
+      "sources": [
+        "E032",
+        "E033",
+        "E034",
+        "E036"
+      ],
+      "positions_offered": [
+        "small",
+        "big",
+        "specific_triple",
+        "any_triple",
+        "specific_double",
+        "totals_4_to_17",
+        "two_dice_combination",
+        "single_number"
+      ],
+      "positions_not_listed": [
+        "odd",
+        "even",
+        "four_number_combination"
+      ],
+      "payouts": {
+        "small": {
+          "value": 1,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E032",
+            "E033"
+          ]
+        },
+        "big": {
+          "value": 1,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E032",
+            "E033"
+          ]
+        },
+        "specific_triple": {
+          "value": 180,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E032",
+            "E033"
+          ]
+        },
+        "any_triple": {
+          "value": 31,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E032",
+            "E033"
+          ]
+        },
+        "specific_double": {
+          "value": 11,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E032",
+            "E033"
+          ]
+        },
+        "totals": {
+          "4": {
+            "value": 62,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          },
+          "5": {
+            "value": 31,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          },
+          "6": {
+            "value": 18,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          },
+          "7": {
+            "value": 12,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          },
+          "8": {
+            "value": 8,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          },
+          "9": {
+            "value": 7,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          },
+          "10": {
+            "value": 6,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          },
+          "11": {
+            "value": 6,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          },
+          "12": {
+            "value": 7,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          },
+          "13": {
+            "value": 8,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          },
+          "14": {
+            "value": 12,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          },
+          "15": {
+            "value": 18,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          },
+          "16": {
+            "value": 31,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          },
+          "17": {
+            "value": 62,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          }
+        },
+        "two_dice_combination": {
+          "value": 6,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E032",
+            "E033"
+          ]
+        },
+        "single_number": {
+          "one_die": {
+            "value": 1,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          },
+          "two_dice": {
+            "value": 2,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          },
+          "three_dice": {
+            "value": 12,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E032",
+              "E033"
+            ]
+          }
+        },
+        "odd": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E036"
+          ],
+          "note": "Not listed in the venue guide."
+        },
+        "even": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E036"
+          ],
+          "note": "Not listed in the venue guide."
+        },
+        "four_number_combination": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E036"
+          ],
+          "note": "Not listed in the venue guide."
+        }
+      },
+      "settlement_rules": {
+        "triples_lose": {
+          "big": {
+            "value": true,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E004"
+            ]
+          },
+          "small": {
+            "value": true,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E004"
+            ]
+          }
+        },
+        "totals_win_on_triples": {
+          "value": true,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E004"
+          ]
+        },
+        "triple_wins_specific_double": {
+          "value": true,
+          "classification": "CORROBORATED",
+          "evidence": [
+            "E033",
+            "E062"
+          ]
+        },
+        "two_dice_combination_wins": {
+          "value": "both numbers appear on the dice (pays once)",
+          "classification": "CORROBORATED",
+          "evidence": [
+            "E005",
+            "E052"
+          ]
+        },
+        "payouts_are_net_profit_odds": {
+          "value": true,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E005",
+            "E031"
+          ],
+          "note": "'Pays N to 1' = N units profit plus the stake returned."
+        }
+      },
+      "multipliers": {
+        "value": null,
+        "classification": "UNKNOWN",
+        "evidence": [
+          "E058"
+        ]
+      },
+      "betting_restrictions": {
+        "minimum_wager_per_position": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E071",
+            "E013"
+          ],
+          "note": "Set per table/terminal by the operator and shown on signage/terminal."
+        },
+        "maximum_wager_per_position": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E071",
+            "E013"
+          ]
+        },
+        "maximum_total_round_wager": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E071"
+          ]
+        },
+        "chip_denominations": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E093"
+          ]
+        }
+      },
+      "round_timing": {
+        "wagering_period_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E070"
+          ]
+        },
+        "countdown_displayed": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E012"
+          ]
+        },
+        "betting_cutoff_rule": {
+          "value": "no wager placed, changed or withdrawn after 'no more bets'",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E012"
+          ]
+        },
+        "shooter_window_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E008"
+          ]
+        },
+        "dice_tumble_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "result_announcement_delay_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "settlement_delay_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "delay_before_next_round_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "average_round_duration_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        }
+      },
+      "void_rules": {
+        "no_spin_or_cocked_dice": {
+          "value": "round void; wagers returned; dice re-tumbled",
+          "classification": "CORROBORATED",
+          "evidence": [
+            "E010",
+            "E052",
+            "E053",
+            "E063"
+          ]
+        },
+        "malfunction": {
+          "value": "operator recalculates on the actual outcome, or voids wagers it cannot confirm",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E015",
+            "E052"
+          ]
+        }
+      },
+      "known_limits_of_evidence": [
+        "Brisbane's guide is textually identical to Gold Coast's apart from branding; pay-table identity at both venues is verified by each venue's own document."
+      ]
+    },
+    {
+      "id": "star-goldcoast-lucky-sic-bo",
+      "version": "0.1 (provisional)",
+      "verified_on": "2026-11-30",
+      "casino": "The Star Gold Coast",
+      "variant": "Lucky Sic Bo (electronic table game, shooter format)",
+      "kind": "venue_electronic",
+      "overall_classification": "PROVISIONAL",
+      "confidence": "Medium",
+      "manufacturer": {
+        "value": "Aruze Gaming (Aruze Gaming Australia Pty Ltd)",
+        "classification": "PROVISIONAL",
+        "evidence": [
+          "E050",
+          "E051",
+          "E052",
+          "E054"
+        ],
+        "note": "Trade name and shooter-button feature match the Aruze product; no document names Aruze at The Star Gold Coast."
+      },
+      "equipment": {
+        "dice": {
+          "value": "physical dice in an automated tumbler read by sensors (Aruze design)",
+          "classification": "PROVISIONAL",
+          "evidence": [
+            "E038",
+            "E052",
+            "E053",
+            "E075"
+          ]
+        },
+        "terminals_share_one_result": {
+          "value": true,
+          "classification": "CORROBORATED",
+          "evidence": [
+            "E074"
+          ]
+        },
+        "shooter": {
+          "value": "players take turns pressing the shooter button",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E037",
+            "E008"
+          ]
+        },
+        "hardware_model": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E056"
+          ]
+        },
+        "software_version": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E056"
+          ]
+        },
+        "installation_date": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E056"
+          ]
+        }
+      },
+      "sources": [
+        "E037",
+        "E006",
+        "E052",
+        "E053",
+        "E060",
+        "E061"
+      ],
+      "positions_offered": [
+        "small",
+        "big",
+        "specific_triple",
+        "any_triple",
+        "specific_double",
+        "totals_4_to_17",
+        "two_dice_combination",
+        "single_number"
+      ],
+      "positions_not_listed": [
+        "odd",
+        "even",
+        "four_number_combination"
+      ],
+      "payouts": {
+        "small": {
+          "value": 1,
+          "classification": "PROVISIONAL",
+          "evidence": [
+            "E060",
+            "E061"
+          ]
+        },
+        "big": {
+          "value": 1,
+          "classification": "PROVISIONAL",
+          "evidence": [
+            "E060",
+            "E061"
+          ]
+        },
+        "specific_triple": {
+          "value": 190,
+          "classification": "PROVISIONAL",
+          "evidence": [
+            "E006",
+            "E052",
+            "E053",
+            "E060",
+            "E061"
+          ]
+        },
+        "any_triple": {
+          "value": 31,
+          "classification": "PROVISIONAL",
+          "evidence": [
+            "E060",
+            "E061"
+          ]
+        },
+        "specific_double": {
+          "value": 12,
+          "classification": "PROVISIONAL",
+          "evidence": [
+            "E006",
+            "E052",
+            "E053",
+            "E060",
+            "E061"
+          ]
+        },
+        "totals": {
+          "4": {
+            "value": 62,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "5": {
+            "value": 31,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "6": {
+            "value": 18,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "7": {
+            "value": 12,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "8": {
+            "value": 8,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "9": {
+            "value": 7,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "10": {
+            "value": 6,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "11": {
+            "value": 6,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "12": {
+            "value": 7,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "13": {
+            "value": 8,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "14": {
+            "value": 12,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "15": {
+            "value": 18,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "16": {
+            "value": 31,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "17": {
+            "value": 62,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          }
+        },
+        "two_dice_combination": {
+          "value": 6,
+          "classification": "PROVISIONAL",
+          "evidence": [
+            "E060",
+            "E061"
+          ]
+        },
+        "single_number": {
+          "one_die": {
+            "value": 1,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "two_dice": {
+            "value": 2,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "three_dice": {
+            "value": 12,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          }
+        },
+        "odd": {
+          "value": null,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E006"
+          ],
+          "note": "Not offered on electronic Sic Bo (Sch 8(a) s4)."
+        },
+        "even": {
+          "value": null,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E006"
+          ],
+          "note": "Not offered on electronic Sic Bo (Sch 8(a) s4)."
+        },
+        "four_number_combination": {
+          "value": null,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E006"
+          ],
+          "note": "Not offered on electronic Sic Bo (Sch 8(a) s4)."
+        }
+      },
+      "payout_alternative": {
+        "note": "If the terminal follows the Schedule 8(a) diagram or the table guide instead",
+        "specific_triple": 180,
+        "specific_double": 11,
+        "classification": "CONTRADICTED",
+        "evidence": [
+          "E007",
+          "E031"
+        ]
+      },
+      "settlement_rules": {
+        "triples_lose": {
+          "big": {
+            "value": true,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E004"
+            ]
+          },
+          "small": {
+            "value": true,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E004"
+            ]
+          }
+        },
+        "totals_win_on_triples": {
+          "value": true,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E004"
+          ]
+        },
+        "triple_wins_specific_double": {
+          "value": true,
+          "classification": "CORROBORATED",
+          "evidence": [
+            "E052",
+            "E062"
+          ]
+        },
+        "two_dice_combination_wins": {
+          "value": "both numbers appear on the dice (pays once)",
+          "classification": "CORROBORATED",
+          "evidence": [
+            "E005",
+            "E052"
+          ]
+        },
+        "payouts_are_net_profit_odds": {
+          "value": true,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E005",
+            "E031"
+          ],
+          "note": "'Pays N to 1' = N units profit plus the stake returned."
+        }
+      },
+      "multipliers": {
+        "value": null,
+        "classification": "UNKNOWN",
+        "evidence": [
+          "E058"
+        ],
+        "note": "Random multipliers are not documented for Lucky Sic Bo; they exist in Aruze's Dragon Sic Bo (Macau) only."
+      },
+      "jackpot_or_bonus": {
+        "value": "optional jackpot wager / round bonus may exist; parameters unknown",
+        "classification": "PROVISIONAL",
+        "evidence": [
+          "E009",
+          "E059"
+        ]
+      },
+      "betting_restrictions": {
+        "minimum_wager_per_position": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E071",
+            "E013"
+          ],
+          "note": "Set per table/terminal by the operator and shown on signage/terminal."
+        },
+        "maximum_wager_per_position": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E071",
+            "E013"
+          ]
+        },
+        "maximum_total_round_wager": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E071"
+          ]
+        },
+        "chip_denominations": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E093"
+          ]
+        }
+      },
+      "round_timing": {
+        "wagering_period_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E070"
+          ]
+        },
+        "countdown_displayed": {
+          "value": true,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E012"
+          ]
+        },
+        "betting_cutoff_rule": {
+          "value": "no wager placed, changed or withdrawn after 'no more bets'",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E012"
+          ]
+        },
+        "shooter_window_seconds": {
+          "value": 10,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E008",
+            "E052"
+          ]
+        },
+        "dice_tumble_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "result_announcement_delay_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "settlement_delay_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "delay_before_next_round_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "average_round_duration_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        }
+      },
+      "void_rules": {
+        "no_spin_or_cocked_dice": {
+          "value": "round void; wagers returned; dice re-tumbled",
+          "classification": "CORROBORATED",
+          "evidence": [
+            "E010",
+            "E052",
+            "E053",
+            "E063"
+          ]
+        },
+        "malfunction": {
+          "value": "operator recalculates on the actual outcome, or voids wagers it cannot confirm",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E015",
+            "E052"
+          ]
+        }
+      },
+      "known_limits_of_evidence": [
+        "Pay table is inferred from the operative Queensland rule and three comparators; no Gold Coast document prints it.",
+        "Supplier identification is inferential."
+      ]
+    },
+    {
+      "id": "star-goldcoast-electronic-sic-bo",
+      "version": "0.1 (pay table contested)",
+      "verified_on": "2026-11-30",
+      "casino": "The Star Gold Coast",
+      "variant": "Electronic Sic Bo (player terminal, Schedule 8(a))",
+      "kind": "venue_electronic",
+      "overall_classification": "PROVISIONAL",
+      "confidence": "Low",
+      "manufacturer": {
+        "value": null,
+        "classification": "UNKNOWN",
+        "evidence": [
+          "E056"
+        ]
+      },
+      "equipment": {
+        "existence": {
+          "value": "Sic Bo can be played on an electronic terminal",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E035"
+          ]
+        }
+      },
+      "sources": [
+        "E035",
+        "E006",
+        "E007"
+      ],
+      "positions_offered": [
+        "small",
+        "big",
+        "specific_triple",
+        "any_triple",
+        "specific_double",
+        "totals_4_to_17",
+        "two_dice_combination",
+        "single_number"
+      ],
+      "positions_not_listed": [
+        "odd",
+        "even",
+        "four_number_combination"
+      ],
+      "payouts": {
+        "small": {
+          "value": 1,
+          "classification": "PROVISIONAL",
+          "evidence": [
+            "E060",
+            "E061"
+          ]
+        },
+        "big": {
+          "value": 1,
+          "classification": "PROVISIONAL",
+          "evidence": [
+            "E060",
+            "E061"
+          ]
+        },
+        "specific_triple": {
+          "value": 190,
+          "classification": "CONTRADICTED",
+          "evidence": [
+            "E006",
+            "E007"
+          ]
+        },
+        "any_triple": {
+          "value": 31,
+          "classification": "PROVISIONAL",
+          "evidence": [
+            "E060",
+            "E061"
+          ]
+        },
+        "specific_double": {
+          "value": 12,
+          "classification": "CONTRADICTED",
+          "evidence": [
+            "E006",
+            "E007"
+          ]
+        },
+        "totals": {
+          "4": {
+            "value": 62,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "5": {
+            "value": 31,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "6": {
+            "value": 18,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "7": {
+            "value": 12,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "8": {
+            "value": 8,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "9": {
+            "value": 7,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "10": {
+            "value": 6,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "11": {
+            "value": 6,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "12": {
+            "value": 7,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "13": {
+            "value": 8,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "14": {
+            "value": 12,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "15": {
+            "value": 18,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "16": {
+            "value": 31,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "17": {
+            "value": 62,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          }
+        },
+        "two_dice_combination": {
+          "value": 6,
+          "classification": "PROVISIONAL",
+          "evidence": [
+            "E060",
+            "E061"
+          ]
+        },
+        "single_number": {
+          "one_die": {
+            "value": 1,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "two_dice": {
+            "value": 2,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          },
+          "three_dice": {
+            "value": 12,
+            "classification": "PROVISIONAL",
+            "evidence": [
+              "E060",
+              "E061"
+            ]
+          }
+        },
+        "odd": {
+          "value": null,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E006"
+          ],
+          "note": "Not offered on electronic Sic Bo (Sch 8(a) s4)."
+        },
+        "even": {
+          "value": null,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E006"
+          ],
+          "note": "Not offered on electronic Sic Bo (Sch 8(a) s4)."
+        },
+        "four_number_combination": {
+          "value": null,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E006"
+          ],
+          "note": "Not offered on electronic Sic Bo (Sch 8(a) s4)."
+        }
+      },
+      "payout_alternative": {
+        "note": "Schedule 8(a) Diagram 8(a) and the Gold Coast guide print 180/11",
+        "specific_triple": 180,
+        "specific_double": 11,
+        "classification": "CONTRADICTED",
+        "evidence": [
+          "E007"
+        ]
+      },
+      "settlement_rules": {
+        "triples_lose": {
+          "big": {
+            "value": true,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E004"
+            ]
+          },
+          "small": {
+            "value": true,
+            "classification": "VERIFIED",
+            "evidence": [
+              "E004"
+            ]
+          }
+        },
+        "totals_win_on_triples": {
+          "value": true,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E004"
+          ]
+        },
+        "triple_wins_specific_double": {
+          "value": true,
+          "classification": "CORROBORATED",
+          "evidence": [
+            "E062"
+          ]
+        },
+        "two_dice_combination_wins": {
+          "value": "both numbers appear on the dice (pays once)",
+          "classification": "CORROBORATED",
+          "evidence": [
+            "E005",
+            "E052"
+          ]
+        },
+        "payouts_are_net_profit_odds": {
+          "value": true,
+          "classification": "VERIFIED",
+          "evidence": [
+            "E005",
+            "E031"
+          ],
+          "note": "'Pays N to 1' = N units profit plus the stake returned."
+        }
+      },
+      "multipliers": {
+        "value": null,
+        "classification": "UNKNOWN",
+        "evidence": [
+          "E058"
+        ]
+      },
+      "betting_restrictions": {
+        "minimum_wager_per_position": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E071",
+            "E013"
+          ],
+          "note": "Set per table/terminal by the operator and shown on signage/terminal."
+        },
+        "maximum_wager_per_position": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E071",
+            "E013"
+          ]
+        },
+        "maximum_total_round_wager": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E071"
+          ]
+        },
+        "chip_denominations": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E093"
+          ]
+        }
+      },
+      "round_timing": {
+        "wagering_period_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E070"
+          ]
+        },
+        "countdown_displayed": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E012"
+          ]
+        },
+        "betting_cutoff_rule": {
+          "value": "no wager placed, changed or withdrawn after 'no more bets'",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E012"
+          ]
+        },
+        "shooter_window_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E008"
+          ]
+        },
+        "dice_tumble_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "result_announcement_delay_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "settlement_delay_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "delay_before_next_round_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "average_round_duration_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        }
+      },
+      "void_rules": {
+        "no_spin_or_cocked_dice": {
+          "value": "round void; wagers returned; dice re-tumbled",
+          "classification": "CORROBORATED",
+          "evidence": [
+            "E010",
+            "E052",
+            "E053",
+            "E063"
+          ]
+        },
+        "malfunction": {
+          "value": "operator recalculates on the actual outcome, or voids wagers it cannot confirm",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E015",
+            "E052"
+          ]
+        }
+      },
+      "known_limits_of_evidence": [
+        "Existence at the venue is verified only by the guide's one sentence; terminal identity, pay table and limits are unknown."
+      ]
+    },
+    {
+      "id": "star-brisbane-electronic-sic-bo",
+      "version": "0.1 (existence only)",
+      "verified_on": "2026-11-30",
+      "casino": "The Star Brisbane",
+      "variant": "Electronic Sic Bo (player terminal)",
+      "kind": "venue_electronic",
+      "overall_classification": "PROVISIONAL",
+      "confidence": "Low",
+      "manufacturer": {
+        "value": null,
+        "classification": "UNKNOWN",
+        "evidence": [
+          "E055"
+        ]
+      },
+      "equipment": {
+        "existence": {
+          "value": "Sic Bo can be played on an electronic terminal",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E035"
+          ]
+        }
+      },
+      "sources": [
+        "E035",
+        "E006",
+        "E007"
+      ],
+      "positions_offered": [],
+      "positions_not_listed": [],
+      "payouts": null,
+      "payout_alternative": {
+        "note": "Same contested Schedule 8(a) alternatives as the Gold Coast terminal",
+        "classification": "CONTRADICTED",
+        "evidence": [
+          "E006",
+          "E007"
+        ]
+      },
+      "multipliers": {
+        "value": null,
+        "classification": "UNKNOWN",
+        "evidence": [
+          "E058"
+        ]
+      },
+      "betting_restrictions": {
+        "minimum_wager_per_position": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E071",
+            "E013"
+          ],
+          "note": "Set per table/terminal by the operator and shown on signage/terminal."
+        },
+        "maximum_wager_per_position": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E071",
+            "E013"
+          ]
+        },
+        "maximum_total_round_wager": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E071"
+          ]
+        },
+        "chip_denominations": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E093"
+          ]
+        }
+      },
+      "round_timing": {
+        "wagering_period_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E070"
+          ]
+        },
+        "countdown_displayed": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E012"
+          ]
+        },
+        "betting_cutoff_rule": {
+          "value": "no wager placed, changed or withdrawn after 'no more bets'",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E012"
+          ]
+        },
+        "shooter_window_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E008"
+          ]
+        },
+        "dice_tumble_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "result_announcement_delay_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "settlement_delay_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "delay_before_next_round_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        },
+        "average_round_duration_seconds": {
+          "value": null,
+          "classification": "UNKNOWN",
+          "evidence": [
+            "E073"
+          ]
+        }
+      },
+      "void_rules": {
+        "no_spin_or_cocked_dice": {
+          "value": "round void; wagers returned; dice re-tumbled",
+          "classification": "CORROBORATED",
+          "evidence": [
+            "E010",
+            "E052",
+            "E053",
+            "E063"
+          ]
+        },
+        "malfunction": {
+          "value": "operator recalculates on the actual outcome, or voids wagers it cannot confirm",
+          "classification": "VERIFIED",
+          "evidence": [
+            "E015",
+            "E052"
+          ]
+        }
+      },
+      "known_limits_of_evidence": [
+        "Not enough venue-specific evidence to publish a pay table."
+      ]
+    }
+  ],
+  "reference_configs": [
+    {
+      "id": "qld-sch8-table-statutory",
+      "role": "Queensland-approved (legally permitted), not venue-verified",
+      "source": [
+        "E001",
+        "E003",
+        "E005"
+      ],
+      "classification": "VERIFIED",
+      "payouts": {
+        "specific_triple": 180,
+        "specific_double": 11,
+        "any_triple": 31,
+        "odd": 1,
+        "even": 1,
+        "four_number_combination": 7
+      },
+      "positions_extra": [
+        "odd",
+        "even",
+        "four_number_combination"
+      ]
+    },
+    {
+      "id": "qld-sch8a-electronic-statutory-clause",
+      "role": "Queensland-approved (legally permitted), operative text",
+      "source": [
+        "E006"
+      ],
+      "classification": "VERIFIED",
+      "payouts": {
+        "specific_triple": 190,
+        "specific_double": 12,
+        "any_triple": 31
+      },
+      "positions_extra": []
+    },
+    {
+      "id": "qld-sch8a-diagram-8a",
+      "role": "Queensland regulator's own diagram — conflicts with its clause",
+      "source": [
+        "E007"
+      ],
+      "classification": "CONTRADICTED",
+      "payouts": {
+        "specific_triple": 180,
+        "specific_double": 11,
+        "any_triple": 31
+      },
+      "positions_extra": []
+    },
+    {
+      "id": "star-sydney-aruze-sic-bo-etg-2016",
+      "role": "COMPARATOR — NSW, same operator group; NOT a Queensland configuration",
+      "source": [
+        "E052"
+      ],
+      "classification": "VERIFIED",
+      "payouts": {
+        "specific_triple": 190,
+        "specific_double": 12,
+        "any_triple": 31
+      },
+      "positions_extra": []
+    },
+    {
+      "id": "crown-melbourne-lucky-sic-bo-2025",
+      "role": "COMPARATOR — Victoria; NOT a Queensland configuration",
+      "source": [
+        "E053"
+      ],
+      "classification": "VERIFIED",
+      "payouts": {
+        "specific_triple": 190,
+        "specific_double": 12,
+        "any_triple": 31
+      },
+      "positions_extra": []
+    }
+  ],
+  "evidence_ids_resolve_to": "Sic_Bo_Evidence_Register.csv (column Evidence ID)"
+}
