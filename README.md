@@ -18,6 +18,10 @@ A local, browser-based **Sic Bo simulator and Monte Carlo backtester** for educa
 |---|---|
 | ![Strategy Lab](docs/screenshots/strategy-lab.png) | ![Rules and evidence](docs/screenshots/rules-and-evidence.png) |
 
+**Designed for every screen** — phone, tablet and landscape phone (real screenshots, browser emulation):
+
+![Responsive layouts](docs/screenshots/responsive.png)
+
 ## Getting started
 
 Requires Node.js 20.18 or newer.
@@ -51,6 +55,7 @@ npm run build && npm start     # production server on http://localhost:10000 (PO
 | `npm start` | Production server for `dist/` (`PORT`, default 10000; `/health`) |
 | `npm test` | Unit, property and statistical tests (Vitest) |
 | `npm run test:e2e` | Browser tests (Playwright; builds and serves the app itself, uses installed Microsoft Edge) |
+| `npx playwright test --project=responsive` | Layout audit at 15 viewports (writes screenshots to `delivery/responsive/screenshots/`) and functional/rotation tests; `--project=firefox\|webkit\|iphone-safari\|android-chrome\|ipad` for other engines (`npx playwright install firefox webkit` first) |
 | `npm run test:all` | Type-check, unit tests, build and browser tests |
 | `npm run bench` | Throughput benchmark for 1,000,000 simulated sessions |
 | `npm run report:payouts` / `report:stats` | Regenerate `docs/PAYOUT_VERIFICATION.md` / `docs/STATISTICAL_VALIDATION.md` |
@@ -84,7 +89,7 @@ Design notes: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## Quality
 
-176 unit tests and 105 browser tests (five viewport sizes, a production-server suite and a constrained-CPU check), exhaustive settlement checks over every position × all 216 outcomes for every playable profile, an independent Python reference for the maths, an RNG battery with negative controls, and a strict Content-Security-Policy on the production build. Details: [`delivery/TEST_REPORT.md`](delivery/TEST_REPORT.md) and [`delivery/MATHEMATICAL_VALIDATION_REPORT.md`](delivery/MATHEMATICAL_VALIDATION_REPORT.md).
+176 unit tests and 186 browser tests (15 required viewports with real screenshots, Firefox, WebKit, device emulation, a production-server suite and a constrained-CPU check), exhaustive settlement checks over every position × all 216 outcomes for every playable profile, an independent Python reference for the maths, an RNG battery with negative controls, and a strict Content-Security-Policy on the production build. Details: [`delivery/TEST_REPORT.md`](delivery/TEST_REPORT.md) and [`delivery/MATHEMATICAL_VALIDATION_REPORT.md`](delivery/MATHEMATICAL_VALIDATION_REPORT.md).
 
 ## Documentation
 

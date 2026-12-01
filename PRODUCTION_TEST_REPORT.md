@@ -120,3 +120,20 @@ Fresh clone → image built from `node:22.12.0-bookworm-slim` with the Render co
 - Pages other than Play are fetched on first visit, so a visitor who goes offline before opening them cannot open them (the offline test pre-visits the pages it needs).
 - `render blueprints validate` (the CLI) was not run; schema validation was used instead.
 - No `LICENSE` file is included.
+
+## 10. Re-test after the responsive redesign (2026-12-01)
+
+The redesign changed the UI and CSS only (no server, no Blueprint, no dependency). It was re-tested exactly as in §4:
+
+| Check | Result |
+|---|---|
+| Fresh clone → `npm ci --include=dev && npm run build` on Linux (Node 22.12.0) | pass; entry JS 85.4 kB gzip, CSS 6.8 kB gzip |
+| `npm run typecheck && npm test` on Linux | 176 unit tests pass |
+| Container at 0.1 CPU / 512 MB; browser suites (Edge desktop, responsive, Firefox, WebKit, iPhone/iPad/Pixel emulation) against it | **185 passed, 1 skipped** (restart recovery); restart recovery **passed alone** → **186 of 186** |
+| Server log | 0 errors, 0 × 5xx; memory ≈ 17 MiB |
+| First page on a phone (brotli) | 87.5 KB in 3 requests; Strategy Lab adds 13.4 KB on demand |
+| `render.yaml` and `deploy/render.web-service.yaml` | re-validated against Render's JSON schema: both valid |
+
+Still **not deployed to Render** and not pushed to GitHub. Totals for the current commit: type-check 0 errors; unit 176; browser 180 passed + 6 production-only specs (which pass on the Linux server); `npm audit` unchanged (0).
+
+A later one-line CSS fix (hover styles only on hover-capable devices) was verified with the full suites against the production server on Windows (185 passed, 1 skipped = the restart test); the Docker run was not repeated for it.

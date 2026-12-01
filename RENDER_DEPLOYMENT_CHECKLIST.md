@@ -7,7 +7,7 @@ Work top to bottom. Items marked ✅ were done and verified during preparation; 
 - ✅ Clean install and production build succeed on **Linux** (Node 22.12.0) and Windows: `npm ci --include=dev && npm run build`
 - ✅ 176 unit tests and the type-check pass on Linux
 - ✅ Production server binds `0.0.0.0`, honours `PORT` (default 10000), serves `/health`, shuts down gracefully on SIGTERM
-- ✅ All 105 browser tests pass against the production server running in a Linux container with free-tier limits (0.1 CPU, 512 MB); restart recovery verified
+- ✅ All 186 browser tests (including the responsive, Firefox, WebKit and device-emulation suites) pass against the production server running in a Linux container with free-tier limits (0.1 CPU, 512 MB); restart recovery verified
 - ✅ `render.yaml` and `deploy/render.web-service.yaml` validate against Render's published JSON schema
 - ✅ Node version pinned (`.node-version` = `22.12.0`); `package-lock.json` committed; `npm audit`: 0 vulnerabilities
 - ✅ No secrets or local paths in the repository or the built bundle; `.env.example` documents that no variables are needed

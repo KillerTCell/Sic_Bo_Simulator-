@@ -1,5 +1,8 @@
 # Changelog
 
+## 2.2.0 — responsive redesign (2026-12-01)
+Intentional layouts for desktop, laptop, tablet, phone and landscape phone; compact mobile header and single collapsible navigation; sticky chips/actions dock; container-query board; responsive charts with tap readouts; Settings page; press-and-hold chip removal. 245 real screenshots at 15 viewports, 186 browser tests across Edge, Firefox and WebKit/emulated devices, all passing locally and against the Linux production server. Details: `responsive/RESPONSIVE_CHANGELOG.md`.
+
 ## 2.1.0 — Render deployment preparation (2026-12-01)
 - Zero-dependency production server (`server/index.mjs`): `PORT`/`HOST`, `GET /health`, security headers, ETag/gzip/brotli, graceful SIGTERM shutdown; 11 unit tests.
 - `render.yaml` (free Static Site, recommended) and `deploy/render.web-service.yaml`; validated against Render's JSON schema. Node pinned in `.node-version`.

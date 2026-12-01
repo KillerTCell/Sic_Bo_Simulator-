@@ -8,7 +8,7 @@ All results below come from real runs on the delivery build (Windows 11, Node 20
 |---|---|---|
 | Type-check (strict, `noUncheckedIndexedAccess`) | `npx tsc --noEmit` | **0 errors** |
 | Unit / property / statistical tests | `npm test` | **176 passed, 0 failed** (7 files) |
-| Browser tests (Playwright) | `npm run test:e2e` | **99 passed, 6 skipped (production-only specs), 0 failed, 0 flaky** — and **105 of 105** against the production server on Linux (see `PRODUCTION_TEST_REPORT.md`) |
+| Browser tests (Playwright) | `npm run test:e2e` | **180 passed, 6 skipped (production-server-only specs), 0 failed, 0 flaky** in Edge, Firefox and WebKit/emulated devices — and **186 of 186** against the production server on Linux (see `PRODUCTION_TEST_REPORT.md`, `responsive/RESPONSIVE_TEST_REPORT.md`) |
 | Production build | `npm run build` | succeeds; JS 371 kB (107 kB gzip), worker 44 kB, CSS 15 kB |
 | Dependency audit | `npm audit` | **0 vulnerabilities** (production and dev) |
 | Console errors | asserted empty in e2e on every page and flow | none |
@@ -25,7 +25,7 @@ All results below come from real runs on the delivery build (Windows 11, Node 20
 | `sim.test.ts` | 20 | Fast engine = independent reference simulator trial-by-trial; Monte Carlo vs exact probability; identical results for any worker/chunk split; stop rules; progressions; exhaustion |
 | `server.test.ts` | 11 | Production server: `/health` fast and non-sensitive, security headers, immutable caching, gzip/brotli, ETag/304, deep-link fallback and 404, 405, path-traversal and malformed-URL safety, clear failure without a build, listener closes on stop |
 
-## Browser tests (105: 99 on the default preview server + 6 production-only)
+## Browser tests (186: 180 on the default preview server and device projects + 6 production-server-only)
 
 | File | Tests | Covers |
 |---|---:|---|
@@ -36,7 +36,9 @@ All results below come from real runs on the delivery build (Windows 11, Node 20
 | `data.spec.ts` | 7 | Import validation (duplicates, malformed rows, invalid dice); replay; manual observations |
 | `pages.spec.ts` | 10 | Navigation and current-page state; **no external network requests**; accessible names on every control; probability tables (50 / 56 positions, 216 outcomes, filters, calculators); sorting; charts; rules page and evidence register; history filters, exports, delete; empty states |
 | `security.spec.ts` | 15 | 11 invalid-import cases rejected (bad JSON, wrong shape, unknown position, negative/fractional/absurd amounts, unknown progression, too many steps, empty, oversized name, oversized file); markup in a strategy name stays text; strict CSP present and the app (incl. Web Worker) works under it; no payment/deposit/withdraw controls or card/password fields |
-| `responsive.spec.ts` | 5 | One full walk-through per viewport — **1920×1080, 1440×900, 1280×800, 768×1024, 390×844** — asserting no horizontal overflow and no console errors on setup, betting, settled, rules dialog, report, three venue profiles, every page, exact calculator and Lab results; 16 screenshots per viewport written to `delivery/screenshots/` |
+| `responsive-matrix.spec.ts` | 17 | Layout audit at **all 15 required viewports** × every page (overflow, elements past the edge, tiny text, touch targets, covered controls, sticky overlap, dialogs, dice legibility, console/network errors) with real screenshots; audit negative control; on-screen-keyboard lift |
+| `responsive-functional.spec.ts` | 39 | At 7 sizes: every position vs the oracle, undo/clear/remove-one-chip (mouse and touch), navigation, Settings, refresh, Lab + charts + exports + cancel, History; rotation without state loss or double settlement; chart re-measure |
+| `crossbrowser.spec.ts` | 6 × 5 browsers | Firefox, WebKit, iPhone/iPad (WebKit emulation), Pixel (Chromium emulation): layout audit, container queries, essential flow vs oracle, navigation, touch removal, Lab |
 | `storage.spec.ts` | 11 | Storage notice and footer; two visitors never share a wallet or history; session survives reload; direct navigation and refresh on all six routes; lazy pages; works with no live API and no outbound requests |
 | `constrained.spec.ts` | 1 | 100,000 sessions with the CPU throttled 6×: completes, no main-thread task ≥ 1 s, 1,000,000-session run can be cancelled |
 | `production.spec.ts` | 6 | **Only with `PW_BASE_URL`** (the production server): `/health`, headers/caching/compression, 404/405 and no repository files exposed, clean consoles, Worker simulation, recovery after a server restart (`PW_RESTART_CMD`) |
@@ -46,7 +48,7 @@ All results below come from real runs on the delivery build (Windows 11, Node 20
 | Defect | Found by | Fix |
 |---|---|---|
 | Betting countdown reached zero with chips down but never locked the bets (timer closure held the slip from when the countdown started) | `venue.spec.ts` countdown test | The timer reads the current slip through a ref |
-| Probability page overflowed the 1280 px viewport by 33 px (long statistic text could not wrap) | `responsive.spec.ts` at 1280×800 | `.stat .v` now wraps |
+| Probability page overflowed the 1280 px viewport by 33 px (long statistic text could not wrap) | `responsive-matrix.spec.ts` at 1280×800 | `.stat .v` now wraps |
 | Result-source dropdown text clipped on the setup card | Screenshot inspection | Wider card, shorter option label |
 | A successfully imported strategy was saved but not selected | `security.spec.ts` | Selection set directly after save |
 | Strategy import validated only the top-level shape | Security review | Full validation: size, name, allocation count, known positions, integer positive amounts, progression type and steps |
