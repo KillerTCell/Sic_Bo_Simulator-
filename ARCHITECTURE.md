@@ -38,9 +38,13 @@ scripts/        generators for the payout and statistical validation reports
 
 UI chips → `Bet[]` log → `validateBets` → lock → provider (`CryptoRng.dice()` / next dataset record / manual form) → `applyRound` → `settleRound` → new immutable `Session` → store → IndexedDB (`active`) → on end, archived in `sessions`.
 
+## Production serving
+
+`server/index.mjs` (Node built-ins only) serves the compiled `dist/` folder: every file is read into memory at start-up and looked up by exact URL path (no per-request file-system access, so no path-traversal surface), with ETag/304, gzip/brotli, immutable caching for hashed `/assets/*`, security headers, `GET /health`, `PORT`/`HOST` configuration, and a graceful SIGTERM shutdown. It must be started with `node server/index.mjs` rather than `npm start` on Linux (npm swallows SIGTERM). The same `dist/` can instead be hosted as a Render Static Site (the recommended deployment; see `DEPLOYMENT_GUIDE.md`). Pages other than Play are code-split and loaded on first visit.
+
 ## Persistence
 
-IndexedDB database `sicbo-simulator` with stores `sessions`, `datasets`, `manual`, `strategies`, `backtests`, `kv` (settings and the active session incl. un-confirmed chips). Everything is JSON-serialisable.
+The deployed app stores **nothing on the server**: all data is per browser profile, which also keeps visitors' wallets separate. IndexedDB database `sicbo-simulator` with stores `sessions`, `datasets`, `manual`, `strategies`, `backtests`, `kv` (settings and the active session incl. un-confirmed chips). Everything is JSON-serialisable.
 
 ## Deviations from the suggested stack (and why)
 

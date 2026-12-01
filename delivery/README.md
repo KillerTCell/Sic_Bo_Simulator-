@@ -20,8 +20,8 @@ Requirements: Node.js 20 or newer and npm. (Vite 7 declares Node ≥ 20.19; ever
 | Development server (hot reload) | `npm run dev` → http://localhost:5173 |
 | Production build | `npm run build` (type-checks first) |
 | Production server | `npm run preview` → http://localhost:4173 |
-| Unit tests (165) | `npm test` |
-| Browser tests (87, Playwright, builds and serves the app itself) | `npm run test:e2e` |
+| Unit tests (176) | `npm test` |
+| Browser tests (105, Playwright, builds and serves the app itself) | `npm run test:e2e` |
 | Everything | `npm run test:all` |
 | Single viewport screenshots + overflow checks | `npx playwright test --project=v1920` (also `v1440`, `v1280`, `v768`, `v390`) → `delivery/screenshots/` |
 | Throughput benchmark (1,000,000 sessions) | `npm run bench` |

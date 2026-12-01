@@ -1,6 +1,6 @@
 # Mathematical validation report
 
-Everything below is checked by automated tests that currently pass (`npm test`: 165 passed; `npm run test:e2e`: 87 passed). Nothing here is an estimate of "accuracy": each check either holds exactly or is a stated statistical tolerance.
+Everything below is checked by automated tests that currently pass (`npm test`: 176 passed; `npm run test:e2e`: 99 passed (+ 6 production-only specs)). Nothing here is an estimate of "accuracy": each check either holds exactly or is a stated statistical tolerance.
 
 ## 1. Three independent statements of the same maths
 

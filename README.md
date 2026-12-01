@@ -36,10 +36,19 @@ npm run preview    # http://localhost:4173
 
 On Windows, `delivery\START_SICBO.bat` does the install, build and launch in one step. No environment variables are required (see [`.env.example`](.env.example)).
 
+## Deploying
+
+The app is a static, client-side bundle, so the recommended host is a free **Render Static Site** (always on, CDN, no cold starts). `render.yaml` is ready; a Node web-service variant with a `/health` endpoint is in `deploy/`. Step-by-step: [`DEPLOYMENT_GUIDE.md`](DEPLOYMENT_GUIDE.md) · checklist: [`RENDER_DEPLOYMENT_CHECKLIST.md`](RENDER_DEPLOYMENT_CHECKLIST.md) · evidence: [`PRODUCTION_TEST_REPORT.md`](PRODUCTION_TEST_REPORT.md). Sessions and history live only in each visitor's browser (IndexedDB), never on the server.
+
+```bash
+npm run build && npm start     # production server on http://localhost:10000 (PORT / HOST configurable)
+```
+
 ## Scripts
 
 | Command | Purpose |
 |---|---|
+| `npm start` | Production server for `dist/` (`PORT`, default 10000; `/health`) |
 | `npm test` | Unit, property and statistical tests (Vitest) |
 | `npm run test:e2e` | Browser tests (Playwright; builds and serves the app itself, uses installed Microsoft Edge) |
 | `npm run test:all` | Type-check, unit tests, build and browser tests |
@@ -62,18 +71,20 @@ src/
   sim/         Monte Carlo trial engine and worker pool
   storage/     IndexedDB wrapper
   ui/          React pages and components
+server/        zero-dependency production server (static files, /health, graceful shutdown)
 tests/         unit, property and statistical tests
 e2e/           Playwright tests (desktop plus five viewport sizes)
 research/      the research deliverables the rules are built from
 docs/          generated verification reports and rule-text extracts
 delivery/      product documentation: limitations, test report, traceability matrix
+deploy/        alternative Render Blueprint (Node web service)
 ```
 
 Design notes: [`ARCHITECTURE.md`](ARCHITECTURE.md).
 
 ## Quality
 
-165 unit tests and 87 browser tests (five viewport sizes), exhaustive settlement checks over every position × all 216 outcomes for every playable profile, an independent Python reference for the maths, an RNG battery with negative controls, and a strict Content-Security-Policy on the production build. Details: [`delivery/TEST_REPORT.md`](delivery/TEST_REPORT.md) and [`delivery/MATHEMATICAL_VALIDATION_REPORT.md`](delivery/MATHEMATICAL_VALIDATION_REPORT.md).
+176 unit tests and 105 browser tests (five viewport sizes, a production-server suite and a constrained-CPU check), exhaustive settlement checks over every position × all 216 outcomes for every playable profile, an independent Python reference for the maths, an RNG battery with negative controls, and a strict Content-Security-Policy on the production build. Details: [`delivery/TEST_REPORT.md`](delivery/TEST_REPORT.md) and [`delivery/MATHEMATICAL_VALIDATION_REPORT.md`](delivery/MATHEMATICAL_VALIDATION_REPORT.md).
 
 ## Documentation
 

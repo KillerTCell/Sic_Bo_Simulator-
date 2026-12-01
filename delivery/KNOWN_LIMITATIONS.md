@@ -39,7 +39,8 @@ The application **must not be described as identical to any Star terminal**. Mat
 
 | Area | Limitation |
 |---|---|
-| Offline use | The app needs no internet, but it is served by a local web server. Strategy Lab runs load their Web Worker script when a run starts, so the local server must be running. There is no service worker or installable offline bundle. |
+| Offline use | The app needs no internet, but it is served by a web server. Pages other than Play (and the Lab's Web Worker script) are downloaded the first time they are opened, so they cannot be opened for the first time while offline. There is no service worker or installable offline bundle. |
+| Hosting | Verified on Linux in a container, **not yet deployed to Render** (see `PRODUCTION_TEST_REPORT.md`). Free Render web services spin down after 15 minutes idle (about a minute to wake); the recommended Static Site does not. Data is stored only in each visitor's browser — there is no server-side persistence. |
 | Exact calculator | Solves flat plans (no progression, no stop rules) up to a state-space cap of 600,000; larger requests return an error instead of freezing. Progressions and stop rules use the Monte Carlo only. |
 | Browsers | Tested in Microsoft Edge (Chromium) at five viewport sizes. Firefox and Safari were not tested. |
 | Node version | Vite 7 declares Node ≥ 20.19; the project was built and fully tested on Node 20.18.0. |

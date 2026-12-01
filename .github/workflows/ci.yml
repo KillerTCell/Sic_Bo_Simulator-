@@ -12,9 +12,18 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version-file: .node-version   # the same Node version Render uses
           cache: npm
-      - run: npm ci
+      - run: npm ci --include=dev
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Production server smoke test
+        run: |
+          PORT=10000 NODE_ENV=production node server/index.mjs &
+          SERVER_PID=$!
+          for i in $(seq 1 20); do curl -fsS http://127.0.0.1:10000/health && break; sleep 0.5; done
+          curl -fsS http://127.0.0.1:10000/health | grep -q '"status":"ok"'
+          curl -fsS -o /dev/null http://127.0.0.1:10000/
+          kill -TERM $SERVER_PID
+          wait $SERVER_PID

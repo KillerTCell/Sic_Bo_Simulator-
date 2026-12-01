@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.1.0 — Render deployment preparation (2026-12-01)
+- Zero-dependency production server (`server/index.mjs`): `PORT`/`HOST`, `GET /health`, security headers, ETag/gzip/brotli, graceful SIGTERM shutdown; 11 unit tests.
+- `render.yaml` (free Static Site, recommended) and `deploy/render.web-service.yaml`; validated against Render's JSON schema. Node pinned in `.node-version`.
+- Storage honesty: History-page notice, footer line and a *keep my data* request; tests that two visitors never share a wallet.
+- Code splitting: initial JavaScript 107 kB → 83 kB gzip. Strategy import and tests adjusted for on-demand pages.
+- Rehearsed on Linux (Node 22.12.0, 0.1 CPU / 512 MB): 176 unit tests and all 105 browser tests pass. Found and fixed: `npm start` swallowed SIGTERM (use `node server/index.mjs`).
+- New documents: `DEPLOYMENT_GUIDE.md`, `RENDER_DEPLOYMENT_CHECKLIST.md`, `PRODUCTION_TEST_REPORT.md`; `.env.example` rewritten.
+
 ## 2.0.0 — research-based final edition (2026-12-01)
 
 Builds on 1.0.0 (the first implementation) using the six research deliverables in `research/`. Correct existing functionality (settlement, sessions, Strategy Lab, importers) was preserved, not rebuilt.
