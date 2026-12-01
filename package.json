@@ -1,0 +1,51 @@
+{
+  "name": "qld-sic-bo-simulator",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Educational Sic Bo simulator and Monte Carlo backtester with evidence-labelled rules for The Star Gold Coast and Brisbane and Queensland Casino Gaming Rule Schedules 8 / 8(a). Virtual money only.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KillerTCell/Sic_Bo_Simulator-.git"
+  },
+  "engines": {
+    "node": ">=20.18"
+  },
+  "keywords": [
+    "sic-bo",
+    "probability",
+    "monte-carlo",
+    "simulation",
+    "react",
+    "typescript"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "bench": "vite-node scripts/bench-million.ts",
+    "report:payouts": "vite-node scripts/payout-report.ts",
+    "sync:research": "node scripts/sync-research.mjs",
+    "report:stats": "vite-node scripts/stat-report.ts",
+    "test:all": "npm run typecheck && npm test && npm run build && npm run test:e2e"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "@types/node": "^20.17.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^5.2.0",
+    "fast-check": "^3.23.1",
+    "typescript": "^5.6.3",
+    "vite": "^7.3.8",
+    "vite-node": "^3.2.4",
+    "vitest": "^4.1.12"
+  }
+}

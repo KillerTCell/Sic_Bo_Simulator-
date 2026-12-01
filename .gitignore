@@ -1,0 +1,34 @@
+# dependencies and build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# test output
+test-results/
+playwright-report/
+coverage/
+
+# local environment and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Third-party source documents saved locally during the research phase (venue guides, regulator and
+# competitor rule PDFs). They stay on the researcher's machine; the evidence register cites each by URL.
+research/evidence/
+
+# Generated artefacts: regenerate rather than commit (see delivery/README.md)
+delivery/screenshots/
+delivery/FINAL_PRODUCT_REPORT.*
+delivery/tools/report/figures/
+delivery/tools/report/final_report_content.json
+delivery/.env.example
+research/node_modules/
