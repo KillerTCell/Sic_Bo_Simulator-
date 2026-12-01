@@ -47,3 +47,18 @@ export function downloadText(filename: string, text: string, mime = 'text/plain'
   a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+
+export type PersistenceState = 'persistent' | 'best-effort' | 'unsupported';
+
+/** Whether the browser has promised not to evict this site's data under storage pressure. */
+export async function persistenceState(): Promise<PersistenceState> {
+  if (!navigator.storage?.persisted) return 'unsupported';
+  try { return (await navigator.storage.persisted()) ? 'persistent' : 'best-effort'; } catch { return 'unsupported'; }
+}
+
+/** Asks the browser to keep the data (some browsers prompt the user, so call this only from a user action). */
+export async function requestPersistence(): Promise<PersistenceState> {
+  if (!navigator.storage?.persist) return 'unsupported';
+  try { await navigator.storage.persist(); } catch { /* best effort */ }
+  return persistenceState();
+}

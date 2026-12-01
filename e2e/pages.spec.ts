@@ -91,6 +91,7 @@ test.describe('Navigation, analytics, rules, history', () => {
 
   test('rules page: evidence for every payout; unavailable venue profiles state why', async ({ page }) => {
     await page.goto('/#/rules');
+    await expect(page.getByTestId('evidence-table')).toBeVisible();
     expect(await page.getByTestId('evidence-table').locator('tbody tr').count()).toBeGreaterThan(10);
     await expect(page.getByTestId('evidence-table')).toContainText('Specific triple');
     await expect(page.getByTestId('evidence-table')).toContainText('E031');

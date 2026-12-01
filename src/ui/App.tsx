@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
-import { AnalyticsPage } from './AnalyticsPage';
-import { DataPage } from './DataPage';
-import { HistoryPage } from './HistoryPage';
-import { LabPage } from './LabPage';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { PlayPage } from './PlayPage';
-import { RulesPage } from './RulesPage';
 import { useApp } from './store';
+
+// Play is the landing page and stays in the main bundle; the other pages load on first visit to keep the initial download small.
+const LabPage = lazy(() => import('./LabPage').then((m) => ({ default: m.LabPage })));
+const AnalyticsPage = lazy(() => import('./AnalyticsPage').then((m) => ({ default: m.AnalyticsPage })));
+const HistoryPage = lazy(() => import('./HistoryPage').then((m) => ({ default: m.HistoryPage })));
+const DataPage = lazy(() => import('./DataPage').then((m) => ({ default: m.DataPage })));
+const RulesPage = lazy(() => import('./RulesPage').then((m) => ({ default: m.RulesPage })));
 
 const ROUTES = [
   { path: '/play', label: 'Play' },
@@ -41,15 +43,18 @@ export function App() {
       </header>
       <main className="wrap" id="main">
         {storageError && <p className="banner err" role="alert">{storageError}</p>}
-        {page.path === '/play' && <PlayPage />}
-        {page.path === '/lab' && <LabPage />}
-        {page.path === '/analytics' && <AnalyticsPage />}
-        {page.path === '/history' && <HistoryPage />}
-        {page.path === '/data' && <DataPage />}
-        {page.path === '/rules' && <RulesPage />}
+        <Suspense fallback={<p className="muted" role="status">Loading…</p>}>
+          {page.path === '/play' && <PlayPage />}
+          {page.path === '/lab' && <LabPage />}
+          {page.path === '/analytics' && <AnalyticsPage />}
+          {page.path === '/history' && <HistoryPage />}
+          {page.path === '/data' && <DataPage />}
+          {page.path === '/rules' && <RulesPage />}
+        </Suspense>
       </main>
       <footer className="footer">
         Educational and research tool using virtual money only — no deposits, withdrawals, payments or casino accounts. Not affiliated with The Star or any casino operator.
+        Your sessions and settings are kept only in this browser on this device — not on a server.
         Every casino game has a house edge; no betting pattern or past result changes future odds. If gambling is a problem for you or someone you know, call Gambling Help on 1800 858 858.
       </footer>
     </>

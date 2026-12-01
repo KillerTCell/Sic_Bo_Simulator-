@@ -33,3 +33,15 @@ delivery/tools/report/final_report_content.json
 delivery/.env.example
 research/node_modules/
 research/*.docx
+
+# Logs and local databases (the app stores nothing server-side, but guard against accidental files)
+*.log
+npm-debug.log*
+logs/
+*.sqlite
+*.sqlite3
+*.db
+.tmp/
+tmp/
+*.pem
+*.key

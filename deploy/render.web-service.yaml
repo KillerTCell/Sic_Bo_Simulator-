@@ -1,0 +1,21 @@
+# Render Blueprint - ALTERNATIVE: Node web service (server/index.mjs) with a health check.
+#
+# Use this only if you specifically want a running server (for example to serve the /health endpoint). It serves exactly the
+# same compiled app as the Static Site. On the free plan the instance spins down after 15 minutes without traffic and takes
+# about a minute to wake up, which the Static Site does not. To use it, copy this file over render.yaml in the repository
+# root (or choose this file's path when creating the Blueprint) - see DEPLOYMENT_GUIDE.md.
+#
+# No environment variables are required: PORT is supplied by Render (default 10000), the server binds 0.0.0.0, and
+# NODE_ENV=production is set by Render at runtime only. Do not set NODE_ENV yourself: it would also apply during the
+# build and make `npm ci` skip the devDependencies the build needs.
+services:
+  - type: web
+    runtime: node
+    name: sic-bo-simulator
+    plan: free
+    region: singapore        # closest Render region to Australia; cannot be changed after creation
+    branch: main
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /health
+    autoDeployTrigger: commit

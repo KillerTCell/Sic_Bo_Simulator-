@@ -3,6 +3,8 @@ import { defineConfig } from '@playwright/test';
 // Uses the locally installed Microsoft Edge (Chromium) so no browser download is needed.
 // Change `channel` to 'chrome' or remove it (after `npx playwright install chromium`) on other machines.
 const channel = process.env.PW_CHANNEL ?? 'msedge';
+// Point the suite at an already-running server (e.g. the production server in a Linux container) instead of building one.
+const externalBase = process.env.PW_BASE_URL;
 
 export default defineConfig({
   testDir: 'e2e',
@@ -11,8 +13,8 @@ export default defineConfig({
   fullyParallel: true,
   workers: 4,
   reporter: [['list'], ['json', { outputFile: 'test-results/e2e.json' }]],
-  use: { baseURL: 'http://localhost:4173', channel, reducedMotion: 'reduce', trace: 'retain-on-failure' },
-  webServer: {
+  use: { baseURL: externalBase ?? 'http://localhost:4173', channel, reducedMotion: 'reduce', trace: 'retain-on-failure' },
+  webServer: externalBase ? undefined : {
     command: 'npm run build && npx vite preview --port 4173 --strictPort',
     url: 'http://localhost:4173',
     reuseExistingServer: false,

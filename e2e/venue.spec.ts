@@ -257,6 +257,10 @@ test.describe('Result modes, errors and offline operation', () => {
 
   test('works completely offline (no network needed to play, simulate or analyse)', async ({ page, context }) => {
     await startSimSession(page);
+    // Pages other than Play download on first visit (code splitting), so visit the ones used offline first.
+    await page.getByTestId('nav-analytics').click(); await expect(page.getByTestId('position-table')).toBeVisible();
+    await page.getByTestId('nav-history').click(); await expect(page.getByTestId('storage-notice')).toBeVisible();
+    await page.getByTestId('nav-play').click(); await expect(page.getByTestId('balance')).toBeVisible();
     await context.setOffline(true);
     await page.getByTestId('pos-big').click(); await page.getByTestId('confirm').click();
     await expect(page.getByTestId('round-outcome')).toBeVisible();

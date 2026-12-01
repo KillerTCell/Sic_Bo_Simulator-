@@ -10,6 +10,9 @@ export default defineConfig({
     react(),
     { name: 'inject-csp', apply: 'build', transformIndexHtml: () => [{ tag: 'meta', attrs: { 'http-equiv': 'Content-Security-Policy', content: CSP }, injectTo: 'head-prepend' }] },
   ],
+  // Local ports are configurable: `PORT=3000 npm run dev`, or `npm run dev -- --port 3000`. (Production uses server/index.mjs.)
+  server: { port: Number(process.env.PORT) || 5173 },
+  preview: { port: Number(process.env.PORT) || 4173 },
   worker: { format: 'es' },
   build: { target: 'es2022' },
   test: {

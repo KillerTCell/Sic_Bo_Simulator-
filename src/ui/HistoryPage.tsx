@@ -6,7 +6,7 @@ import { ALL_PROFILES } from '../rules';
 import { summaryToCsv } from '../sim/summary';
 import { downloadText } from '../storage/db';
 import { ComparisonTable } from './LabPage';
-import { Modal, SessionReport, SourcePill, money, pct, plClass } from './parts';
+import { Modal, SessionReport, SourcePill, StorageNotice, money, pct, plClass } from './parts';
 import { useApp } from './store';
 
 function SessionsTab() {
@@ -88,6 +88,7 @@ export function HistoryPage() {
   return (
     <div>
       <h1>History</h1>
+      <StorageNotice />
       <div className="tabs" role="tablist">
         <button role="tab" aria-selected={tab === 'sessions'} onClick={() => setTab('sessions')} data-testid="tab-sessions">Play sessions</button>
         <button role="tab" aria-selected={tab === 'backtests'} onClick={() => setTab('backtests')} data-testid="tab-backtests">Strategy backtests</button>

@@ -8,7 +8,7 @@
     "url": "git+https://github.com/KillerTCell/Sic_Bo_Simulator-.git"
   },
   "engines": {
-    "node": ">=20.18"
+    "node": ">=20.19.0 <25"
   },
   "keywords": [
     "sic-bo",
@@ -23,6 +23,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --port 4173 --strictPort",
+    "start": "node server/index.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",

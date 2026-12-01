@@ -1,7 +1,8 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { DataSource, Dice } from '../engine/types';
 import { diceTotal } from '../engine/core';
 import { formatAUD } from '../engine/money';
+import { persistenceState, requestPersistence, type PersistenceState } from '../storage/db';
 import type { Session, SessionStats } from '../game/session';
 import { LineChart } from './charts';
 
@@ -91,6 +92,23 @@ export function SessionReport({ session, stats, profileRtp }: { session: Session
         <p className="small muted" style={{ marginTop: '.5rem' }}>Realised return {pct(rtp)} of turnover over {stats.rounds} rounds is one small sample; it will differ from the long-run average and says nothing about the next round.</p>
       )}
       {session.rounds.length > 0 && <BalanceChart session={session} />}
+    </div>
+  );
+}
+
+/** Says plainly where data lives: this browser's IndexedDB, not a server. Never promises permanence. */
+export function StorageNotice() {
+  const [state, setState] = useState<PersistenceState | null>(null);
+  useEffect(() => { void persistenceState().then(setState); }, []);
+  return (
+    <div className="banner info small" data-testid="storage-notice" role="note">
+      <b>Where your data is kept.</b> Sessions, strategies, backtests and imported data are stored <b>only in this browser on this device</b> (IndexedDB). Nothing is sent to a server,
+      so each person, browser and device has its own separate virtual wallet and history, and nothing is shared or backed up. Clearing site data, using a private window or a browser
+      storage clean-up can delete it permanently — use <b>Export</b> to keep a copy.
+      {state === 'persistent' && <> <span data-testid="persist-state">The browser has agreed to keep this data.</span></>}
+      {state === 'best-effort' && <> <span data-testid="persist-state">The browser may remove it if the device runs low on space.</span>{' '}
+        <button data-testid="persist-request" onClick={() => void requestPersistence().then(setState)}>Ask the browser to keep it</button></>}
+      {state === 'unsupported' && <> <span data-testid="persist-state">This browser cannot promise to keep the data.</span></>}
     </div>
   );
 }

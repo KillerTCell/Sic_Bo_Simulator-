@@ -1,0 +1,39 @@
+# Render Blueprint - Sic Bo Simulator (recommended: free Static Site)
+#
+# The app is a client-side bundle (React + IndexedDB + Web Workers) with no backend, database or secrets, so a Static Site
+# is the simplest, cheapest and most reliable target: it is free, always on (no spin-down or cold start) and served from
+# Render's CDN with automatic HTTPS. Nothing needs to be configured in the dashboard.
+#
+# Want a Node web service with a /health endpoint instead? See deploy/render.web-service.yaml and DEPLOYMENT_GUIDE.md.
+#
+# Node version: pinned in .node-version (Render reads it). Routing: the app uses hash URLs (#/play), which never reach
+# the server, so refresh and deep links work without a rewrite rule (a /* rewrite would also turn missing assets into HTML).
+services:
+  - type: web
+    runtime: static
+    name: sic-bo-simulator
+    branch: main
+    # --include=dev: the build needs TypeScript and Vite, which are devDependencies.
+    buildCommand: npm ci --include=dev && npm run build
+    staticPublishPath: ./dist
+    autoDeployTrigger: commit
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: no-referrer
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+      # Vite emits content-hashed file names under /assets/, so these can be cached for a year.
+      - path: /assets/*
+        name: Cache-Control
+        value: public, max-age=31536000, immutable

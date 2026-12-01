@@ -28,6 +28,7 @@ test.describe('Imported data is validated at the trust boundary', () => {
   for (const [label, payload, msg] of bad) {
     test(`rejects: ${label}`, async ({ page }) => {
       await page.goto('/#/lab');
+      await expect(page.getByTestId('lab-strategy')).toBeVisible();   // pages load on demand
       const before = await page.getByTestId('lab-strategy').locator('option').count();
       await importStrategy(page, typeof payload === 'string' ? payload : JSON.stringify(payload));
       await expect(page.getByText(msg).first()).toBeVisible();
